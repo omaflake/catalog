@@ -116,6 +116,33 @@ def satisfies(version: str, ref: dict) -> bool:
     return (("min" not in ref or v >= version_of(ref["min"])) and ("max" not in ref or v <= version_of(ref["max"])))
 
 
+# What no title or description has: control characters (newline, tab, escape, …; C0, DEL, C1), the Unicode line and
+# paragraph separators and the bidirectional controls. Texts end up in comments and strings of configuration files and
+# in terminals – omaflake's image flake refuses them too (nix/lib/validate.nix).
+CONTROL = re.compile("[\x00-\x1f\x7f-\x9f\u2028\u2029\u202a-\u202e\u2066-\u2069]")
+
+
+def is_text(value) -> bool:
+    """One line of text: a string without control characters"""
+    return isinstance(value, str) and not CONTROL.search(value)
+
+
+def check_texts(where, data: dict, errors: list[str], what: str = "") -> None:
+    """Every title and description (also title_de, description_de, …) is one line of text"""
+    for key, value in data.items():
+        if (key in ("title", "description") or key.startswith(("title_", "description_"))) and not is_text(value):
+            errors.append(f"{where}: {what}{key} is one line of text – no line breaks, tabs or other control characters")
+
+
+def table_of(where, data: dict, key: str, errors: list[str]) -> dict:
+    """data[key] when it is a table (none: an empty one); anything else is an error"""
+    value = data.get(key, {})
+    if isinstance(value, dict):
+        return value
+    errors.append(f"{where}: {key} is a table")
+    return {}
+
+
 def common(where, data: dict, schema: str, tags: set[str] | None, licenses: list[str], errors: list[str],
            author: str, what: str) -> None:
     """What every module, key binding set and look has: $schema, author, license, title/description, tags"""
@@ -127,6 +154,7 @@ def common(where, data: dict, schema: str, tags: set[str] | None, licenses: list
         errors.append(f"{where}: license \"{data.get('license')}\" is not one of source.toml's licenses")
     if not isinstance(data.get("description", ""), str) or not data.get("description", "").strip():
         errors.append(f"{where}: description is a sentence in English")
+    check_texts(where, data, errors)
     if tags is not None:
         given = data.get("tags", [])
         if not isinstance(given, list):
@@ -146,14 +174,18 @@ MODIFIERS = ("Super", "Ctrl", "Alt", "Shift")
 NAMED = {"Return", "Space", "Escape", "Tab", "Backspace", "Left", "Right", "Up", "Down", "PageUp", "PageDown", "Plus",
          "Digit", "Arrow"} \
     | {f"F{i}" for i in range(1, 13)}
-SINGLE = re.compile(r"[a-z0-9`\-=\[\];',./\\]")
+# A key that is its own name: a lowercase letter, a digit or one of - = [ ] ; , . / – nothing that means something
+# inside a quoted string of the programs' configurations (no quotes, backslash, backtick, blanks, control characters).
+# The same as omaflake's image flake takes (nix/lib/validate.nix – it refuses any other key when it builds).
+SINGLE = re.compile(r"[a-z0-9=;,./\[\]-]")
 
 
 def parse_key(key) -> list[tuple[frozenset, str]] | None:
-    if not isinstance(key, str) or not key.strip():
+    """A key's chords, None when it is not one. Chords are separated by one space, nothing before or after."""
+    if not isinstance(key, str) or not key:
         return None
     out = []
-    for chord in key.split():
+    for chord in key.split(" "):
         parts = chord.split("+")
         mods, name = parts[:-1], parts[-1]
         if any(m not in MODIFIERS for m in mods) or len(set(mods)) != len(mods):
@@ -195,6 +227,7 @@ def check_modes(where, modes, errors: list[str]) -> None:
             errors.append(f"{where}: mode {name} has no {', '.join(sorted(extra))}")
         if not isinstance(m.get("title"), str) or not m["title"].strip():
             errors.append(f"{where}: mode {name} needs a title")
+        check_texts(where, m, errors, f"mode {name}: ")
         if "start" in m and not isinstance(m["start"], bool):
             errors.append(f"{where}: mode {name}: start is true or false")
     if modes and sum(1 for m in modes.values() if isinstance(m, dict) and m.get("start")) != 1:
@@ -214,6 +247,7 @@ def check_actions(where, actions, modes: dict, errors: list[str]) -> None:
             errors.append(f"{where}: action {name} has no {', '.join(sorted(extra))}")
         if not isinstance(a.get("title"), str) or not a["title"].strip():
             errors.append(f"{where}: action {name} needs a title")
+        check_texts(where, a, errors, f"action {name}: ")
         keys = as_list(a.get("key"))
         if keys is None or any(parse_key(k) is None for k in keys):
             errors.append(f"{where}: action {name}: key {a.get('key')!r} – e.g. \"Super+Shift+Return\", \"Ctrl+g\", \"Space f f\", or a list")
@@ -298,7 +332,8 @@ def bindings_of(platform: str, refs: list[str], keymaps: list[dict], modules: di
         for action, a in m.get("actions", {}).items():
             keys = as_list(a.get("key")) or []
             for km in keymaps:
-                e = entry_of(km.get("keys", {}).get(ref, {}).get(action)) if not a.get("own") else None
+                of_module = km["keys"].get(ref) if isinstance(km.get("keys"), dict) else None
+                e = entry_of(of_module.get(action)) if isinstance(of_module, dict) and not a.get("own") else None
                 if e and e["key"]:
                     keys = e["key"]
             seqs = [parse_key(k) for k in keys]
@@ -309,6 +344,22 @@ def bindings_of(platform: str, refs: list[str], keymaps: list[dict], modules: di
                         "keys": [x for q in seqs for x in expand(q)], "modes": as_list(a.get("mode")) or [],
                         "own": a.get("own", False), "context": context})
     return out
+
+
+# A name the Nix store takes (not starting with a dot)
+STORE_NAME = re.compile(r"[A-Za-z0-9+_?=-][A-Za-z0-9+._?=-]{0,210}")
+SEARCH_ROOTS = ("~/Downloads", "~/Desktop", "~/Applications", "/Applications")
+
+
+def search_folder(folder: str) -> bool:
+    """A folder a module may have searched for the files it needs: one of SEARCH_ROOTS or a folder below"""
+    for root in SEARCH_ROOTS:
+        if folder == root:
+            return True
+        if folder.startswith(root + "/"):
+            parts = folder[len(root) + 1:].split("/")
+            return all(p and p not in (".", "..") and "\\" not in p and not CONTROL.search(p) for p in parts)
+    return False
 
 
 def check_files(where, files, errors: list[str]) -> None:
@@ -324,8 +375,8 @@ def check_files(where, files, errors: list[str]) -> None:
         extra = set(f) - {"name", "hash", "mode", "title", "from", "search", "url"}
         for key in sorted(extra):
             errors.append(f"{at} has no {key}")
-        if not isinstance(f.get("name"), str) or not f["name"] or "/" in f["name"]:
-            errors.append(f"{at}: name is the requireFile's name (\"Xcode.app\")")
+        if not isinstance(f.get("name"), str) or not STORE_NAME.fullmatch(f["name"]):
+            errors.append(f"{at}: name is the requireFile's name (\"Xcode.app\"): letters, digits and +-._?=")
         if not isinstance(f.get("hash"), str) or not SRI_SHA256.fullmatch(f["hash"]):
             errors.append(f"{at}: hash is the requireFile's sha256 in SRI form (sha256-…=)")
         if f.get("mode", "recursive") not in ("recursive", "flat"):
@@ -333,6 +384,15 @@ def check_files(where, files, errors: list[str]) -> None:
         for key in ("from", "search"):
             if not isinstance(f.get(key, []), list) or not all(isinstance(x, str) and x for x in f.get(key, [])):
                 errors.append(f"{at}: {key} is a list of names")
+        # A module names what to look for, not where on the user's computer to reach (omaflake refuses the same):
+        # plain file names, in the folders downloads and apps are in
+        for name in f.get("from", []) if isinstance(f.get("from", []), list) else []:
+            if isinstance(name, str) and ("/" in name or "\\" in name or name in (".", "..") or CONTROL.search(name)):
+                errors.append(f"{at}: from \"{name}\" is a plain file name")
+        for folder in f.get("search", []) if isinstance(f.get("search", []), list) else []:
+            if isinstance(folder, str) and not search_folder(folder):
+                errors.append(f"{at}: search \"{folder}\" is ~/Downloads, ~/Desktop, ~/Applications, /Applications "
+                              "or a folder in one of them")
         if not f.get("from") or not f.get("search"):
             errors.append(f"{at}: from and search say what to look for where (omaflake finds it by itself then)")
         if "url" in f and not (isinstance(f["url"], str) and f["url"].startswith("https://")):
@@ -388,7 +448,13 @@ def check_keymap(folder: Path, data: dict, licenses: list[str], modules: dict[st
     common(where, data, KEYMAP_SCHEMA, None, licenses, errors, author, "keymap.toml")
     if version_of(data.get("version")) is None:
         errors.append(f"{where}: version is a version like \"1.0.0\" – raise it with every change")
-    for ref, keys in data.get("keys", {}).items():
+    extra = set(data) - {"$schema", "version", "author", "license", "title", "description", "tags", "homepage", "keys"}
+    for key in sorted(extra):
+        if not key.startswith("description_"):
+            errors.append(f"{where}: keymap.toml has no {key}")
+    if not isinstance(data.get("title"), str) or not data.get("title", "").strip():
+        errors.append(f"{where}: title is a short name")
+    for ref, keys in table_of(where, data, "keys", errors).items():
         if not REF.fullmatch(ref) or not isinstance(keys, dict):
             errors.append(f"{where}: [keys.\"<author>/<name>\"] tables, not {ref!r}")
             continue
@@ -397,7 +463,9 @@ def check_keymap(folder: Path, data: dict, licenses: list[str], modules: dict[st
             warnings.append(f"{where}: {ref} is not a module of this catalog – its actions are not checked")
         for action, value in keys.items():
             e = entry_of(value)
-            if e is None or any(parse_key(k) is None for k in e["key"]):
+            if not NAME.fullmatch(action):
+                errors.append(f"{where}: {ref}: action {action!r} – lowercase letters, digits and -")
+            elif e is None or any(parse_key(k) is None for k in e["key"]):
                 errors.append(f"{where}: {ref} {action}: {value!r} – a key, a list of keys, or {{ key, after }}")
             elif here and not any(action in m.get("actions", {}) for m in here):
                 errors.append(f"{where}: {ref} has no action {action}")
@@ -431,14 +499,14 @@ def check_recipe(folder: Path, data: dict, tags: set[str], licenses: list[str], 
     systems = data.get("systems", [])
     if not isinstance(systems, list) or not systems or any(s not in allowed for s in systems):
         errors.append(f"{where}: systems lists some of {', '.join(allowed)}")
-    req = data.get("requirements", {})
+    req = table_of(where, data, "requirements", errors)
     for key in REQUIREMENTS:
         v = req.get(key)
         if not isinstance(v, int) or isinstance(v, bool) or v < 1:
             errors.append(f"{where}: requirements.{key} is a whole number of at least 1")
     for key in set(req) - set(REQUIREMENTS):
         errors.append(f"{where}: requirements has no {key}")
-    vm = data.get("vm", {})
+    vm = table_of(where, data, "vm", errors)
     for key in VM_REQUIRED:
         if key not in vm:
             errors.append(f"{where}: vm.{key} is needed")
@@ -454,7 +522,7 @@ def check_recipe(folder: Path, data: dict, tags: set[str], licenses: list[str], 
         errors.append(f"{where}: network = \"isolated\" exists for NixOS only")
     if "lab" in data and not isinstance(data["lab"], bool):
         errors.append(f"{where}: lab is true or false")
-    loc = data.get("locales", {})
+    loc = table_of(where, data, "locales", errors)
     for key in set(loc) - {"rtl", "languages"}:
         errors.append(f"{where}: locales has no {key} (rtl, languages)")
     if "rtl" in loc and not isinstance(loc["rtl"], bool):
@@ -488,7 +556,7 @@ def check_recipe(folder: Path, data: dict, tags: set[str], licenses: list[str], 
         elif ref and not satisfies(catalog["looks"][ref["id"]], ref):
             errors.append(f"{where}: look {ref['id']} is {catalog['looks'][ref['id']]} here, which the recipe does not allow")
     keymaps = []
-    for value in data.get("keymaps", []):
+    for value in data.get("keymaps", []) if isinstance(data.get("keymaps", []), list) else []:
         ref = reference(value, "key bindings", where, errors)
         if not ref:
             continue
@@ -562,10 +630,6 @@ def check_look(folder: Path, data: dict, tags: set[str], licenses: list[str], er
             errors.append(f"{where}: look.toml needs {key}")
     if version_of(data.get("version")) is None:
         errors.append(f"{where}: version is a version like \"1.0.0\" – raise it with every change")
-    if plain:
-        for key in sorted(LOOK_TABLES & set(data)):
-            errors.append(f"{where}: a plain look sets no colours – no [{key}]")
-        return
     if "$schema" in data and data["$schema"] != LOOK_SCHEMA:
         errors.append(f"{where}: \"$schema\" = {data['$schema']!r} – look.toml names \"{LOOK_SCHEMA}\"")
     for key in data:
@@ -576,6 +640,9 @@ def check_look(folder: Path, data: dict, tags: set[str], licenses: list[str], er
     for key in ("title", "description"):
         if not isinstance(data.get(key, ""), str) or not data.get(key, "x").strip():
             errors.append(f"{where}: {key} is text in English")
+    check_texts(where, data, errors)
+    if "homepage" in data and not is_text(data["homepage"]):
+        errors.append(f"{where}: homepage is an address")
     if licenses and data.get("license") not in licenses:
         errors.append(f"{where}: license \"{data.get('license')}\" is not one of source.toml's licenses")
     look_tags = data.get("tags", [])
@@ -583,8 +650,13 @@ def check_look(folder: Path, data: dict, tags: set[str], licenses: list[str], er
         errors.append(f"{where}: tags is a list of at least one word")
         look_tags = []
     for tag in look_tags:
-        if tag not in tags:
-            errors.append(f"{where}: tag \"{tag}\" is not in tags.toml's [looks] – add it there in the same pull request")
+        if not isinstance(tag, str) or tag not in tags:
+            errors.append(f"{where}: tag {tag!r} is not in tags.toml's [looks] – add it there in the same pull request")
+    if plain:
+        # Everything above holds for a plain look too; it only sets no colours
+        for key in sorted(LOOK_TABLES & set(data)):
+            errors.append(f"{where}: a plain look sets no colours – no [{key}]")
+        return
 
     def color(value, what: str) -> None:
         if not isinstance(value, str) or not COLOR.fullmatch(value):
@@ -597,19 +669,19 @@ def check_look(folder: Path, data: dict, tags: set[str], licenses: list[str], er
         for i, c in enumerate(value):
             color(c, f"{what}[{i}]")
 
-    c = data.get("colors", {})
+    c = table_of(where, data, "colors", errors)
     for key in LOOK_COLORS:
         color(c.get(key), f"colors.{key}")
     for key in set(c) - set(LOOK_COLORS) - {"cursor"}:
         errors.append(f"{where}: colors has no {key}")
     if "cursor" in c:
         color(c["cursor"], "colors.cursor")
-    t = data.get("terminal", {})
+    t = table_of(where, data, "terminal", errors)
     colors(t.get("normal"), "terminal.normal", (8,))
     colors(t.get("bright"), "terminal.bright", (8,))
     for key in set(t) - {"normal", "bright"}:
         errors.append(f"{where}: terminal has no {key}")
-    d = data.get("desktop", {})
+    d = table_of(where, data, "desktop", errors)
     for key, value in d.items():
         if key == "border":
             colors(value, "desktop.border", (1, 2))
@@ -631,7 +703,7 @@ def check_look(folder: Path, data: dict, tags: set[str], licenses: list[str], er
                 errors.append(f"{where}: desktop.cursor_theme is one of {', '.join(CURSORS)}")
         else:
             errors.append(f"{where}: desktop has no {key}")
-    for key, value in data.get("macos", {}).items():
+    for key, value in table_of(where, data, "macos", errors).items():
         if key not in MACOS:
             errors.append(f"{where}: macos has no {key}")
         elif value not in MACOS[key]:
@@ -787,7 +859,8 @@ def build() -> tuple[dict, list[str], list[str]]:
             if f["path"] not in LOOK_FILES:
                 errors.append(f"{folder.relative_to(ROOT)}/{f['path']}: a look has look.toml and maybe preview.png only")
         author, name = folder.relative_to(LOOKS).parts
-        c, t = data.get("colors", {}), data.get("terminal", {})
+        # check_look has named what is not a table or a list; the row is made all the same
+        c, t = (v if isinstance(v, dict) else {} for v in (data.get("colors", {}), data.get("terminal", {})))
         looks[f"{author}/{name}"] = data.get("version", "")
         look_rows.append({
             "id": f"{author}.look.{name}",
@@ -807,7 +880,7 @@ def build() -> tuple[dict, list[str], list[str]]:
             # For a preview without downloading: the main colours and the terminal's
             "swatches": None if data.get("plain") else {"background": c.get("background", ""), "surface": c.get("surface", ""),
                          "text": c.get("text", ""), "accent": c.get("accent", ""), "urgent": c.get("urgent", ""),
-                         "terminal": t.get("normal", []) + t.get("bright", [])},
+                         "terminal": [x for k in ("normal", "bright") for x in (t.get(k) if isinstance(t.get(k), list) else [])]},
             "hash": content_hash(files),
             "files": files,
         })
