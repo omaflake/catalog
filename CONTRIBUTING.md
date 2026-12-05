@@ -122,6 +122,42 @@ search = ["~/Downloads", "~/Desktop"]                 # where to look; not where
 url = "https://developer.apple.com/download/all/?q=Xcode%2027.2"
 ```
 
+**Values a running VM needs** (a runner's token, an auth key, a licence key): they belong to one VM, not to a recipe
+(the same for everyone), an image (shared, exported) or the Nix Store (readable by everyone) – so module.toml lists them
+as `[[inputs]]` and names a command in the guest that takes them – module/v4, omaflake 0.9.0 and later (plan B206).
+The user gives them while the VM runs ("Set Up …" on the VM's page, `omaf setup <vm>`); omaflake runs
+`<command> --omaflake-setup` over SSH with one JSON object on standard input (every value a string, `{"url": "…",
+"token": "…"}`) and the command exits 0 when it is done – what it prints goes to the job's log, so never print a secret.
+omaflake waits in the guest until the command is on the PATH. An input with `keep` is kept for the VM – a secret in the
+Keychain or the Secret Service, a plain value in the VM's folder – and offered again next time; without `keep` it is
+used once.
+
+```toml
+"$schema" = "https://omaflake.dev/schema/module/v4.json"
+
+[setup]
+command = "github-runner-setup"   # on the guest's PATH (environment.systemPackages)
+# run = "every-start"             # again at every start, with the kept values (every input needs keep); default "once"
+
+[[inputs]]
+name = "url"                      # the JSON key: a–z, 0–9, _
+title = "Repository or organisation"
+title_de = "Repository oder Organisation"   # optional
+help = "https://github.com/<owner>/<repo>"  # optional, also help_de
+keep = true                       # optional: kept for the VM
+
+[[inputs]]
+name = "token"
+title = "Registration token"
+secret = true                     # asked hidden, kept (with keep) only in the Keychain or the Secret Service
+
+[[inputs]]
+name = "group"
+title = "Runner group"
+keep = true
+default = ""                      # optional: offered when nothing is kept; "" makes the input optional (not for a secret)
+```
+
 A program with **modes** (Zellij's pane mode, Hyprland's resize submap) names them, and its actions say where they
 work and where they lead – so that people can see the way to a key (Ctrl+g › p › n) and a key binding set can change
 it:

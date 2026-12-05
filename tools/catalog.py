@@ -33,6 +33,11 @@ MODULE_SCHEMA = "https://omaflake.dev/schema/module/v2.json"
 # module/v3 (omaflake 0.8.3, plan B198): v2 and `[[files]]` – only modules that need files use it, so older omaflakes
 # keep reading every other module
 MODULE_SCHEMA_V3 = "https://omaflake.dev/schema/module/v3.json"
+# module/v4 (omaflake 0.9.0, plan B206): v3 and `[[inputs]]` and `[setup]` – values a running VM's module needs (a
+# runner's token), handed to a command in the guest; only modules that need them use it
+MODULE_SCHEMA_V4 = "https://omaflake.dev/schema/module/v4.json"
+INPUT_NAME = re.compile(r"[a-z][a-z0-9_]{0,31}")
+COMMAND_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,63}")
 SRI_SHA256 = re.compile(r"sha256-[A-Za-z0-9+/]{43}=")
 KEYMAP_SCHEMA = "https://omaflake.dev/schema/keymap/v2.json"
 LOOK_SCHEMA = "https://omaflake.dev/schema/look/v1.json"
@@ -339,6 +344,54 @@ def check_files(where, files, errors: list[str]) -> None:
             errors.append(f"{at}: url is an https:// address")
 
 
+def check_setup(where, inputs, setup, errors: list[str]) -> None:
+    """module/v4's [[inputs]] and [setup] (plan B206) – the same rules as omaflake's module_setup::problem"""
+    if not isinstance(inputs, list):
+        errors.append(f"{where}: inputs is a list of [[inputs]] tables")
+        return
+    if setup is None:
+        if inputs:
+            errors.append(f"{where}: a module with inputs needs [setup]")
+        return
+    if not isinstance(setup, dict):
+        errors.append(f"{where}: setup is a table")
+        return
+    for key in sorted(set(setup) - {"command", "run"}):
+        errors.append(f"{where}: setup has no {key}")
+    if not isinstance(setup.get("command"), str) or not COMMAND_NAME.fullmatch(setup["command"]):
+        errors.append(f"{where}: setup.command is one word of a–z, A–Z, 0–9 and ._+- (a command on the guest's PATH)")
+    run = setup.get("run", "once")
+    if run not in ("once", "every-start"):
+        errors.append(f"{where}: setup.run is once or every-start")
+    seen = set()
+    for i, inp in enumerate(inputs):
+        at = f"{where}: inputs[{i}]"
+        if not isinstance(inp, dict):
+            errors.append(f"{at} is a table")
+            continue
+        for key in sorted(set(inp) - {"name", "title", "title_de", "help", "help_de", "secret", "keep", "default"}):
+            errors.append(f"{at} has no {key}")
+        name = inp.get("name")
+        if not isinstance(name, str) or not INPUT_NAME.fullmatch(name):
+            errors.append(f"{at}: name is 1–32 characters a–z, 0–9, _ starting with a letter")
+        elif name in seen:
+            errors.append(f"{at}: {name} twice")
+        else:
+            seen.add(name)
+        if not isinstance(inp.get("title"), str) or not inp["title"].strip():
+            errors.append(f"{at}: title is what the user is asked for")
+        for key in ("title_de", "help", "help_de", "default"):
+            if key in inp and not isinstance(inp[key], str):
+                errors.append(f"{at}: {key} is text")
+        for key in ("secret", "keep"):
+            if key in inp and not isinstance(inp[key], bool):
+                errors.append(f"{at}: {key} is true or false")
+        if inp.get("secret") and "default" in inp:
+            errors.append(f"{at}: a secret has no default")
+        if run == "every-start" and not inp.get("keep"):
+            errors.append(f"{at}: a setup at every start needs every input kept (keep = true)")
+
+
 def check_module(folder: Path, data: dict, tags: set[str], licenses: list[str], capabilities: dict,
                  errors: list[str]) -> None:
     where = folder.relative_to(ROOT)
@@ -347,14 +400,21 @@ def check_module(folder: Path, data: dict, tags: set[str], licenses: list[str], 
         errors.append(f"{where}: author and name use lowercase letters, digits and -")
     if platform not in PLATFORMS:
         errors.append(f"{where}: the platform folder is nixos or macos, not {platform}")
-    v3 = data.get("$schema") == MODULE_SCHEMA_V3
-    common(where, data, MODULE_SCHEMA_V3 if v3 else MODULE_SCHEMA, tags, licenses, errors, author, "module.toml")
+    v4 = data.get("$schema") == MODULE_SCHEMA_V4
+    v3 = v4 or data.get("$schema") == MODULE_SCHEMA_V3
+    schema = MODULE_SCHEMA_V4 if v4 else MODULE_SCHEMA_V3 if v3 else MODULE_SCHEMA
+    common(where, data, schema, tags, licenses, errors, author, "module.toml")
     extra = set(data) - {"$schema", "version", "author", "license", "title", "description", "tags", "homepage",
                          "provides", "needs", "enhances", "runs_in", "desktop", "own_keys", "unfree", "modes", "actions",
-                         *(["files"] if v3 else [])}
+                         *(["files"] if v3 else []), *(["inputs", "setup"] if v4 else [])}
     if "files" in data and not v3:
-        errors.append(f"{where}: files needs \"$schema\" = \"{MODULE_SCHEMA_V3}\"")
+        errors.append(f"{where}: files needs \"$schema\" = \"{MODULE_SCHEMA_V3}\" or later")
+    for key in ("inputs", "setup"):
+        if key in data and not v4:
+            errors.append(f"{where}: {key} needs \"$schema\" = \"{MODULE_SCHEMA_V4}\"")
     check_files(where, data.get("files", []) if v3 else [], errors)
+    if v4:
+        check_setup(where, data.get("inputs", []), data.get("setup"), errors)
     for key in sorted(extra):
         if not key.startswith("description_"):
             errors.append(f"{where}: module.toml has no {key}")

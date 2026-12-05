@@ -4,7 +4,9 @@
 # on, at every start of the VM.
 #
 # Nothing about the repository is in the image: a recipe is the same for everyone, so which repository or organisation
-# the runner serves and its registration token are given in the running VM, from the Mac:
+# the runner serves and its registration token are given in the running VM – in omaflake (module/v4, plan B206: the
+# VM's "Set Up GitHub Actions runner …" in the app, or `omaf setup <vm>`; the URL is kept for the VM, the token is not),
+# or by hand from the Mac:
 #
 #   omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>   # the token on standard input
 #
@@ -59,7 +61,7 @@ let
 
   setup = pkgs.writeShellApplication {
     name = "github-runner-setup";
-    runtimeInputs = [ runner ];
+    runtimeInputs = [ runner pkgs.jq ];
     text = ''
       usage() {
         cat <<'EOF'
@@ -80,28 +82,39 @@ let
       EOF
       }
       [ $# -ge 1 ] || { usage >&2; exit 2; }
-      case "$1" in -h|--help) usage; exit 0 ;; esac
-      url=$1; shift
       name=$(/usr/sbin/scutil --get LocalHostName 2>/dev/null || /bin/hostname -s)
       extra=""
       group=""
-      while [ $# -gt 0 ]; do
-        case "$1" in
-          --name) name=$2; shift 2 ;;
-          --labels) extra=",$2"; shift 2 ;;
-          --group) group=$2; shift 2 ;;
-          *) usage >&2; exit 2 ;;
-        esac
-      done
-
       token=""
-      if [ -t 0 ]; then
-        printf 'Registration token: ' >&2
-        IFS= read -rs token; echo >&2
+      if [ "$1" = --omaflake-setup ]; then
+        # From omaflake ("Set Up …" in the app, `omaf setup`; module/v4, plan B206): the values as one JSON object on
+        # standard input – the token never on a command line
+        json=$(cat)
+        value() { jq -r --arg k "$1" '.[$k] // empty' <<<"$json"; }
+        url=$(value url)
+        token=$(value token)
+        group=$(value group)
+        [ -n "$url" ] || { echo "github-runner-setup: no URL" >&2; exit 2; }
       else
-        # `omaf ssh <vm> <command>` gives no terminal: say what it waits for (the pasted token stays visible)
-        echo "Paste the registration token and press Return:" >&2
-        IFS= read -r token || true   # a token without a final newline is read too
+        case "$1" in -h|--help) usage; exit 0 ;; esac
+        url=$1; shift
+        while [ $# -gt 0 ]; do
+          case "$1" in
+            --name) name=$2; shift 2 ;;
+            --labels) extra=",$2"; shift 2 ;;
+            --group) group=$2; shift 2 ;;
+            *) usage >&2; exit 2 ;;
+          esac
+        done
+
+        if [ -t 0 ]; then
+          printf 'Registration token: ' >&2
+          IFS= read -rs token; echo >&2
+        else
+          # `omaf ssh <vm> <command>` gives no terminal: say what it waits for (the pasted token stays visible)
+          echo "Paste the registration token and press Return:" >&2
+          IFS= read -r token || true   # a token without a final newline is read too
+        fi
       fi
       [ -n "$token" ] || { echo "github-runner-setup: no token on standard input" >&2; exit 2; }
 
