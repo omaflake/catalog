@@ -64,18 +64,18 @@ bindings `omaflake/default`.
 
 `omaflake/macos/github-runner` (with Xcode) and `omaflake/nixos/github-runner` (with Docker) are VMs that serve as
 self-hosted runners and stay registered. Both run side by side on one Mac – a macOS runner cannot run Linux jobs.
-Build one and create a VM of it (the app, or `omaf build` and `omaf new`), start it, then register it once (omaflake
-0.9.0 or later): **Set Up GitHub Actions runner …** on the VM's page in the app, or
+Build one and create a VM of it (omaflake 0.9.0 or later): the New VM form asks for the repository's or the
+organisation's URL – the one the token was made for –, the registration token (GitHub: Settings → Actions → Runners →
+New self-hosted runner; the value after `--token`, valid for an hour) and an organisation's runner group (empty:
+Default). omaflake registers the runner at the VM's first start. On the command line:
 
 ```sh
-omaf setup <vm>
+omaf new <vm> -r macos/github-runner --set url=https://github.com/<org>   # asks for the token in a terminal
 ```
 
-It asks for the repository's or the organisation's URL – the one the token was made for – and the registration token
-(GitHub: Settings → Actions → Runners → New self-hosted runner; the value after `--token`, valid for an hour), and an
-organisation's runner group (empty: Default). The token goes to the VM over SSH and is not kept; the URL is kept for the
-next time. By hand, from the Mac's Terminal: `omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>`,
-then paste the token.
+The token goes to the VM over SSH and is not kept; the URL is. Another URL or a new registration later: **Settings …**
+on the VM's page, or `omaf settings <vm>` (handed to the VM at once while it runs). By hand, from the Mac's Terminal:
+`omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>`, then paste the token.
 
 From then on the runner starts with the VM. Labels: `self-hosted`, `macOS` or `Linux`, `ARM64`, `omaflake` (more
 with `--labels`, by hand); a workflow picks one with `runs-on: [self-hosted, macOS]` or `[self-hosted, Linux]`.

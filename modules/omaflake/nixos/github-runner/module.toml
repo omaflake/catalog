@@ -1,39 +1,44 @@
 # Module nixos/github-runner – a self-hosted GitHub Actions runner. What it does is default.nix next to this file.
 
 "$schema" = "https://omaflake.dev/schema/module/v4.json"
-version = "2.0.0"
+version = "2.1.0"
 author = "omaflake"
 license = "MIT"
 title = "GitHub Actions runner"
-description = "GitHub's self-hosted Actions runner as a user service, started at every start of the VM. Register it once while the VM runs: Set Up GitHub Actions runner … on the VM's page, or omaf setup <vm> – the URL of the repository or organisation and a registration token. Labels: self-hosted, Linux, ARM64 or X64, omaflake; with the module docker, container jobs work too."
-description_de = "GitHubs selbst gehosteter Actions-Runner als Nutzerdienst, bei jedem Start der VM gestartet. Einmal registrieren, während die VM läuft: GitHub Actions runner einrichten … auf der Seite der VM, oder omaf setup <vm> – die URL des Repositorys oder der Organisation und ein Registrierungstoken. Labels: self-hosted, Linux, ARM64 oder X64, omaflake; mit dem Modul docker gehen auch Container-Jobs."
+description = "GitHub's self-hosted Actions runner as a user service, started at every start of the VM. Registered at the VM's first start with what the New VM form asks for – the URL of the repository or organisation and a registration token; changed later in the VM's settings (Settings … on the VM's page, or omaf settings <vm>). Labels: self-hosted, Linux, ARM64 or X64, omaflake; with the module docker, container jobs work too."
+description_de = "GitHubs selbst gehosteter Actions-Runner als Nutzerdienst, bei jedem Start der VM gestartet. Beim ersten Start der VM registriert, mit dem, was das Formular „Neue VM“ fragt – die URL des Repositorys oder der Organisation und ein Registrierungstoken; später in den Einstellungen der VM änderbar („Einstellungen …“ auf der Seite der VM, oder omaf settings <vm>). Labels: self-hosted, Linux, ARM64 oder X64, omaflake; mit dem Modul docker gehen auch Container-Jobs."
 tags = ["ci", "development"]
 
-# What omaflake asks for while the VM runs (plan B206) and hands to github-runner-setup as JSON on standard input
+# What omaflake asks for in the New VM form and the VM's settings (plan B206); handed to github-runner-setup as JSON on
+# standard input – at the VM's first start, and at once when the settings change while it runs
 [setup]
 command = "github-runner-setup"
 
-[[inputs]]
+[[fields]]
 name = "url"
+type = "text"
+when = "always"
+required = true
 title = "Repository or organisation"
 title_de = "Repository oder Organisation"
-help = "https://github.com/<owner>/<repo>, or https://github.com/<org> for a runner of the whole organisation – the one the token was made for."
-help_de = "https://github.com/<owner>/<repo>, oder https://github.com/<org> für einen Runner der ganzen Organisation – die, für die das Token erstellt wurde."
-keep = true
+help = "https://github.com/<owner>/<repo>, or https://github.com/<org> for a runner of the whole organisation – the one the token was made for. Another URL needs a new token."
+help_de = "https://github.com/<owner>/<repo>, oder https://github.com/<org> für einen Runner der ganzen Organisation – die, für die das Token erstellt wurde. Eine andere URL braucht ein neues Token."
 
-[[inputs]]
+[[fields]]
 name = "token"
+type = "secret"
+when = "always"
+required = true
 title = "Registration token"
 title_de = "Registrierungstoken"
-help = "GitHub: Settings → Actions → Runners → New self-hosted runner – the value after --token. Valid for an hour, used once."
-help_de = "GitHub: Settings → Actions → Runners → New self-hosted runner – der Wert nach --token. Eine Stunde gültig, wird einmal gebraucht."
-secret = true
+help = "GitHub: Settings → Actions → Runners → New self-hosted runner – the value after --token. Valid for an hour, used once and not kept."
+help_de = "GitHub: Settings → Actions → Runners → New self-hosted runner – der Wert nach --token. Eine Stunde gültig, wird einmal gebraucht und nicht aufbewahrt."
 
-[[inputs]]
+[[fields]]
 name = "group"
+type = "text"
+when = "always"
 title = "Runner group"
 title_de = "Runner-Gruppe"
 help = "An organisation's runner group; empty: Default."
 help_de = "Die Runner-Gruppe einer Organisation; leer: Default."
-keep = true
-default = ""
