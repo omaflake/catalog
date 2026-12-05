@@ -4,7 +4,9 @@
 # start of the VM. The NixOS twin of omaflake/macos/github-runner – the same commands, the same files.
 #
 # Nothing about the repository is in the image: a recipe is the same for everyone, so which repository or organisation
-# the runner serves and its registration token are given in the running VM, from the Mac:
+# the runner serves and its registration token are given in the running VM – in omaflake (module/v4, plan B206: the
+# VM's "Set Up GitHub Actions runner …" in the app, or `omaf setup <vm>`; the URL is kept for the VM, the token is not),
+# or by hand from the Mac:
 #
 #   omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>   # then paste the token
 #
@@ -66,7 +68,7 @@ let
 
   setup = pkgs.writeShellApplication {
     name = "github-runner-setup";
-    runtimeInputs = [ runner pkgs.systemd pkgs.hostname ];
+    runtimeInputs = [ runner pkgs.systemd pkgs.hostname pkgs.jq ];
     text = ''
       usage() {
         cat <<'EOF'
@@ -87,21 +89,33 @@ let
       EOF
       }
       [ $# -ge 1 ] || { usage >&2; exit 2; }
-      case "$1" in -h|--help) usage; exit 0 ;; esac
-      url=$1; shift
       name=$(hostname -s)
       extra=""
       group=""
-      while [ $# -gt 0 ]; do
-        case "$1" in
-          --name) name=$2; shift 2 ;;
-          --labels) extra=",$2"; shift 2 ;;
-          --group) group=$2; shift 2 ;;
-          *) usage >&2; exit 2 ;;
-        esac
-      done
+      token=""
+      if [ "$1" = --omaflake-setup ]; then
+        # From omaflake ("Set Up …" in the app, `omaf setup`; module/v4, plan B206): the values as one JSON object on
+        # standard input – the token never on a command line
+        json=$(cat)
+        value() { jq -r --arg k "$1" '.[$k] // empty' <<<"$json"; }
+        url=$(value url)
+        token=$(value token)
+        group=$(value group)
+        [ -n "$url" ] || { echo "github-runner-setup: no URL" >&2; exit 2; }
+      else
+        case "$1" in -h|--help) usage; exit 0 ;; esac
+        url=$1; shift
+        while [ $# -gt 0 ]; do
+          case "$1" in
+            --name) name=$2; shift 2 ;;
+            --labels) extra=",$2"; shift 2 ;;
+            --group) group=$2; shift 2 ;;
+            *) usage >&2; exit 2 ;;
+          esac
+        done
 
-      ${readToken "Registration token"}
+        ${readToken "Registration token"}
+      fi
       [ -n "$token" ] || { echo "github-runner-setup: no token on standard input" >&2; exit 2; }
 
       ${common}

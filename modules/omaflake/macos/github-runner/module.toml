@@ -1,10 +1,39 @@
 # Module macos/github-runner – a self-hosted GitHub Actions runner. What it does is default.nix next to this file.
 
-"$schema" = "https://omaflake.dev/schema/module/v2.json"
-version = "1.0.0"
+"$schema" = "https://omaflake.dev/schema/module/v4.json"
+version = "2.0.0"
 author = "omaflake"
 license = "MIT"
 title = "GitHub Actions runner"
-description = "GitHub's self-hosted Actions runner, started in the user's session at every start of the VM. Register it once from the Mac: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, the registration token on standard input. Labels: self-hosted, macOS, ARM64, omaflake."
-description_de = "GitHubs selbst gehosteter Actions-Runner, in der Sitzung des Nutzers bei jedem Start der VM gestartet. Einmal vom Mac aus registrieren: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, das Registrierungstoken auf der Standardeingabe. Labels: self-hosted, macOS, ARM64, omaflake."
+description = "GitHub's self-hosted Actions runner, started in the user's session at every start of the VM. Register it once while the VM runs: Set Up GitHub Actions runner … on the VM's page, or omaf setup <vm> – the URL of the repository or organisation and a registration token. Labels: self-hosted, macOS, ARM64, omaflake."
+description_de = "GitHubs selbst gehosteter Actions-Runner, in der Sitzung des Nutzers bei jedem Start der VM gestartet. Einmal registrieren, während die VM läuft: GitHub Actions runner einrichten … auf der Seite der VM, oder omaf setup <vm> – die URL des Repositorys oder der Organisation und ein Registrierungstoken. Labels: self-hosted, macOS, ARM64, omaflake."
 tags = ["ci", "development"]
+
+# What omaflake asks for while the VM runs (plan B206) and hands to github-runner-setup as JSON on standard input
+[setup]
+command = "github-runner-setup"
+
+[[inputs]]
+name = "url"
+title = "Repository or organisation"
+title_de = "Repository oder Organisation"
+help = "https://github.com/<owner>/<repo>, or https://github.com/<org> for a runner of the whole organisation – the one the token was made for."
+help_de = "https://github.com/<owner>/<repo>, oder https://github.com/<org> für einen Runner der ganzen Organisation – die, für die das Token erstellt wurde."
+keep = true
+
+[[inputs]]
+name = "token"
+title = "Registration token"
+title_de = "Registrierungstoken"
+help = "GitHub: Settings → Actions → Runners → New self-hosted runner – the value after --token. Valid for an hour, used once."
+help_de = "GitHub: Settings → Actions → Runners → New self-hosted runner – der Wert nach --token. Eine Stunde gültig, wird einmal gebraucht."
+secret = true
+
+[[inputs]]
+name = "group"
+title = "Runner group"
+title_de = "Runner-Gruppe"
+help = "An organisation's runner group; empty: Default."
+help_de = "Die Runner-Gruppe einer Organisation; leer: Default."
+keep = true
+default = ""

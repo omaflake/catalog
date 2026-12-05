@@ -64,20 +64,24 @@ bindings `omaflake/default`.
 
 `omaflake/macos/github-runner` (with Xcode) and `omaflake/nixos/github-runner` (with Docker) are VMs that serve as
 self-hosted runners and stay registered. Both run side by side on one Mac – a macOS runner cannot run Linux jobs.
-Build one and create a VM of it (the app, or `omaf build` and `omaf new`), start it, then register it once from the
-Mac's Terminal. The URL is the repository's or the organisation's the token was made for (GitHub: Settings → Actions
-→ Runners → New self-hosted runner; the value after `--token`, valid for an hour):
+Build one and create a VM of it (the app, or `omaf build` and `omaf new`), start it, then register it once (omaflake
+0.9.0 or later): **Set Up GitHub Actions runner …** on the VM's page in the app, or
 
 ```sh
-omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>   # then paste the token, Return
+omaf setup <vm>
 ```
 
+It asks for the repository's or the organisation's URL – the one the token was made for – and the registration token
+(GitHub: Settings → Actions → Runners → New self-hosted runner; the value after `--token`, valid for an hour), and an
+organisation's runner group (empty: Default). The token goes to the VM over SSH and is not kept; the URL is kept for the
+next time. By hand, from the Mac's Terminal: `omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>`,
+then paste the token.
+
 From then on the runner starts with the VM. Labels: `self-hosted`, `macOS` or `Linux`, `ARM64`, `omaflake` (more
-with `--labels`); a workflow picks one with `runs-on: [self-hosted, macOS]` or `[self-hosted, Linux]`.
+with `--labels`, by hand); a workflow picks one with `runs-on: [self-hosted, macOS]` or `[self-hosted, Linux]`.
 `github-runner-remove` unregisters it with a removal token. Jobs run code in the VM with its user's rights: give
 the runner only to repositories whose workflows you trust – on a public repository require approval for outside
-contributors, and keep it out of `pull_request_target` workflows. The app cannot ask for the token yet (omaflake
-plan B206).
+contributors, and keep it out of `pull_request_target` workflows.
 
 ## Modules
 
