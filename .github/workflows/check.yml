@@ -20,11 +20,25 @@ jobs:
       # Every recipe valid, catalog.json up to date (the runner's Python 3.12); warnings show in the log for the reviewers
       - run: python3 tools/catalog.py --check
 
-  # OPEN: evaluate (and build) every changed recipe against omaflake's image flake – omaflake/omaflake's nix/, with
-  # this checkout as its input omaflake-recipes:
-  #   nix flake check --no-build path:<omaflake>/nix --override-input omaflake-recipes path:$PWD/recipes
-  # (NixOS on an arm64 Linux runner, macOS evaluation on a macOS runner – a nix-darwin build needs a macOS base). Needs
-  # omaflake/omaflake to be public, or a token with read access to it.
+  # Every recipe, module, look and key binding set evaluates against omaflake's image flake as it is on its main –
+  # what the catalog's own check cannot see (a module's Nix, the flake's checks of looks and keys). Nothing is built.
+  # OPEN: build the changed recipes (NixOS on an arm64 Linux runner; a nix-darwin build needs a macOS base).
+  image-flake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: catalog
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: omaflake/omaflake
+          path: omaflake
+          persist-credentials: false
+      - uses: cachix/install-nix-action@448cde739abec1eaf0646249e3d25bb8d9bc7702 # v31.11.2
+        with:
+          extra_nix_config: experimental-features = nix-command flakes
+      - run: nix flake check --all-systems --no-build "path:$PWD/omaflake/nix" --override-input omaflake-catalog "path:$PWD/catalog"
 
   licences:
     uses: falkoss/starterpack/.github/workflows/reuse.yml@1e2fad7b6afb0f45f7d62d6a9472c97484ff4585
