@@ -4,9 +4,9 @@
 # start of the VM. The NixOS twin of omaflake/macos/github-runner – the same commands, the same files.
 #
 # Nothing about the repository is in the image: a recipe is the same for everyone, so which repository or organisation
-# the runner serves and its registration token are given in the running VM – in omaflake (module/v4, plan B206: the
-# VM's "Set Up GitHub Actions runner …" in the app, or `omaf setup <vm>`; the URL is kept for the VM, the token is not),
-# or by hand from the Mac:
+# the runner serves and its registration token belong to the VM – in omaflake (module/v4, plan B206: asked in the New VM
+# form, changed in the VM's settings or with `omaf settings <vm>`; omaflake hands them to github-runner-setup at the
+# VM's first start and after a change; the URL is kept for the VM, the token is not), or by hand from the Mac:
 #
 #   omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>   # then paste the token
 #
@@ -94,14 +94,24 @@ let
       group=""
       token=""
       if [ "$1" = --omaflake-setup ]; then
-        # From omaflake ("Set Up …" in the app, `omaf setup`; module/v4, plan B206): the values as one JSON object on
-        # standard input – the token never on a command line
+        # From omaflake (the VM's settings in the app, `omaf settings`; module/v4, plan B206): the values as one JSON
+        # object on standard input – the token never on a command line. Without a token (it is used once and not
+        # kept): nothing to do while the runner is registered with this URL; another URL needs a new token
         json=$(cat)
         value() { jq -r --arg k "$1" '.[$k] // empty' <<<"$json"; }
         url=$(value url)
         token=$(value token)
         group=$(value group)
         [ -n "$url" ] || { echo "github-runner-setup: no URL" >&2; exit 2; }
+        if [ -z "$token" ]; then
+          registered=$(grep -o '"gitHubUrl": *"[^"]*"' "$HOME/.github-runner/.runner" 2>/dev/null | sed 's/.*: *"//; s/"$//' || true)
+          if [ -n "$registered" ] && [ "''${registered%/}" = "''${url%/}" ]; then
+            echo "The runner is registered with $url already."
+            exit 0
+          fi
+          echo "github-runner-setup: a new registration token is needed to register with $url" >&2
+          exit 2
+        fi
       else
         case "$1" in -h|--help) usage; exit 0 ;; esac
         url=$1; shift

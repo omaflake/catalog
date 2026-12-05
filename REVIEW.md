@@ -22,8 +22,10 @@ network. Read every file.
       Mac); SSH stays key-only.
 - [ ] Network services in the guest listen only where the recipe says they do and why; no new users with passwords.
 - [ ] `allowUnfree` / insecure packages only where named and needed; the description says so.
-- [ ] A `[setup]` command (module/v4) reads its inputs only from standard input, never prints or logs a secret, and
-      puts nothing of them into the Nix Store or world-readable files; it exits 0 only when it is done.
+- [ ] A `[setup]` command (module/v4) reads a VM's field values only from standard input, never prints or logs a
+      secret, and puts nothing of them into the Nix Store or world-readable files; it exits 0 only when it is done.
+- [ ] A build field (`omaflake.fields.<name>`, module/v4) is used as data – quoted (`lib.escapeShellArg`, `toJSON`),
+      never spliced into Nix or a script as code; nothing secret is asked at the build.
 - [ ] Scripts, binaries and assets: scripts are readable; no prebuilt binaries – packages come from nixpkgs or are
       built from pinned sources; icons and plists are what they claim to be.
 

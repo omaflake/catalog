@@ -33,10 +33,13 @@ MODULE_SCHEMA = "https://omaflake.dev/schema/module/v2.json"
 # module/v3 (omaflake 0.8.3, plan B198): v2 and `[[files]]` – only modules that need files use it, so older omaflakes
 # keep reading every other module
 MODULE_SCHEMA_V3 = "https://omaflake.dev/schema/module/v3.json"
-# module/v4 (omaflake 0.9.0, plan B206): v3 and `[[inputs]]` and `[setup]` – values a running VM's module needs (a
-# runner's token), handed to a command in the guest; only modules that need them use it
+# module/v4 (omaflake 0.9.0, plan B206): v2 and `[[fields]]` and `[setup]` – what a module asks for: at the build (built
+# into the image; v3's `[[files]]` are file fields of the build) or for a VM (handed to a command in the guest); only
+# modules that ask for something use it
 MODULE_SCHEMA_V4 = "https://omaflake.dev/schema/module/v4.json"
-INPUT_NAME = re.compile(r"[a-z][a-z0-9_]{0,31}")
+FIELD_NAME = re.compile(r"[a-z][a-z0-9_]{0,31}")
+FIELD_TYPES = ("text", "secret", "file", "choice", "number", "switch")
+FIELD_WHENS = ("build", "create", "always")
 COMMAND_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,63}")
 SRI_SHA256 = re.compile(r"sha256-[A-Za-z0-9+/]{43}=")
 KEYMAP_SCHEMA = "https://omaflake.dev/schema/keymap/v2.json"
@@ -344,52 +347,99 @@ def check_files(where, files, errors: list[str]) -> None:
             errors.append(f"{at}: url is an https:// address")
 
 
-def check_setup(where, inputs, setup, errors: list[str]) -> None:
-    """module/v4's [[inputs]] and [setup] (plan B206) – the same rules as omaflake's module_setup::problem"""
-    if not isinstance(inputs, list):
-        errors.append(f"{where}: inputs is a list of [[inputs]] tables")
+def check_value(f: dict) -> str | None:
+    """A field's default as omaflake's ModuleField::check takes it (None: fine)"""
+    d, kind = f["default"], f.get("type")
+    if kind == "text":
+        return None if isinstance(d, str) else "a text"
+    if kind == "choice":
+        return None if isinstance(d, str) and d in f.get("options", []) else "one of the options"
+    if kind == "number":
+        if not isinstance(d, int) or isinstance(d, bool):
+            return "a whole number"
+        if ("min" in f and d < f["min"]) or ("max" in f and d > f["max"]):
+            return "within min and max"
+        return None
+    if kind == "switch":
+        return None if isinstance(d, bool) else "true or false"
+    return "none – a secret or a file has no default"
+
+
+def check_fields(where, fields, setup, errors: list[str]) -> None:
+    """module/v4's [[fields]] and [setup] (plan B206) – the same rules as omaflake's module_fields::problem"""
+    if not isinstance(fields, list):
+        errors.append(f"{where}: fields is a list of [[fields]] tables")
         return
-    if setup is None:
-        if inputs:
-            errors.append(f"{where}: a module with inputs needs [setup]")
-        return
-    if not isinstance(setup, dict):
-        errors.append(f"{where}: setup is a table")
-        return
-    for key in sorted(set(setup) - {"command", "run"}):
-        errors.append(f"{where}: setup has no {key}")
-    if not isinstance(setup.get("command"), str) or not COMMAND_NAME.fullmatch(setup["command"]):
-        errors.append(f"{where}: setup.command is one word of a–z, A–Z, 0–9 and ._+- (a command on the guest's PATH)")
-    run = setup.get("run", "once")
-    if run not in ("once", "every-start"):
-        errors.append(f"{where}: setup.run is once or every-start")
+    if setup is not None:
+        if not isinstance(setup, dict):
+            errors.append(f"{where}: setup is a table")
+            setup = None
+        else:
+            for key in sorted(set(setup) - {"command"}):
+                errors.append(f"{where}: setup has no {key}")
+            if not isinstance(setup.get("command"), str) or not COMMAND_NAME.fullmatch(setup["command"]):
+                errors.append(f"{where}: setup.command is one word of a–z, A–Z, 0–9 and ._+- (a command on the guest's PATH)")
+    file_keys = {"store", "hash", "mode", "from", "search", "url"}
     seen = set()
-    for i, inp in enumerate(inputs):
-        at = f"{where}: inputs[{i}]"
-        if not isinstance(inp, dict):
+    for i, f in enumerate(fields):
+        at = f"{where}: fields[{i}]"
+        if not isinstance(f, dict):
             errors.append(f"{at} is a table")
             continue
-        for key in sorted(set(inp) - {"name", "title", "title_de", "help", "help_de", "secret", "keep", "default"}):
+        known = {"name", "type", "when", "title", "title_de", "help", "help_de", "required", "default", "options",
+                 "min", "max", "step", "accept", "keep"} | file_keys
+        for key in sorted(set(f) - known):
             errors.append(f"{at} has no {key}")
-        name = inp.get("name")
-        if not isinstance(name, str) or not INPUT_NAME.fullmatch(name):
+        name, kind, when = f.get("name"), f.get("type"), f.get("when")
+        if not isinstance(name, str) or not FIELD_NAME.fullmatch(name):
             errors.append(f"{at}: name is 1–32 characters a–z, 0–9, _ starting with a letter")
         elif name in seen:
             errors.append(f"{at}: {name} twice")
         else:
             seen.add(name)
-        if not isinstance(inp.get("title"), str) or not inp["title"].strip():
+        if kind not in FIELD_TYPES:
+            errors.append(f"{at}: type is one of {', '.join(FIELD_TYPES)}")
+        if when not in FIELD_WHENS:
+            errors.append(f"{at}: when is build, create or always")
+        if not isinstance(f.get("title"), str) or not f["title"].strip():
             errors.append(f"{at}: title is what the user is asked for")
-        for key in ("title_de", "help", "help_de", "default"):
-            if key in inp and not isinstance(inp[key], str):
+        for key in ("title_de", "help", "help_de"):
+            if key in f and not isinstance(f[key], str):
                 errors.append(f"{at}: {key} is text")
-        for key in ("secret", "keep"):
-            if key in inp and not isinstance(inp[key], bool):
+        for key in ("required", "keep"):
+            if key in f and not isinstance(f[key], bool):
                 errors.append(f"{at}: {key} is true or false")
-        if inp.get("secret") and "default" in inp:
-            errors.append(f"{at}: a secret has no default")
-        if run == "every-start" and not inp.get("keep"):
-            errors.append(f"{at}: a setup at every start needs every input kept (keep = true)")
+        if kind == "secret" and when == "build":
+            errors.append(f"{at}: a secret is never built into an image – when = \"create\" or \"always\"")
+        if kind == "file" and when == "build":
+            if "store" not in f or "hash" not in f:
+                errors.append(f"{at}: a file for the build needs store (the requireFile's name) and hash")
+            check_files(at, [{("name" if k == "store" else k): v for k, v in f.items() if k in file_keys | {"title"}}], errors)
+        elif set(f) & file_keys:
+            errors.append(f"{at}: store, hash, mode, from, search and url are for a file of the build")
+        if kind in ("secret", "file") and "default" in f:
+            errors.append(f"{at}: a {kind} has no default")
+        elif "default" in f and (why := check_value(f)):
+            errors.append(f"{at}: the default is {why}")
+        if f.get("keep") and kind != "secret":
+            errors.append(f"{at}: keep is for secrets")
+        if "accept" in f and (kind != "file" or not isinstance(f["accept"], list)
+                              or not all(isinstance(e, str) and e.isalnum() for e in f["accept"])):
+            errors.append(f"{at}: accept is a file field's list of extensions without the dot")
+        if kind == "choice" and not (isinstance(f.get("options"), list) and f["options"]
+                                     and all(isinstance(o, str) and o for o in f["options"])):
+            errors.append(f"{at}: a choice needs options (a list of texts)")
+        if kind != "choice" and "options" in f:
+            errors.append(f"{at}: options are for a choice")
+        for key in ("min", "max", "step"):
+            if key in f and (kind != "number" or not isinstance(f[key], int) or isinstance(f[key], bool)):
+                errors.append(f"{at}: {key} is a whole number of a number field")
+        if isinstance(f.get("min"), int) and isinstance(f.get("max"), int) and f["min"] > f["max"]:
+            errors.append(f"{at}: min is above max")
+        if isinstance(f.get("step"), int) and f["step"] < 1:
+            errors.append(f"{at}: step is 1 or more")
+        if when in ("create", "always") and setup is None:
+            errors.append(f"{at}: a field for a VM needs the module's [setup] command to take it")
 
 
 def check_module(folder: Path, data: dict, tags: set[str], licenses: list[str], capabilities: dict,
@@ -401,20 +451,20 @@ def check_module(folder: Path, data: dict, tags: set[str], licenses: list[str], 
     if platform not in PLATFORMS:
         errors.append(f"{where}: the platform folder is nixos or macos, not {platform}")
     v4 = data.get("$schema") == MODULE_SCHEMA_V4
-    v3 = v4 or data.get("$schema") == MODULE_SCHEMA_V3
+    v3 = data.get("$schema") == MODULE_SCHEMA_V3
     schema = MODULE_SCHEMA_V4 if v4 else MODULE_SCHEMA_V3 if v3 else MODULE_SCHEMA
     common(where, data, schema, tags, licenses, errors, author, "module.toml")
     extra = set(data) - {"$schema", "version", "author", "license", "title", "description", "tags", "homepage",
                          "provides", "needs", "enhances", "runs_in", "desktop", "own_keys", "unfree", "modes", "actions",
-                         *(["files"] if v3 else []), *(["inputs", "setup"] if v4 else [])}
+                         *(["files"] if v3 else []), *(["fields", "setup"] if v4 else [])}
     if "files" in data and not v3:
-        errors.append(f"{where}: files needs \"$schema\" = \"{MODULE_SCHEMA_V3}\" or later")
-    for key in ("inputs", "setup"):
+        errors.append(f"{where}: files needs \"$schema\" = \"{MODULE_SCHEMA_V3}\" (v4: a file field of the build)")
+    for key in ("fields", "setup"):
         if key in data and not v4:
             errors.append(f"{where}: {key} needs \"$schema\" = \"{MODULE_SCHEMA_V4}\"")
     check_files(where, data.get("files", []) if v3 else [], errors)
     if v4:
-        check_setup(where, data.get("inputs", []), data.get("setup"), errors)
+        check_fields(where, data.get("fields", []), data.get("setup"), errors)
     for key in sorted(extra):
         if not key.startswith("description_"):
             errors.append(f"{where}: module.toml has no {key}")
