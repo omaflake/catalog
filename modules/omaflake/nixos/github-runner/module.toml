@@ -1,0 +1,10 @@
+# Module nixos/github-runner – a self-hosted GitHub Actions runner. What it does is default.nix next to this file.
+
+"$schema" = "https://omaflake.dev/schema/module/v2.json"
+version = "1.0.0"
+author = "omaflake"
+license = "MIT"
+title = "GitHub Actions runner"
+description = "GitHub's self-hosted Actions runner as a user service, started at every start of the VM. Register it once from the Mac: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, then paste the registration token. Labels: self-hosted, Linux, ARM64 or X64, omaflake; with the module docker, container jobs work too."
+description_de = "GitHubs selbst gehosteter Actions-Runner als Nutzerdienst, bei jedem Start der VM gestartet. Einmal vom Mac aus registrieren: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, dann das Registrierungstoken einfügen. Labels: self-hosted, Linux, ARM64 oder X64, omaflake; mit dem Modul docker gehen auch Container-Jobs."
+tags = ["ci", "development"]
