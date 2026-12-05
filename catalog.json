@@ -875,11 +875,11 @@
       "platform": "macos",
       "name": "github-runner",
       "path": "modules/omaflake/macos/github-runner",
-      "version": "1.0.0",
+      "version": "2.1.0",
       "title": "GitHub Actions runner",
-      "description": "GitHub's self-hosted Actions runner, started in the user's session at every start of the VM. Register it once from the Mac: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, the registration token on standard input. Labels: self-hosted, macOS, ARM64, omaflake.",
+      "description": "GitHub's self-hosted Actions runner, started in the user's session at every start of the VM. Registered at the VM's first start with what the New VM form asks for – the URL of the repository or organisation and a registration token; changed later in the VM's settings (Settings … on the VM's page, or omaf settings <vm>). Labels: self-hosted, macOS, ARM64, omaflake.",
       "descriptions": {
-        "de": "GitHubs selbst gehosteter Actions-Runner, in der Sitzung des Nutzers bei jedem Start der VM gestartet. Einmal vom Mac aus registrieren: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, das Registrierungstoken auf der Standardeingabe. Labels: self-hosted, macOS, ARM64, omaflake."
+        "de": "GitHubs selbst gehosteter Actions-Runner, in der Sitzung des Nutzers bei jedem Start der VM gestartet. Beim ersten Start der VM registriert, mit dem, was das Formular „Neue VM“ fragt – die URL des Repositorys oder der Organisation und ein Registrierungstoken; später in den Einstellungen der VM änderbar („Einstellungen …“ auf der Seite der VM, oder omaf settings <vm>). Labels: self-hosted, macOS, ARM64, omaflake."
       },
       "tags": [
         "ci",
@@ -896,17 +896,17 @@
       "unfree": false,
       "modes": {},
       "actions": {},
-      "hash": "898236f7c84bacbdfb8b0fc898761f8ac93d5dbcf42f2f39632b83684e2ebee0",
+      "hash": "17e53df8e1470473039c3831a7896d285f02e0c0779b5f4f2c35ef69ccf8626f",
       "files": [
         {
           "path": "default.nix",
-          "size": 9714,
-          "sha256": "e0a69660897543a806273edc060bc84f519cc02ec38951775712fe576e4b2d34"
+          "size": 11141,
+          "sha256": "9f7e000661ae87d70b72e0d30c6c9dd85a06ebe6db51cfd606444ef4d9f02c2b"
         },
         {
           "path": "module.toml",
-          "size": 904,
-          "sha256": "5ac833beccca652a1f60fc05dbc5c10434bf500463d6ca76ead10feb466796c4"
+          "size": 2603,
+          "sha256": "c8970af632eea42226b2923d84287b6d28e58568f866be03429b3d8045749a38"
         }
       ]
     },
@@ -1594,11 +1594,11 @@
       "platform": "nixos",
       "name": "github-runner",
       "path": "modules/omaflake/nixos/github-runner",
-      "version": "1.0.0",
+      "version": "2.1.0",
       "title": "GitHub Actions runner",
-      "description": "GitHub's self-hosted Actions runner as a user service, started at every start of the VM. Register it once from the Mac: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, then paste the registration token. Labels: self-hosted, Linux, ARM64 or X64, omaflake; with the module docker, container jobs work too.",
+      "description": "GitHub's self-hosted Actions runner as a user service, started at every start of the VM. Registered at the VM's first start with what the New VM form asks for – the URL of the repository or organisation and a registration token; changed later in the VM's settings (Settings … on the VM's page, or omaf settings <vm>). Labels: self-hosted, Linux, ARM64 or X64, omaflake; with the module docker, container jobs work too.",
       "descriptions": {
-        "de": "GitHubs selbst gehosteter Actions-Runner als Nutzerdienst, bei jedem Start der VM gestartet. Einmal vom Mac aus registrieren: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, dann das Registrierungstoken einfügen. Labels: self-hosted, Linux, ARM64 oder X64, omaflake; mit dem Modul docker gehen auch Container-Jobs."
+        "de": "GitHubs selbst gehosteter Actions-Runner als Nutzerdienst, bei jedem Start der VM gestartet. Beim ersten Start der VM registriert, mit dem, was das Formular „Neue VM“ fragt – die URL des Repositorys oder der Organisation und ein Registrierungstoken; später in den Einstellungen der VM änderbar („Einstellungen …“ auf der Seite der VM, oder omaf settings <vm>). Labels: self-hosted, Linux, ARM64 oder X64, omaflake; mit dem Modul docker gehen auch Container-Jobs."
       },
       "tags": [
         "ci",
@@ -1615,17 +1615,17 @@
       "unfree": false,
       "modes": {},
       "actions": {},
-      "hash": "c8062b51fef2a75ec604a83b31cf3a109f313e85343bd43461bf899b51978289",
+      "hash": "7cc95202959967620307bf90afb67d587a38d33cde7856164933311c5bb69dbe",
       "files": [
         {
           "path": "default.nix",
-          "size": 9454,
-          "sha256": "adb7437144586a906e2e5ba9b23d3ea0403bf354fb6103f570f1fc5492312f54"
+          "size": 10882,
+          "sha256": "7bf8f085d038e15c4578d6d5f5b086d6daea9dfd274e64ce41ce4a1c438b332a"
         },
         {
           "path": "module.toml",
-          "size": 987,
-          "sha256": "6599a5ebc821a02b36f4e499f9eafd7f55be48a8246da4c95f29dd6cf16947c5"
+          "size": 2702,
+          "sha256": "49ecb93c7bff4f0164e90cbdecd13611fe60080cb28c6e7547f33c8a56ab7103"
         }
       ]
     },

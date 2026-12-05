@@ -4,7 +4,9 @@
 # on, at every start of the VM.
 #
 # Nothing about the repository is in the image: a recipe is the same for everyone, so which repository or organisation
-# the runner serves and its registration token are given in the running VM, from the Mac:
+# the runner serves and its registration token belong to the VM – in omaflake (module/v4, plan B206: asked in the New VM
+# form, changed in the VM's settings or with `omaf settings <vm>`; omaflake hands them to github-runner-setup at the
+# VM's first start and after a change; the URL is kept for the VM, the token is not), or by hand from the Mac:
 #
 #   omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>   # the token on standard input
 #
@@ -59,7 +61,7 @@ let
 
   setup = pkgs.writeShellApplication {
     name = "github-runner-setup";
-    runtimeInputs = [ runner ];
+    runtimeInputs = [ runner pkgs.jq ];
     text = ''
       usage() {
         cat <<'EOF'
@@ -80,28 +82,49 @@ let
       EOF
       }
       [ $# -ge 1 ] || { usage >&2; exit 2; }
-      case "$1" in -h|--help) usage; exit 0 ;; esac
-      url=$1; shift
       name=$(/usr/sbin/scutil --get LocalHostName 2>/dev/null || /bin/hostname -s)
       extra=""
       group=""
-      while [ $# -gt 0 ]; do
-        case "$1" in
-          --name) name=$2; shift 2 ;;
-          --labels) extra=",$2"; shift 2 ;;
-          --group) group=$2; shift 2 ;;
-          *) usage >&2; exit 2 ;;
-        esac
-      done
-
       token=""
-      if [ -t 0 ]; then
-        printf 'Registration token: ' >&2
-        IFS= read -rs token; echo >&2
+      if [ "$1" = --omaflake-setup ]; then
+        # From omaflake (the VM's settings in the app, `omaf settings`; module/v4, plan B206): the values as one JSON
+        # object on standard input – the token never on a command line. Without a token (it is used once and not
+        # kept): nothing to do while the runner is registered with this URL; another URL needs a new token
+        json=$(cat)
+        value() { jq -r --arg k "$1" '.[$k] // empty' <<<"$json"; }
+        url=$(value url)
+        token=$(value token)
+        group=$(value group)
+        [ -n "$url" ] || { echo "github-runner-setup: no URL" >&2; exit 2; }
+        if [ -z "$token" ]; then
+          registered=$(grep -o '"gitHubUrl": *"[^"]*"' "$HOME/.github-runner/.runner" 2>/dev/null | sed 's/.*: *"//; s/"$//' || true)
+          if [ -n "$registered" ] && [ "''${registered%/}" = "''${url%/}" ]; then
+            echo "The runner is registered with $url already."
+            exit 0
+          fi
+          echo "github-runner-setup: a new registration token is needed to register with $url" >&2
+          exit 2
+        fi
       else
-        # `omaf ssh <vm> <command>` gives no terminal: say what it waits for (the pasted token stays visible)
-        echo "Paste the registration token and press Return:" >&2
-        IFS= read -r token || true   # a token without a final newline is read too
+        case "$1" in -h|--help) usage; exit 0 ;; esac
+        url=$1; shift
+        while [ $# -gt 0 ]; do
+          case "$1" in
+            --name) name=$2; shift 2 ;;
+            --labels) extra=",$2"; shift 2 ;;
+            --group) group=$2; shift 2 ;;
+            *) usage >&2; exit 2 ;;
+          esac
+        done
+
+        if [ -t 0 ]; then
+          printf 'Registration token: ' >&2
+          IFS= read -rs token; echo >&2
+        else
+          # `omaf ssh <vm> <command>` gives no terminal: say what it waits for (the pasted token stays visible)
+          echo "Paste the registration token and press Return:" >&2
+          IFS= read -r token || true   # a token without a final newline is read too
+        fi
       fi
       [ -n "$token" ] || { echo "github-runner-setup: no token on standard input" >&2; exit 2; }
 
