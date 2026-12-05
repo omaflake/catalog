@@ -51,10 +51,33 @@ tools/catalog.py                    checks everything (also overlapping keys) an
 | `omaflake/nixos/emacs-minimal` | hyprland, shell, wezterm, emacs |
 | `omaflake/macos/minimal` | desktop, shell |
 | `omaflake/macos/research` | desktop, shell, wezterm, zellij, neovim, latex, typst, vscode, pandoc, lazygit, homebrew |
+| `omaflake/macos/xcode` | desktop, shell, homebrew, xcode |
+| `omaflake/macos/github-runner` | shell, homebrew, xcode, github-runner – headless, no folders of the Mac: a self-hosted GitHub Actions runner (below) |
 | `omaflake/nixos/docker` | shell, docker – headless: the Docker engine for the other VMs of its networks |
+| `omaflake/nixos/github-runner` | shell, docker, github-runner – headless, no folders of the Mac: a self-hosted GitHub Actions runner on Linux (below) |
 | `omaflake/nixos/lab`, `omaflake/macos/lab` | for developing omaflake itself (shown in developer mode only): + omaflake-dev |
 
-All but `nixos/docker` (headless) with the look `omaflake/omaflake` and the key bindings `omaflake/default`.
+All but `nixos/docker` and the two `github-runner` recipes (headless) with the look `omaflake/omaflake` and the key
+bindings `omaflake/default`.
+
+### GitHub Actions runners on macOS and Linux
+
+`omaflake/macos/github-runner` (with Xcode) and `omaflake/nixos/github-runner` (with Docker) are VMs that serve as
+self-hosted runners and stay registered. Both run side by side on one Mac – a macOS runner cannot run Linux jobs.
+Build one and create a VM of it (the app, or `omaf build` and `omaf new`), start it, then register it once from the
+Mac's Terminal. The URL is the repository's or the organisation's the token was made for (GitHub: Settings → Actions
+→ Runners → New self-hosted runner; the value after `--token`, valid for an hour):
+
+```sh
+omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>   # then paste the token, Return
+```
+
+From then on the runner starts with the VM. Labels: `self-hosted`, `macOS` or `Linux`, `ARM64`, `omaflake` (more
+with `--labels`); a workflow picks one with `runs-on: [self-hosted, macOS]` or `[self-hosted, Linux]`.
+`github-runner-remove` unregisters it with a removal token. Jobs run code in the VM with its user's rights: give
+the runner only to repositories whose workflows you trust – on a public repository require approval for outside
+contributors, and keep it out of `pull_request_target` workflows. The app cannot ask for the token yet (omaflake
+plan B206).
 
 ## Modules
 
@@ -72,6 +95,7 @@ All but `nixos/docker` (headless) with the look `omaflake/omaflake` and the key 
 | `python-data` | numpy, pandas, matplotlib, JupyterLab |
 | `pandoc` | pandoc |
 | `docker` | the Docker engine with Compose; other VMs of its networks use it on port 2375; starts after the volumes |
+| `github-runner` | GitHub's self-hosted Actions runner as a user service; `github-runner-setup` registers it |
 | `docker-client` | the docker command, Compose and Buildx for another VM's engine (`DOCKER_HOST=tcp://127.0.0.1:2375` with the port forwarded) |
 | `omaflake-dev` | omaflake itself, the omaflake Test app, debug tools (for developing omaflake) |
 
@@ -83,6 +107,8 @@ All but `nixos/docker` (headless) with the look `omaflake/omaflake` and the key 
 | `latex`, `typst` | TeX Live and Typst; vimtex with Neovim, LaTeX Workshop and Tinymist with VS Code |
 | `vscode` | VS Code with LTeX+, GitLens, Nix IDE (not free software) |
 | `homebrew`, `pandoc`, `lazygit` | one thing each |
+| `xcode` | Xcode 27.2, copied to Applications, selected and ready (not free software; download it yourself once) |
+| `github-runner` | GitHub's self-hosted Actions runner, started in the user's session; `github-runner-setup` registers it |
 | `docker-client` | as on NixOS (OPEN: ports of other VMs in macOS VMs, omaflake plan B193 – use the Docker VM's address meanwhile) |
 | `omaflake-dev` | the omaflake Test app and tools |
 

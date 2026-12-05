@@ -37,6 +37,65 @@
   },
   "recipes": [
     {
+      "id": "omaflake.macos.github-runner",
+      "author": "omaflake",
+      "kind": "macos",
+      "name": "github-runner",
+      "path": "recipes/omaflake/macos/github-runner",
+      "description": "A self-hosted GitHub Actions runner with Xcode 27.2 and Homebrew, without a window and without folders of the Mac; it stays registered. Register it once: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, the token on standard input. Jobs run code in this VM: give it only to repositories whose workflows you trust – on a public repository, require approval for outside contributors. Xcode is not free software; download it yourself once – the build says how.",
+      "descriptions": {
+        "de": "Ein selbst gehosteter GitHub-Actions-Runner mit Xcode 27.2 und Homebrew, ohne Fenster und ohne Ordner des Macs; er bleibt registriert. Einmal registrieren: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, das Token auf der Standardeingabe. Jobs führen Code in dieser VM aus: Gib ihn nur Repositories, deren Workflows du vertraust – bei einem öffentlichen Repository Freigabe für externe Beiträge verlangen. Xcode ist keine freie Software; lade es einmal selbst – der Build sagt, wie."
+      },
+      "tags": [
+        "ci",
+        "development",
+        "xcode",
+        "homebrew"
+      ],
+      "license": "MIT",
+      "lab": false,
+      "systems": [
+        "aarch64-darwin"
+      ],
+      "homepage": "",
+      "modules": [
+        {
+          "id": "omaflake/shell"
+        },
+        {
+          "id": "omaflake/homebrew"
+        },
+        {
+          "id": "omaflake/xcode"
+        },
+        {
+          "id": "omaflake/github-runner"
+        }
+      ],
+      "look": null,
+      "keymaps": [],
+      "requirements": {
+        "cpus": 4,
+        "memory_gb": 16,
+        "disk_gb": 150
+      },
+      "vm": {
+        "display": "none",
+        "network": "shared",
+        "share": false,
+        "ephemeral": false
+      },
+      "locales": {},
+      "version": "c5ed322c34ea5518c283db5517e8c3065a3d8fd5f581b7a729eb3484c1ebcb99",
+      "files": [
+        {
+          "path": "recipe.toml",
+          "size": 1989,
+          "sha256": "bd08795807951ade21925612cd6dede0863c32b6773153215f47fbb90b7f5bdb"
+        }
+      ]
+    },
+    {
       "id": "omaflake.macos.lab",
       "author": "omaflake",
       "kind": "macos",
@@ -426,6 +485,61 @@
       ]
     },
     {
+      "id": "omaflake.nixos.github-runner",
+      "author": "omaflake",
+      "kind": "nixos",
+      "name": "github-runner",
+      "path": "recipes/omaflake/nixos/github-runner",
+      "description": "A self-hosted GitHub Actions runner on Linux with Docker (container jobs and service containers), without a window and without folders of the Mac; it stays registered. Register it once: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, then paste the token. Jobs run code in this VM: give it only to repositories whose workflows you trust – on a public repository, require approval for outside contributors.",
+      "descriptions": {
+        "de": "Ein selbst gehosteter GitHub-Actions-Runner unter Linux mit Docker (Container-Jobs und Service-Container), ohne Fenster und ohne Ordner des Macs; er bleibt registriert. Einmal registrieren: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, dann das Token einfügen. Jobs führen Code in dieser VM aus: Gib ihn nur Repositories, deren Workflows du vertraust – bei einem öffentlichen Repository Freigabe für externe Beiträge verlangen."
+      },
+      "tags": [
+        "ci",
+        "development",
+        "docker"
+      ],
+      "license": "MIT",
+      "lab": false,
+      "systems": [
+        "aarch64-linux"
+      ],
+      "homepage": "",
+      "modules": [
+        {
+          "id": "omaflake/shell"
+        },
+        {
+          "id": "omaflake/docker"
+        },
+        {
+          "id": "omaflake/github-runner"
+        }
+      ],
+      "look": null,
+      "keymaps": [],
+      "requirements": {
+        "cpus": 2,
+        "memory_gb": 4,
+        "disk_gb": 60
+      },
+      "vm": {
+        "display": "none",
+        "network": "shared",
+        "share": false,
+        "ephemeral": false
+      },
+      "locales": {},
+      "version": "4d228121288cb75449f6dfa0247c618491c04958b9bd83b5059af265e4a175c5",
+      "files": [
+        {
+          "path": "recipe.toml",
+          "size": 1921,
+          "sha256": "a4101964a9dae4d60aaf85a4292cc94613f75c23d930fc9951bc7ea4a9242bdd"
+        }
+      ]
+    },
+    {
       "id": "omaflake.nixos.lab",
       "author": "omaflake",
       "kind": "nixos",
@@ -751,6 +865,48 @@
           "path": "module.toml",
           "size": 661,
           "sha256": "7e3afb471444ccda025c11ddf3dcbfa686843fe6e0ec2ebb1d9e120685da12d0"
+        }
+      ]
+    },
+    {
+      "id": "omaflake.macos.github-runner",
+      "ref": "omaflake/github-runner",
+      "author": "omaflake",
+      "platform": "macos",
+      "name": "github-runner",
+      "path": "modules/omaflake/macos/github-runner",
+      "version": "1.0.0",
+      "title": "GitHub Actions runner",
+      "description": "GitHub's self-hosted Actions runner, started in the user's session at every start of the VM. Register it once from the Mac: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, the registration token on standard input. Labels: self-hosted, macOS, ARM64, omaflake.",
+      "descriptions": {
+        "de": "GitHubs selbst gehosteter Actions-Runner, in der Sitzung des Nutzers bei jedem Start der VM gestartet. Einmal vom Mac aus registrieren: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, das Registrierungstoken auf der Standardeingabe. Labels: self-hosted, macOS, ARM64, omaflake."
+      },
+      "tags": [
+        "ci",
+        "development"
+      ],
+      "license": "MIT",
+      "homepage": "",
+      "provides": [],
+      "needs": [],
+      "enhances": [],
+      "runs_in": [],
+      "desktop": false,
+      "own_keys": false,
+      "unfree": false,
+      "modes": {},
+      "actions": {},
+      "hash": "898236f7c84bacbdfb8b0fc898761f8ac93d5dbcf42f2f39632b83684e2ebee0",
+      "files": [
+        {
+          "path": "default.nix",
+          "size": 9714,
+          "sha256": "e0a69660897543a806273edc060bc84f519cc02ec38951775712fe576e4b2d34"
+        },
+        {
+          "path": "module.toml",
+          "size": 904,
+          "sha256": "5ac833beccca652a1f60fc05dbc5c10434bf500463d6ca76ead10feb466796c4"
         }
       ]
     },
@@ -1428,6 +1584,48 @@
           "path": "module.toml",
           "size": 791,
           "sha256": "7611e554c549e691a0bd8a326eb3ad8c7fc9dcd1d896444ede84c965780f4fbc"
+        }
+      ]
+    },
+    {
+      "id": "omaflake.nixos.github-runner",
+      "ref": "omaflake/github-runner",
+      "author": "omaflake",
+      "platform": "nixos",
+      "name": "github-runner",
+      "path": "modules/omaflake/nixos/github-runner",
+      "version": "1.0.0",
+      "title": "GitHub Actions runner",
+      "description": "GitHub's self-hosted Actions runner as a user service, started at every start of the VM. Register it once from the Mac: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, then paste the registration token. Labels: self-hosted, Linux, ARM64 or X64, omaflake; with the module docker, container jobs work too.",
+      "descriptions": {
+        "de": "GitHubs selbst gehosteter Actions-Runner als Nutzerdienst, bei jedem Start der VM gestartet. Einmal vom Mac aus registrieren: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, dann das Registrierungstoken einfügen. Labels: self-hosted, Linux, ARM64 oder X64, omaflake; mit dem Modul docker gehen auch Container-Jobs."
+      },
+      "tags": [
+        "ci",
+        "development"
+      ],
+      "license": "MIT",
+      "homepage": "",
+      "provides": [],
+      "needs": [],
+      "enhances": [],
+      "runs_in": [],
+      "desktop": false,
+      "own_keys": false,
+      "unfree": false,
+      "modes": {},
+      "actions": {},
+      "hash": "c8062b51fef2a75ec604a83b31cf3a109f313e85343bd43461bf899b51978289",
+      "files": [
+        {
+          "path": "default.nix",
+          "size": 9454,
+          "sha256": "adb7437144586a906e2e5ba9b23d3ea0403bf354fb6103f570f1fc5492312f54"
+        },
+        {
+          "path": "module.toml",
+          "size": 987,
+          "sha256": "6599a5ebc821a02b36f4e499f9eafd7f55be48a8246da4c95f29dd6cf16947c5"
         }
       ]
     },

@@ -1,0 +1,28 @@
+# Recipe nixos/github-runner – what is in it (modules), how it looks and which keys it uses, how a VM from it runs.
+# A recipe is data only. Fields: see CONTRIBUTING.md at the root of this repository.
+
+"$schema" = "https://omaflake.dev/schema/recipe/v2.json"
+author = "omaflake"
+license = "MIT"
+description = "A self-hosted GitHub Actions runner on Linux with Docker (container jobs and service containers), without a window and without folders of the Mac; it stays registered. Register it once: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, then paste the token. Jobs run code in this VM: give it only to repositories whose workflows you trust – on a public repository, require approval for outside contributors."
+description_de = "Ein selbst gehosteter GitHub-Actions-Runner unter Linux mit Docker (Container-Jobs und Service-Container), ohne Fenster und ohne Ordner des Macs; er bleibt registriert. Einmal registrieren: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, dann das Token einfügen. Jobs führen Code in dieser VM aus: Gib ihn nur Repositories, deren Workflows du vertraust – bei einem öffentlichen Repository Freigabe für externe Beiträge verlangen."
+tags = ["ci", "development", "docker"]
+platform = "nixos"
+systems = ["aarch64-linux"]
+
+modules = [
+  "omaflake/shell",
+  "omaflake/docker",                 # its engine also listens on port 2375 for the VMs of this VM's omaflake networks
+  "omaflake/github-runner",
+]
+
+[requirements]                     # the least a VM from it needs; a smaller profile gets a warning
+cpus = 2
+memory_gb = 4
+disk_gb = 60                       # the jobs' checkouts, builds and container images
+
+[vm]                               # how a VM from it runs
+display = "none"
+network = "shared"
+share = false                      # jobs see no folders of the Mac
+ephemeral = false                  # the registration stays

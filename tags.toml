@@ -2,6 +2,7 @@
 # A new tag goes in here, in the same pull request as the recipe that uses it. Lowercase; English.
 
 [tags]
+ci = "continuous integration: runners for build and test jobs"
 desktop = "a graphical desktop environment"
 development = "for developing software"
 docker = "the Docker engine and containers"

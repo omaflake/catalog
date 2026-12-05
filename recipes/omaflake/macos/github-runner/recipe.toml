@@ -1,0 +1,29 @@
+# Recipe macos/github-runner – what is in it (modules), how it looks and which keys it uses, how a VM from it runs.
+# A recipe is data only. Fields: see CONTRIBUTING.md at the root of this repository.
+
+"$schema" = "https://omaflake.dev/schema/recipe/v2.json"
+author = "omaflake"
+license = "MIT"
+description = "A self-hosted GitHub Actions runner with Xcode 27.2 and Homebrew, without a window and without folders of the Mac; it stays registered. Register it once: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, the token on standard input. Jobs run code in this VM: give it only to repositories whose workflows you trust – on a public repository, require approval for outside contributors. Xcode is not free software; download it yourself once – the build says how."
+description_de = "Ein selbst gehosteter GitHub-Actions-Runner mit Xcode 27.2 und Homebrew, ohne Fenster und ohne Ordner des Macs; er bleibt registriert. Einmal registrieren: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, das Token auf der Standardeingabe. Jobs führen Code in dieser VM aus: Gib ihn nur Repositories, deren Workflows du vertraust – bei einem öffentlichen Repository Freigabe für externe Beiträge verlangen. Xcode ist keine freie Software; lade es einmal selbst – der Build sagt, wie."
+tags = ["ci", "development", "xcode", "homebrew"]
+platform = "macos"
+systems = ["aarch64-darwin"]
+
+modules = [
+  "omaflake/shell",
+  "omaflake/homebrew",
+  "omaflake/xcode",
+  "omaflake/github-runner",
+]
+
+[requirements]                     # the least a VM from it needs; a smaller profile gets a warning
+cpus = 4
+memory_gb = 16
+disk_gb = 150                      # Xcode twice (store and Applications) plus the jobs' checkouts and builds
+
+[vm]                               # how a VM from it runs
+display = "none"
+network = "shared"
+share = false                      # jobs see no folders of the Mac
+ephemeral = false                  # the registration stays
