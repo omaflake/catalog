@@ -107,7 +107,7 @@ desktop = true                   # optional: works everywhere on the desktop (a 
 has them), and module.toml says where omaflake finds them – module/v3, omaflake 0.8.3 and later (plan B198). omaflake
 looks for the file in `search`, unpacks it (`.xip`, `.zip`) and adds it to the Nix Store before the build, checked
 against the hash; when it is nowhere, the build page asks for it ("Choose …", `omaf files add`). A module without
-files stays at module/v2, so older omaflakes keep reading it.
+files stays at module/v2, so older omaflakes keep reading it (module/v4 writes them as file fields of the build).
 
 ```toml
 "$schema" = "https://omaflake.dev/schema/module/v3.json"
@@ -121,6 +121,61 @@ from = ["Xcode_27.2.xip", "Xcode.app"]                # the names it comes as �
 search = ["~/Downloads", "~/Desktop"]                 # where to look; not where another version may be
 url = "https://developer.apple.com/download/all/?q=Xcode%2027.2"
 ```
+
+**What a module asks for** – module/v4, omaflake 0.9.0 and later (plan B206): `[[fields]]`, each with a `type`
+(`text`, `secret`, `file`, `choice`, `number`, `switch`) and a `when`:
+
+- `build`: asked on the build page and built into the image – the module's Nix gets it as `omaflake.fields.<name>`
+  (the default when none is given, else `null`), as data. Everyone who has the image can read it, so a `secret` is never
+  a build field. A `file` for the build is module/v3's `[[files]]` entry as a field (`store` is the requireFile's name).
+- `create`: asked once in the New VM form; `always`: in the New VM form and later in the VM's settings (`omaf settings
+  <vm>`). They belong to one VM, never to a recipe, an image or the Nix Store: omaflake runs `<command> --omaflake-setup`
+  of `[setup]` over SSH with one JSON object on standard input – every field of the module, each in its own type, `null`
+  for one without a value, a `file` as its path in the guest (copied to `~/.omaflake/fields/…` first). It does so at the
+  VM's first start and whenever an `always` value changes (at once while the VM runs, else at its next start), and
+  waits in the guest until the command is on the PATH. The command exits 0 when it is done – what it prints goes to the
+  job's log, so never print a secret. A `secret` is kept in the Keychain or the Secret Service until the command took it,
+  longer only with `keep`; the other values are kept with the VM.
+
+```toml
+"$schema" = "https://omaflake.dev/schema/module/v4.json"
+
+[setup]
+command = "github-runner-setup"   # on the guest's PATH (environment.systemPackages); needed for create and always fields
+
+[[fields]]
+name = "url"                      # the JSON key / Nix attribute: a–z, 0–9, _
+type = "text"
+when = "always"
+required = true                   # optional: nothing is handed over while it has no value (a default counts)
+title = "Repository or organisation"
+title_de = "Repository oder Organisation"   # optional
+help = "https://github.com/<owner>/<repo>"  # optional, also help_de
+
+[[fields]]
+name = "token"
+type = "secret"                   # typed hidden; required counts only until the command took one
+when = "always"
+required = true
+title = "Registration token"
+# keep = true                     # kept for the VM after the command took it
+
+[[fields]]
+name = "seed"
+type = "choice"                   # also number (min, max, step), switch (true/false), text; default optional
+when = "build"
+title = "Variant"
+options = ["blue", "green"]
+default = "blue"
+
+[[fields]]
+name = "background"
+type = "file"
+when = "always"
+title = "Background"
+accept = ["png", "jpg"]           # optional: the file's extensions
+```
+
 
 A program with **modes** (Zellij's pane mode, Hyprland's resize submap) names them, and its actions say where they
 work and where they lead – so that people can see the way to a key (Ctrl+g › p › n) and a key binding set can change
