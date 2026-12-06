@@ -42,9 +42,9 @@
       "kind": "macos",
       "name": "github-runner",
       "path": "recipes/omaflake/macos/github-runner",
-      "description": "A self-hosted GitHub Actions runner with Xcode 27.2 and Homebrew, without a window and without folders of the Mac; it stays registered. Register it once: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, the token on standard input. Jobs run code in this VM: give it only to repositories whose workflows you trust – on a public repository, require approval for outside contributors. Xcode is not free software; download it yourself once – the build says how.",
+      "description": "A self-hosted GitHub Actions runner with Xcode 27.2 and Homebrew, without a window and without folders of the Mac; it stays registered. The New VM form asks for the repository or organisation and a registration token; it registers at the VM's first start (change it later in the VM's Settings …). Jobs run code in this VM: give it only to repositories whose workflows you trust – on a public repository, require approval for outside contributors. Xcode is not free software; download it yourself once – the build says how.",
       "descriptions": {
-        "de": "Ein selbst gehosteter GitHub-Actions-Runner mit Xcode 27.2 und Homebrew, ohne Fenster und ohne Ordner des Macs; er bleibt registriert. Einmal registrieren: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, das Token auf der Standardeingabe. Jobs führen Code in dieser VM aus: Gib ihn nur Repositories, deren Workflows du vertraust – bei einem öffentlichen Repository Freigabe für externe Beiträge verlangen. Xcode ist keine freie Software; lade es einmal selbst – der Build sagt, wie."
+        "de": "Ein selbst gehosteter GitHub-Actions-Runner mit Xcode 27.2 und Homebrew, ohne Fenster und ohne Ordner des Macs; er bleibt registriert. Das Formular „Neue VM“ fragt nach Repository oder Organisation und einem Registrierungstoken; er registriert sich beim ersten Start der VM (später änderbar in den Einstellungen der VM). Jobs führen Code in dieser VM aus: Gib ihn nur Repositories, deren Workflows du vertraust – bei einem öffentlichen Repository Freigabe für externe Beiträge verlangen. Xcode ist keine freie Software; lade es einmal selbst – der Build sagt, wie."
       },
       "tags": [
         "ci",
@@ -86,12 +86,12 @@
         "ephemeral": false
       },
       "locales": {},
-      "version": "c5ed322c34ea5518c283db5517e8c3065a3d8fd5f581b7a729eb3484c1ebcb99",
+      "version": "316b5825eb51ef502ff433330e2621f428d8cf93f6dfe34e6166afaed66346bf",
       "files": [
         {
           "path": "recipe.toml",
-          "size": 1989,
-          "sha256": "bd08795807951ade21925612cd6dede0863c32b6773153215f47fbb90b7f5bdb"
+          "size": 2103,
+          "sha256": "e2edb56347044d61851cd4393e4ac87c60aeaa2342c1199f734b55e90bfd53e7"
         }
       ]
     },
@@ -490,9 +490,9 @@
       "kind": "nixos",
       "name": "github-runner",
       "path": "recipes/omaflake/nixos/github-runner",
-      "description": "A self-hosted GitHub Actions runner on Linux with Docker (container jobs and service containers), without a window and without folders of the Mac; it stays registered. Register it once: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, then paste the token. Jobs run code in this VM: give it only to repositories whose workflows you trust – on a public repository, require approval for outside contributors.",
+      "description": "A self-hosted GitHub Actions runner on Linux with Docker (container jobs and service containers), without a window and without folders of the Mac; it stays registered. The New VM form asks for the repository or organisation and a registration token; it registers at the VM's first start (change it later in the VM's Settings …). Jobs run code in this VM: give it only to repositories whose workflows you trust – on a public repository, require approval for outside contributors.",
       "descriptions": {
-        "de": "Ein selbst gehosteter GitHub-Actions-Runner unter Linux mit Docker (Container-Jobs und Service-Container), ohne Fenster und ohne Ordner des Macs; er bleibt registriert. Einmal registrieren: omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>, dann das Token einfügen. Jobs führen Code in dieser VM aus: Gib ihn nur Repositories, deren Workflows du vertraust – bei einem öffentlichen Repository Freigabe für externe Beiträge verlangen."
+        "de": "Ein selbst gehosteter GitHub-Actions-Runner unter Linux mit Docker (Container-Jobs und Service-Container), ohne Fenster und ohne Ordner des Macs; er bleibt registriert. Das Formular „Neue VM“ fragt nach Repository oder Organisation und einem Registrierungstoken; er registriert sich beim ersten Start der VM (später änderbar in den Einstellungen der VM). Jobs führen Code in dieser VM aus: Gib ihn nur Repositories, deren Workflows du vertraust – bei einem öffentlichen Repository Freigabe für externe Beiträge verlangen."
       },
       "tags": [
         "ci",
@@ -502,7 +502,8 @@
       "license": "MIT",
       "lab": false,
       "systems": [
-        "aarch64-linux"
+        "aarch64-linux",
+        "x86_64-linux"
       ],
       "homepage": "",
       "modules": [
@@ -530,12 +531,12 @@
         "ephemeral": false
       },
       "locales": {},
-      "version": "4d228121288cb75449f6dfa0247c618491c04958b9bd83b5059af265e4a175c5",
+      "version": "db7f780c5a739282bd5b3b3d4cbb13c864a4a66375be9f69a49dc7dee342827e",
       "files": [
         {
           "path": "recipe.toml",
-          "size": 1921,
-          "sha256": "a4101964a9dae4d60aaf85a4292cc94613f75c23d930fc9951bc7ea4a9242bdd"
+          "size": 2067,
+          "sha256": "26d6d2a563a75a52646eba56e42a141be8e90a2f6da3568bf584c879108fb7b5"
         }
       ]
     },
