@@ -446,8 +446,8 @@ def check_fields(where, fields, setup, errors: list[str]) -> None:
         if not isinstance(f, dict):
             errors.append(f"{at} is a table")
             continue
-        known = {"name", "type", "when", "title", "title_de", "help", "help_de", "required", "default", "options",
-                 "min", "max", "step", "accept", "keep"} | file_keys
+        known = {"name", "type", "when", "title", "title_de", "help", "help_de", "placeholder", "placeholder_de",
+                 "required", "default", "options", "min", "max", "step", "accept", "keep"} | file_keys
         for key in sorted(set(f) - known):
             errors.append(f"{at} has no {key}")
         name, kind, when = f.get("name"), f.get("type"), f.get("when")
@@ -463,7 +463,7 @@ def check_fields(where, fields, setup, errors: list[str]) -> None:
             errors.append(f"{at}: when is build, create or always")
         if not isinstance(f.get("title"), str) or not f["title"].strip():
             errors.append(f"{at}: title is what the user is asked for")
-        for key in ("title_de", "help", "help_de"):
+        for key in ("title_de", "help", "help_de", "placeholder", "placeholder_de"):
             if key in f and not isinstance(f[key], str):
                 errors.append(f"{at}: {key} is text")
         for key in ("required", "keep"):

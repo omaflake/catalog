@@ -148,9 +148,11 @@ name = "url"                      # the JSON key / Nix attribute: a–z, 0–9, 
 type = "text"
 when = "always"
 required = true                   # optional: nothing is handed over while it has no value (a default counts)
-title = "Repository or organisation"
-title_de = "Repository oder Organisation"   # optional
-help = "https://github.com/<owner>/<repo>"  # optional, also help_de
+title = "GitHub organisation or repository"
+title_de = "GitHub-Organisation oder -Repository"   # optional
+placeholder = "my-org or my-org/my-repo"    # optional, also placeholder_de: an example in the empty text field
+                                            # (omaflake 0.9.1 and later; older ones show "Needed" or "Optional")
+help = "<org> or <org>/<repo>"              # optional, also help_de
 
 [[fields]]
 name = "token"

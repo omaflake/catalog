@@ -1,7 +1,7 @@
 # Module nixos/github-runner – a self-hosted GitHub Actions runner. What it does is default.nix next to this file.
 
 "$schema" = "https://omaflake.dev/schema/module/v4.json"
-version = "2.1.0"
+version = "2.1.1"
 author = "omaflake"
 license = "MIT"
 title = "GitHub Actions runner"
@@ -19,10 +19,12 @@ name = "url"
 type = "text"
 when = "always"
 required = true
-title = "Repository or organisation"
-title_de = "Repository oder Organisation"
-help = "https://github.com/<owner>/<repo>, or https://github.com/<org> for a runner of the whole organisation – the one the token was made for. Another URL needs a new token."
-help_de = "https://github.com/<owner>/<repo>, oder https://github.com/<org> für einen Runner der ganzen Organisation – die, für die das Token erstellt wurde. Eine andere URL braucht ein neues Token."
+title = "GitHub organisation or repository"
+title_de = "GitHub-Organisation oder -Repository"
+placeholder = "my-org or my-org/my-repo"
+placeholder_de = "meine-org oder meine-org/mein-repo"
+help = "An organisation (github.com/<org>) runs jobs of all its repositories, a repository (github.com/<org>/<repo>) only its own. Type <org> or <org>/<repo> – https://github.com/ is added; a whole URL works too (GitHub Enterprise Server). It must be the one the token was made for – another one needs a new token."
+help_de = "Eine Organisation (github.com/<org>) führt Jobs all ihrer Repositories aus, ein Repository (github.com/<org>/<repo>) nur seine eigenen. Gib <org> oder <org>/<repo> ein – https://github.com/ wird ergänzt; eine ganze URL geht auch (GitHub Enterprise Server). Es muss die sein, für die das Token erstellt wurde – eine andere braucht ein neues Token."
 
 [[fields]]
 name = "token"
@@ -31,8 +33,8 @@ when = "always"
 required = true
 title = "Registration token"
 title_de = "Registrierungstoken"
-help = "GitHub: Settings → Actions → Runners → New self-hosted runner – the value after --token. Valid for an hour, used once and not kept."
-help_de = "GitHub: Settings → Actions → Runners → New self-hosted runner – der Wert nach --token. Eine Stunde gültig, wird einmal gebraucht und nicht aufbewahrt."
+help = "On GitHub, for an organisation: the organisation → Settings → Actions → Runners → New runner → New self-hosted runner; for a repository: the repository → Settings → Actions → Runners → New self-hosted runner. The value after --token in the Configure step. Valid for an hour, used once and not kept."
+help_de = "Auf GitHub, für eine Organisation: die Organisation → Settings → Actions → Runners → New runner → New self-hosted runner; für ein Repository: das Repository → Settings → Actions → Runners → New self-hosted runner. Der Wert nach --token im Schritt Configure. Eine Stunde gültig, wird einmal gebraucht und nicht aufbewahrt."
 
 [[fields]]
 name = "group"
@@ -40,5 +42,6 @@ type = "text"
 when = "always"
 title = "Runner group"
 title_de = "Runner-Gruppe"
-help = "An organisation's runner group; empty: Default."
-help_de = "Die Runner-Gruppe einer Organisation; leer: Default."
+placeholder = "Default"
+help = "Only for an organisation: the runner group it joins (the organisation → Settings → Actions → Runner groups) – it decides which repositories may use it. Empty: Default."
+help_de = "Nur für eine Organisation: die Runner-Gruppe, in die er kommt (die Organisation → Settings → Actions → Runner groups) – sie legt fest, welche Repositories ihn nutzen dürfen. Leer: Default."

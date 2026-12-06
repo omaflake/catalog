@@ -103,6 +103,14 @@ let
         token=$(value token)
         group=$(value group)
         [ -n "$url" ] || { echo "github-runner-setup: no URL" >&2; exit 2; }
+        # What people type: "owner", "owner/repo", "github.com/owner/…" or the whole URL – GitHub's script takes only
+        # the whole URL ("Invalid configuration provided for url")
+        case "$url" in
+          https://* | http://*) ;;
+          github.com/* | www.github.com/*) url="https://$url" ;;
+          *) url="https://github.com/''${url#/}" ;;
+        esac
+        url=''${url%/}; url=''${url%.git}
         if [ -z "$token" ]; then
           registered=$(grep -o '"gitHubUrl": *"[^"]*"' "$HOME/.github-runner/.runner" 2>/dev/null | sed 's/.*: *"//; s/"$//' || true)
           if [ -n "$registered" ] && [ "''${registered%/}" = "''${url%/}" ]; then
@@ -115,6 +123,14 @@ let
       else
         case "$1" in -h|--help) usage; exit 0 ;; esac
         url=$1; shift
+        # What people type: "owner", "owner/repo", "github.com/owner/…" or the whole URL – GitHub's script takes only
+        # the whole URL ("Invalid configuration provided for url")
+        case "$url" in
+          https://* | http://*) ;;
+          github.com/* | www.github.com/*) url="https://$url" ;;
+          *) url="https://github.com/''${url#/}" ;;
+        esac
+        url=''${url%/}; url=''${url%.git}
         while [ $# -gt 0 ]; do
           case "$1" in
             --name) name=$2; shift 2 ;;
