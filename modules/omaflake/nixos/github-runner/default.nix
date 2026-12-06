@@ -85,11 +85,20 @@ let
       A token made for an organisation needs the organisation's URL, one made for a repository the
       repository's – GitHub answers "404 Not Found" otherwise.
 
-      Registering again replaces the earlier registration of the same name.
+      The runner is named <vm>@<host> unless --name gives one. Registering again replaces the earlier registration of the same name.
       EOF
       }
       [ $# -ge 1 ] || { usage >&2; exit 2; }
-      name=$(hostname -s)
+      # The runner's name, unless one is given: <vm>@<host> (omaflake 0.9.2 and later hand both over). This VM's host
+      # name is the recipe's, the same in every VM of the image – a second VM would replace the first's registration –
+      # so without them it gets the start of this VM's machine id
+      if [ -n "''${OMAFLAKE_VM:-}" ]; then
+        name=$OMAFLAKE_VM''${OMAFLAKE_HOST:+@$OMAFLAKE_HOST}
+      else
+        name=$(hostname -s)
+        id=$(cut -c1-6 /etc/machine-id 2>/dev/null || true)
+        [ -z "$id" ] || name="$name-$id"
+      fi
       extra=""
       group=""
       token=""
@@ -102,6 +111,8 @@ let
         url=$(value url)
         token=$(value token)
         group=$(value group)
+        given=$(value name)
+        [ -z "$given" ] || name=$given
         [ -n "$url" ] || { echo "github-runner-setup: no URL" >&2; exit 2; }
         # What people type: "owner", "owner/repo", "github.com/owner/…" or the whole URL – GitHub's script takes only
         # the whole URL ("Invalid configuration provided for url")
@@ -112,12 +123,15 @@ let
         esac
         url=''${url%/}; url=''${url%.git}
         if [ -z "$token" ]; then
-          registered=$(grep -o '"gitHubUrl": *"[^"]*"' "$HOME/.github-runner/.runner" 2>/dev/null | sed 's/.*: *"//; s/"$//' || true)
-          if [ -n "$registered" ] && [ "''${registered%/}" = "''${url%/}" ]; then
-            echo "The runner is registered with $url already."
+          # grep, not jq: .runner may start with a byte order mark (OPEN: verified only by the earlier code doing so)
+          field() { grep -o "\"$1\": *\"[^\"]*\"" "$HOME/.github-runner/.runner" 2>/dev/null | sed 's/.*: *"//; s/"$//' || true; }
+          registered=$(field gitHubUrl)
+          registeredName=$(field agentName)
+          if [ -n "$registered" ] && [ "''${registered%/}" = "''${url%/}" ] && [ "$registeredName" = "$name" ]; then
+            echo "The runner is registered with $url as $name already."
             exit 0
           fi
-          echo "github-runner-setup: a new registration token is needed to register with $url" >&2
+          echo "github-runner-setup: a new registration token is needed to register with $url as $name" >&2
           exit 2
         fi
       else

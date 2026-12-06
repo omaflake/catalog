@@ -1,12 +1,12 @@
 # Module nixos/github-runner – a self-hosted GitHub Actions runner. What it does is default.nix next to this file.
 
 "$schema" = "https://omaflake.dev/schema/module/v4.json"
-version = "2.1.1"
+version = "2.2.0"
 author = "omaflake"
 license = "MIT"
 title = "GitHub Actions runner"
-description = "GitHub's self-hosted Actions runner as a user service, started at every start of the VM. Registered at the VM's first start with what the New VM form asks for – the URL of the repository or organisation and a registration token; changed later in the VM's settings (Settings … on the VM's page, or omaf settings <vm>). Labels: self-hosted, Linux, ARM64 or X64, omaflake; with the module docker, container jobs work too."
-description_de = "GitHubs selbst gehosteter Actions-Runner als Nutzerdienst, bei jedem Start der VM gestartet. Beim ersten Start der VM registriert, mit dem, was das Formular „Neue VM“ fragt – die URL des Repositorys oder der Organisation und ein Registrierungstoken; später in den Einstellungen der VM änderbar („Einstellungen …“ auf der Seite der VM, oder omaf settings <vm>). Labels: self-hosted, Linux, ARM64 oder X64, omaflake; mit dem Modul docker gehen auch Container-Jobs."
+description = "GitHub's self-hosted Actions runner as a user service, started at every start of the VM. Registered at the VM's first start with what the New VM form asks for – the URL of the repository or organisation and a registration token; changed later in the VM's settings (Settings … on the VM's page, or omaf settings <vm>). Named <vm>@<host>, or as the form says. Labels: self-hosted, Linux, ARM64 or X64, omaflake; with the module docker, container jobs work too."
+description_de = "GitHubs selbst gehosteter Actions-Runner als Nutzerdienst, bei jedem Start der VM gestartet. Beim ersten Start der VM registriert, mit dem, was das Formular „Neue VM“ fragt – die URL des Repositorys oder der Organisation und ein Registrierungstoken; später in den Einstellungen der VM änderbar („Einstellungen …“ auf der Seite der VM, oder omaf settings <vm>). Heißt <vm>@<host> oder wie im Formular angegeben. Labels: self-hosted, Linux, ARM64 oder X64, omaflake; mit dem Modul docker gehen auch Container-Jobs."
 tags = ["ci", "development"]
 
 # What omaflake asks for in the New VM form and the VM's settings (plan B206); handed to github-runner-setup as JSON on
@@ -45,3 +45,13 @@ title_de = "Runner-Gruppe"
 placeholder = "Default"
 help = "Only for an organisation: the runner group it joins (the organisation → Settings → Actions → Runner groups) – it decides which repositories may use it. Empty: Default."
 help_de = "Nur für eine Organisation: die Runner-Gruppe, in die er kommt (die Organisation → Settings → Actions → Runner groups) – sie legt fest, welche Repositories ihn nutzen dürfen. Leer: Default."
+
+[[fields]]
+name = "name"
+type = "text"
+when = "always"
+title = "Runner name"
+title_de = "Runner-Name"
+placeholder = "<vm>@<host>"
+help = "The name GitHub lists the runner under – one per runner: a second runner of the same name replaces the first's registration. Empty: the VM's name and the computer's, as <vm>@<host>. Another name later needs a new token."
+help_de = "Der Name, unter dem GitHub den Runner führt – einer je Runner: ein zweiter Runner gleichen Namens ersetzt die Registrierung des ersten. Leer: der Name der VM und der des Rechners, als <vm>@<host>. Ein anderer Name später braucht ein neues Token."
