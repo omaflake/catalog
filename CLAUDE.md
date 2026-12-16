@@ -23,6 +23,10 @@ that builds images and turns looks into configuration) lives in `omaflake/omafla
 - **Recipes, key bindings and looks are data, modules are code.** A recipe is recipe.toml only; Nix goes in a module.
   `tools/catalog.py` checks every field, references and versions, capabilities (warnings), overlapping keys and the
   key rule (errors). omaflake's own look is generated in omaflake/omaflake (`brand/tokens.py`, copied here).
+- **Signatures (omaflake plan B211):** `<folder>.sig` beside an entry's folder is its author's signature
+  (`tools/catalog.py sign`); every run checks it against the content and copies valid ones into catalog.json – from
+  catalog v6 on. `WRITE_V6` stays False until an omaflake that reads catalog v6 (0.9.4) is released: the released
+  omaflake refuses v6. After a change to a signed entry, its author signs again (a stale `.sig` is only a warning).
 - **Versions:** raise a module's, key binding set's or look's `version` with every change.
 - **Testing:** omaflake's own entries are under `*/omaflake/`. A change is tested in omaflake with this checkout as a
   local source (`omaf recipes show`, a build; CONTRIBUTING.md, "Testing"); omaflake's image flake is checked with

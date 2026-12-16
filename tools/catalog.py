@@ -5,6 +5,7 @@ omaflake reads to browse it.
 
   python3 tools/catalog.py           # check, then write catalog.json
   python3 tools/catalog.py --check   # check, and fail if catalog.json is not up to date (CI)
+  python3 tools/catalog.py sign <key> <author> …   # sign the author's entries (writes <folder>.sig beside each)
 
 Needs Python 3.11 or newer (tomllib) and nothing else, so forks and own catalogs can run it anywhere. Without a
 recent Python: `nix run nixpkgs#python3 -- tools/catalog.py`. Errors fail the run; warnings are for the reviewers.
@@ -14,6 +15,8 @@ The output has no timestamps or commit hashes, so it only changes when something
 import hashlib
 import json
 import re
+import shutil
+import subprocess
 import sys
 import tomllib
 from pathlib import Path
@@ -28,6 +31,14 @@ CATALOG = ROOT / "catalog.json"
 # file names in "$schema" – as omaflake's image flake reads it
 SCHEMA = "https://omaflake.dev/schema/catalog/v5.json"      # v2: systems; v3: looks; v4: modules, key bindings, recipe v2;
 #                                                             v5: module v2 and keymap v2 (modes, after, does)
+# v6 (omaflake 0.9.4, plan B211): v5 and an optional author's `signature` per entry. Older omaflakes refuse v6, so
+# this catalog writes v5 – without the signatures – until an omaflake that reads v6 is released; then set it True.
+# `--v6` writes v6 anyway (to test with a local source).
+WRITE_V6 = False
+SCHEMA_V6 = "https://omaflake.dev/schema/catalog/v6.json"
+# What a signature is made in and over (omaflake's crates/omaflake-core/src/signing.rs `message` – the same text)
+SIGNATURE_NAMESPACE = "omaflake"
+MAX_SIGNATURE = 4096
 RECIPE_SCHEMA = "https://omaflake.dev/schema/recipe/v2.json"
 MODULE_SCHEMA = "https://omaflake.dev/schema/module/v2.json"
 # module/v3 (omaflake 0.8.3, plan B198): v2 and `[[files]]` – only modules that need files use it, so older omaflakes
@@ -1043,13 +1054,100 @@ def build() -> tuple[dict, list[str], list[str]]:
     return catalog, errors, warnings
 
 
+def signed_message(kind: str, row: dict) -> bytes:
+    """The text an author signs: the kind, the id, the version (a recipe's is its content hash) and the content hash"""
+    hash_ = row["version"] if kind == "recipe" else row["hash"]
+    return f"omaflake signature v1\n{kind}\n{row['id']}\n{row['version']}\n{hash_}\n".encode()
+
+
+def entries(catalog: dict):
+    """(kind, row) of every entry"""
+    for kind, key in (("recipe", "recipes"), ("module", "modules"), ("keymap", "keymaps"), ("look", "looks")):
+        for row in catalog[key]:
+            yield kind, row
+
+
+def signature_file(row: dict) -> Path:
+    return ROOT / (row["path"] + ".sig")
+
+
+def check_signature(text: str, message: bytes) -> str | None:
+    """None when `text` is a valid Ed25519 signature of `message` in omaflake's namespace, else why not"""
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".sig", delete=False) as f:
+        f.write(text)
+        name = f.name
+    try:
+        r = subprocess.run(["ssh-keygen", "-Y", "check-novalidate", "-n", SIGNATURE_NAMESPACE, "-s", name],
+                           input=message, capture_output=True)
+    finally:
+        Path(name).unlink()
+    out = (r.stdout + r.stderr).decode(errors="replace")
+    if r.returncode != 0:
+        return "not a valid signature of this content – sign it again"
+    if "ED25519" not in out:
+        return "omaflake checks Ed25519 signatures only"
+    return None
+
+
+def attach_signatures(catalog: dict, v6: bool, warnings: list[str]):
+    """Each entry's <folder>.sig, checked against its content now: valid ones go into catalog.json (v6 only)"""
+    found = [(kind, row, signature_file(row)) for kind, row in entries(catalog) if signature_file(row).is_file()]
+    if found and not shutil.which("ssh-keygen"):
+        warnings.append("signatures are left out: ssh-keygen (OpenSSH) is needed to check them")
+        return
+    for kind, row, file in found:
+        text = file.read_text(encoding="utf-8")
+        where = file.relative_to(ROOT).as_posix()
+        why = "larger than 4 KiB" if len(text.encode()) > MAX_SIGNATURE else check_signature(text, signed_message(kind, row))
+        if why:
+            warnings.append(f"{where}: {why} (left out)")
+        elif v6:
+            row["signature"] = text
+    if found and not v6:
+        warnings.append(f"{len(found)} signature(s) left out: catalog v5 has none – WRITE_V6 once omaflake reads v6")
+
+
+def sign(args: list[str]) -> int:
+    """sign <private key> <author> …: an SSH signature (Ed25519) beside each of the authors' entries"""
+    if len(args) < 2:
+        print("usage: tools/catalog.py sign <private key> <author> …")
+        return 2
+    key, authors = args[0], set(args[1:])
+    catalog, errors, _ = build()
+    if errors:
+        for e in errors:
+            print(f"error: {e}")
+        return 1
+    signed = 0
+    for kind, row in entries(catalog):
+        if row["author"] not in authors:
+            continue
+        file = signature_file(row)
+        r = subprocess.run(["ssh-keygen", "-Y", "sign", "-q", "-n", SIGNATURE_NAMESPACE, "-f", key],
+                           input=signed_message(kind, row), capture_output=True)
+        if r.returncode != 0:
+            print(f"error: {row['id']}: {r.stderr.decode(errors='replace').strip()}")
+            return 1
+        file.write_bytes(r.stdout)
+        signed += 1
+    print(f"ok: {signed} signed – run tools/catalog.py and commit the .sig files with catalog.json")
+    return 0
+
+
 def counts(catalog: dict) -> str:
     return ", ".join(f"{len(catalog[k])} {k}" for k in ("recipes", "modules", "keymaps", "looks"))
 
 
 def main() -> int:
+    if sys.argv[1:2] == ["sign"]:
+        return sign(sys.argv[2:])
     check = "--check" in sys.argv[1:]
+    v6 = WRITE_V6 or "--v6" in sys.argv[1:]
     catalog, errors, warnings = build()
+    if v6:
+        catalog["$schema"] = SCHEMA_V6
+    attach_signatures(catalog, v6, warnings)
     for w in warnings:
         print(f"warning: {w}")
     for e in errors:

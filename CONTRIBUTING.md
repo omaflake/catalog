@@ -286,6 +286,21 @@ Add your fork's checkout as a local source – in omaflake's Settings → Source
 <author>/<platform>/<name>`. A local folder is used as it is: change a file, build again. Put the folder first in the
 list while it has an entry of the same name as another source.
 
+## Signing (optional)
+
+You may sign what you contribute. A recipe, module, key binding set or look signed with your key is shown as
+"verified" in omaflake (the app, `omaf ui`, the Linux app and the CLI); it changes nothing else – what counts is
+still that its files match the content hash this catalog lists. omaflake learns your key from your first valid
+signature it sees and keeps it as yours (`omaf authors`); sign everything with the same key.
+
+    ssh-keygen -t ed25519 -f ~/.ssh/omaflake-signing      # once – omaflake checks Ed25519 keys
+    python3 tools/catalog.py sign ~/.ssh/omaflake-signing <your author name>
+
+`sign` writes `<folder>.sig` beside each of your entries (an OpenSSH signature, `ssh-keygen -Y sign -n omaflake`, of
+its kind, id, version and content hash). Sign again after every change: `tools/catalog.py` checks each `.sig` against
+the content as it is, and leaves a stale one out with a warning. Commit the `.sig` files with catalog.json. (The
+signatures reach catalog.json from catalog v6 on – once an omaflake that reads it is released.)
+
 ## Contributing a look
 
 A look is one file, `looks/<your GitHub name>/<name>/look.toml` (and, if you like, a `preview.png` next to it, at
