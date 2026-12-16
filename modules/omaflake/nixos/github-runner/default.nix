@@ -143,8 +143,9 @@ let
             case "$n" in ""|*[!0-9]*) continue ;; esac
             [ "$key" = "$org-$n" ] && [ "$n" -gt "$count" ] || continue
             service_stop "$key"
+            gone=$(agent_name "$dir")
             if [ -n "$rtoken" ] && RUNNER_ROOT="$dir" config.sh remove --token "$rtoken"; then
-              echo "$(agent_name "$dir") is deregistered from $org."
+              echo "''${gone:-$key} is deregistered from $org."
             else
               echo "github-runner-setup: $key removed here – GitHub may still list it as offline" >&2
             fi

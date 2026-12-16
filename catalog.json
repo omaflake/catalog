@@ -897,12 +897,12 @@
       "unfree": false,
       "modes": {},
       "actions": {},
-      "hash": "26c05f68ae302de252b6b9c17e5cc186eba6a2b977c58447590cccf022e2b9a1",
+      "hash": "258f1ea6ffa091b8dd40c5d8e85202c44e4dd189bea35f6834a6ac0184b12bc6",
       "files": [
         {
           "path": "default.nix",
-          "size": 19524,
-          "sha256": "3448c2b949022ca4f84b2a442b4ee086f4aa5751e74faa2b72b6e36ed8181033"
+          "size": 19557,
+          "sha256": "775e1b2a58441e2339e92351976af709d11f94fcacc883ef79b677ee8d80995f"
         },
         {
           "path": "module.toml",
@@ -1616,12 +1616,12 @@
       "unfree": false,
       "modes": {},
       "actions": {},
-      "hash": "25b2783147f9ccacc94ae5cf545459fc453f85cc5fdd0245baa9645185a07e18",
+      "hash": "f1e1607a8e9a8583c23ab94487a188c581cf34c964a88ebf811abf89765fc256",
       "files": [
         {
           "path": "default.nix",
-          "size": 18959,
-          "sha256": "d9a3d9e5053e2f071e5058fe13fe6373cbef8cd79d099991c2d4b9d687951085"
+          "size": 18992,
+          "sha256": "d72b05c358355c264ee098a7fa4dca05d20a634aca4febbe06e9325cf987129d"
         },
         {
           "path": "module.toml",
