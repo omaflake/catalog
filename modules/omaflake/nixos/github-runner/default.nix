@@ -26,6 +26,13 @@
 # seconds (systemd stops it cleanly, so GitHub has no session left over). After `omaf upgrade` the registration is
 # gone with the VM's state, as in the macOS module. OPEN: github-runner-remove with a removal token; x86_64-linux.
 #
+# 3.0.0 (module/v5, omaflake 0.9.4, plan B212): several runners per VM, in several organisations – as in the macOS
+# module. Each runner has its own directory ~/.github-runners/<org>-<n> and its own instance of the user service
+# github-runner@<org>-<n> (started at boot through a link in ~/.config/systemd/user/default.target.wants, which
+# github-runner-setup makes), named <vm>@<host>-<org>[-<n>]; aarch64-linux and x86_64-linux alike (labels ARM64 or
+# X64 from GitHub). Without a sign-in the single runner of 2.x stays as it was. OPEN: run with real organisations
+# (needs omaflake's GitHub App, plan B212).
+#
 # Jobs run with the guest user's rights in this VM (with Docker: root in it): give the runner only to repositories
 # whose workflows you trust – on a public repository, a pull request from a fork can run code here.
 { config, lib, pkgs, settings, omaflake, ... }:
@@ -68,8 +75,94 @@ let
 
   setup = pkgs.writeShellApplication {
     name = "github-runner-setup";
-    runtimeInputs = [ runner pkgs.systemd pkgs.hostname pkgs.jq ];
+    runtimeInputs = [ runner pkgs.systemd pkgs.hostname pkgs.jq pkgs.gnused pkgs.gnugrep pkgs.coreutils ];
     text = ''
+      # A runner's instance of github-runner@ (several runners, below); the link makes it start at boot (lingering)
+      service_start() {
+        local wants="$HOME/.config/systemd/user/default.target.wants"
+        mkdir -p "$wants"
+        ln -sfn "/etc/systemd/user/${unit}@.service" "$wants/${unit}@$1.service"
+        systemctl --user daemon-reload 2>/dev/null || true
+        systemctl --user is-active --quiet "${unit}@$1.service" \
+          || systemctl --user start "${unit}@$1.service" 2>/dev/null \
+          || echo "$1 starts at the next start of this VM (the user's services are not reachable now)."
+      }
+      service_stop() {
+        systemctl --user stop "${unit}@$1.service" 2>/dev/null || true
+        rm -f "$HOME/.config/systemd/user/default.target.wants/${unit}@$1.service"
+      }
+
+      # Several runners (module/v5's `runners`, omaflake 0.9.4, plan B212): one row per organisation with its count,
+      # runner group and a registration token omaflake made on the host just before; `remove_token` where runners go.
+      # Each runner has its own directory ~/.github-runners/<org>-<n> and its own service; named <vm>@<host>-<org>,
+      # -2, -3 … for more. A runner registered already under its name and group is left as it is.
+      runners_from_json() {
+        local json=$1 root="$HOME/.github-runners" base failed=0 mentioned=" "
+        if [ -n "''${OMAFLAKE_VM:-}" ]; then base=$OMAFLAKE_VM''${OMAFLAKE_HOST:+@$OMAFLAKE_HOST}; else base=$name; fi
+        mkdir -p "$root"
+        agent_name() { grep -o '"agentName": *"[^"]*"' "$1/.runner" 2>/dev/null | sed 's/.*: *"//; s/"$//' || true; }
+        while IFS= read -r row; do
+          local org count group token rtoken n key dir rname
+          org=$(jq -r '.org' <<<"$row")
+          count=$(jq -r '.count // 0' <<<"$row")
+          group=$(jq -r '.group // "Default"' <<<"$row")
+          token=$(jq -r '.token // empty' <<<"$row")
+          rtoken=$(jq -r '.remove_token // empty' <<<"$row")
+          case "$org" in ""|-*|*[!A-Za-z0-9-]*) echo "github-runner-setup: not an organisation: $org" >&2; failed=1; continue ;; esac
+          case "$count" in ""|*[!0-9]*) count=0 ;; esac
+          mentioned="$mentioned$org "
+          n=1
+          while [ "$n" -le "$count" ]; do
+            key="$org-$n"; dir="$root/$key"; rname="$base-$org"
+            [ "$n" -eq 1 ] || rname="$rname-$n"
+            if [ "$(agent_name "$dir")" = "$rname" ] && [ "$(cat "$dir/.omaflake-group" 2>/dev/null || true)" = "$group" ]; then
+              echo "$rname is registered in $org already."
+              service_start "$key"
+            elif [ -z "$token" ]; then
+              echo "github-runner-setup: no registration token for $org" >&2; failed=1
+            else
+              service_stop "$key"
+              rm -rf "$dir"; mkdir -p "$dir"
+              if RUNNER_ROOT="$dir" config.sh --unattended --disableupdate --replace \
+                  --url "https://github.com/$org" --token "$token" --name "$rname" --runnergroup "$group" \
+                  --labels "${lib.concatStringsSep "," labels}" --work "$dir/_work"; then
+                printf '%s' "$group" > "$dir/.omaflake-group"
+                service_start "$key"
+                echo "$rname is registered in $org (runner group $group) and running."
+              else
+                rm -rf "$dir"
+                echo "github-runner-setup: $rname was not registered in $org" >&2; failed=1
+              fi
+            fi
+            n=$((n + 1))
+          done
+          # More than it should have: the last ones go – deregistered on GitHub with the removal token
+          for dir in "$root/$org"-*; do
+            [ -d "$dir" ] || continue
+            key=''${dir##*/}; n=''${key##*-}
+            case "$n" in ""|*[!0-9]*) continue ;; esac
+            [ "$key" = "$org-$n" ] && [ "$n" -gt "$count" ] || continue
+            service_stop "$key"
+            if [ -n "$rtoken" ] && RUNNER_ROOT="$dir" config.sh remove --token "$rtoken"; then
+              echo "$(agent_name "$dir") is deregistered from $org."
+            else
+              echo "github-runner-setup: $key removed here – GitHub may still list it as offline" >&2
+            fi
+            rm -rf "$dir"
+          done
+        done < <(jq -c '(.runners // []) | .[]' <<<"$json")
+        # Runners of an organisation no row names any more (omaflake names every one it had): only here
+        for dir in "$root"/*; do
+          [ -d "$dir" ] || continue
+          key=''${dir##*/}
+          case "$mentioned" in *" ''${key%-*} "*) continue ;; esac
+          service_stop "$key"
+          rm -rf "$dir"
+          echo "github-runner-setup: $key removed here – GitHub may still list it as offline" >&2
+        done
+        return "$failed"
+      }
+
       usage() {
         cat <<'EOF'
       Usage: github-runner-setup <url> [--name <name>] [--labels <a,b>] [--group <runner group>]
@@ -109,11 +202,16 @@ let
         json=$(cat)
         value() { jq -r --arg k "$1" '.[$k] // empty' <<<"$json"; }
         url=$(value url)
+        if jq -e '(.runners // null) != null' <<<"$json" >/dev/null || [ -d "$HOME/.github-runners" ]; then
+          rc=0
+          runners_from_json "$json" || rc=1
+          [ -n "$url" ] || exit "$rc"
+        fi
         token=$(value token)
         group=$(value group)
         given=$(value name)
         [ -z "$given" ] || name=$given
-        [ -n "$url" ] || { echo "github-runner-setup: no URL" >&2; exit 2; }
+        [ -n "$url" ] || { echo "github-runner-setup: no runners and no URL" >&2; exit 2; }
         # What people type: "owner", "owner/repo", "github.com/owner/…" or the whole URL – GitHub's script takes only
         # the whole URL ("Invalid configuration provided for url")
         case "$url" in
@@ -213,8 +311,10 @@ let
   # The service's program: nothing to do until the runner is registered (exit 0 – systemd does not start it again;
   # github-runner-setup does). What jobs find on their PATH is written to the runner's `.path` at every start, so a
   # new image's packages reach jobs without registering again.
-  start = pkgs.writeShellScript "github-runner-start" ''
-    ${common}
+  start = pkgs.writeShellScriptBin "github-runner-start" ''
+    # The runner's directory: the single runner's (2.x) unless one is given (several runners, 3.0)
+    export RUNNER_ROOT="''${1:-$HOME/.github-runner}"
+    mkdir -p "$RUNNER_ROOT"
     [ -f "$RUNNER_ROOT/.runner" ] || exit 0
     # The runner itself looks for docker (container jobs) and git on its PATH – a user service's is systemd's default
     export PATH="${runnerPath}/run/wrappers/bin:/etc/profiles/per-user/$USER/bin:/run/current-system/sw/bin"
@@ -224,7 +324,7 @@ let
   '';
 in
 {
-  environment.systemPackages = [ setup remove ];
+  environment.systemPackages = [ setup remove start ];
 
   # The user's services start at boot, without a login
   users.users.${settings.user}.linger = true;
@@ -234,8 +334,20 @@ in
     wantedBy = [ "default.target" ];
     unitConfig.ConditionUser = settings.user;
     serviceConfig = {
-      ExecStart = start;
+      ExecStart = lib.getExe start;
       # Again after a failure (the runner exits with an error when GitHub cannot be reached), not after a clean exit
+      Restart = "on-failure";
+      RestartSec = 30;
+    };
+  };
+
+  # One instance per runner of several (3.0): github-runner@<org>-<n>, its directory ~/.github-runners/<org>-<n>;
+  # github-runner-setup links the instances it makes into default.target.wants
+  systemd.user.services."${unit}@" = {
+    description = "GitHub Actions runner %i (omaflake)";
+    unitConfig.ConditionUser = settings.user;
+    serviceConfig = {
+      ExecStart = "${lib.getExe start} %h/.github-runners/%i";
       Restart = "on-failure";
       RestartSec = 30;
     };

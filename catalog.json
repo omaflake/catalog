@@ -42,9 +42,9 @@
       "kind": "macos",
       "name": "github-runner",
       "path": "recipes/omaflake/macos/github-runner",
-      "description": "A self-hosted GitHub Actions runner with Xcode 27.2 and Homebrew, without a window and without folders of the Mac; it stays registered. The New VM form asks for the repository or organisation and a registration token; it registers at the VM's first start (change it later in the VM's Settings …). Jobs run code in this VM: give it only to repositories whose workflows you trust – on a public repository, require approval for outside contributors. Xcode is not free software; download it yourself once – the build says how.",
+      "description": "A self-hosted GitHub Actions runner with Xcode 27.2 and Homebrew, without a window and without folders of the Mac; it stays registered. Signed in to GitHub in omaflake (Settings → GitHub), the New VM form asks how many runners each of your organisations gets – several per VM; without a sign-in, a repository or organisation and a registration token. They register at the VM's first start (change it later in the VM's Settings …). Jobs run code in this VM: give it only to repositories whose workflows you trust – on a public repository, require approval for outside contributors. Xcode is not free software; download it yourself once – the build says how.",
       "descriptions": {
-        "de": "Ein selbst gehosteter GitHub-Actions-Runner mit Xcode 27.2 und Homebrew, ohne Fenster und ohne Ordner des Macs; er bleibt registriert. Das Formular „Neue VM“ fragt nach Repository oder Organisation und einem Registrierungstoken; er registriert sich beim ersten Start der VM (später änderbar in den Einstellungen der VM). Jobs führen Code in dieser VM aus: Gib ihn nur Repositories, deren Workflows du vertraust – bei einem öffentlichen Repository Freigabe für externe Beiträge verlangen. Xcode ist keine freie Software; lade es einmal selbst – der Build sagt, wie."
+        "de": "Ein selbst gehosteter GitHub-Actions-Runner mit Xcode 27.2 und Homebrew, ohne Fenster und ohne Ordner des Macs; er bleibt registriert. Bei GitHub in omaflake angemeldet (Einstellungen → GitHub), fragt das Formular „Neue VM“, wie viele Runner jede deiner Organisationen bekommt – mehrere je VM; ohne Anmeldung ein Repository oder eine Organisation und ein Registrierungstoken. Sie registrieren sich beim ersten Start der VM (später änderbar in den Einstellungen der VM). Jobs führen Code in dieser VM aus: Gib ihn nur Repositories, deren Workflows du vertraust – bei einem öffentlichen Repository Freigabe für externe Beiträge verlangen. Xcode ist keine freie Software; lade es einmal selbst – der Build sagt, wie."
       },
       "tags": [
         "ci",
@@ -86,12 +86,12 @@
         "ephemeral": false
       },
       "locales": {},
-      "version": "316b5825eb51ef502ff433330e2621f428d8cf93f6dfe34e6166afaed66346bf",
+      "version": "ab2a7df3706316aeec0355dbd8d0fa5931d206aeb8e238533d593d2ee4bc0db3",
       "files": [
         {
           "path": "recipe.toml",
-          "size": 2103,
-          "sha256": "e2edb56347044d61851cd4393e4ac87c60aeaa2342c1199f734b55e90bfd53e7"
+          "size": 2394,
+          "sha256": "9a67642cea2001f8469848934e390fb6ba6662d1b48215103874970339e66ed3"
         }
       ]
     },
@@ -490,9 +490,9 @@
       "kind": "nixos",
       "name": "github-runner",
       "path": "recipes/omaflake/nixos/github-runner",
-      "description": "A self-hosted GitHub Actions runner on Linux with Docker (container jobs and service containers), without a window and without folders of the Mac; it stays registered. The New VM form asks for the repository or organisation and a registration token; it registers at the VM's first start (change it later in the VM's Settings …). Jobs run code in this VM: give it only to repositories whose workflows you trust – on a public repository, require approval for outside contributors.",
+      "description": "A self-hosted GitHub Actions runner on Linux with Docker (container jobs and service containers), without a window and without folders of the Mac; it stays registered. Signed in to GitHub in omaflake (Settings → GitHub), the New VM form asks how many runners each of your organisations gets – several per VM; without a sign-in, a repository or organisation and a registration token. They register at the VM's first start (change it later in the VM's Settings …). Jobs run code in this VM: give it only to repositories whose workflows you trust – on a public repository, require approval for outside contributors.",
       "descriptions": {
-        "de": "Ein selbst gehosteter GitHub-Actions-Runner unter Linux mit Docker (Container-Jobs und Service-Container), ohne Fenster und ohne Ordner des Macs; er bleibt registriert. Das Formular „Neue VM“ fragt nach Repository oder Organisation und einem Registrierungstoken; er registriert sich beim ersten Start der VM (später änderbar in den Einstellungen der VM). Jobs führen Code in dieser VM aus: Gib ihn nur Repositories, deren Workflows du vertraust – bei einem öffentlichen Repository Freigabe für externe Beiträge verlangen."
+        "de": "Ein selbst gehosteter GitHub-Actions-Runner unter Linux mit Docker (Container-Jobs und Service-Container), ohne Fenster und ohne Ordner des Macs; er bleibt registriert. Bei GitHub in omaflake angemeldet (Einstellungen → GitHub), fragt das Formular „Neue VM“, wie viele Runner jede deiner Organisationen bekommt – mehrere je VM; ohne Anmeldung ein Repository oder eine Organisation und ein Registrierungstoken. Sie registrieren sich beim ersten Start der VM (später änderbar in den Einstellungen der VM). Jobs führen Code in dieser VM aus: Gib ihn nur Repositories, deren Workflows du vertraust – bei einem öffentlichen Repository Freigabe für externe Beiträge verlangen."
       },
       "tags": [
         "ci",
@@ -531,12 +531,12 @@
         "ephemeral": false
       },
       "locales": {},
-      "version": "db7f780c5a739282bd5b3b3d4cbb13c864a4a66375be9f69a49dc7dee342827e",
+      "version": "a2a0e12f2e3bed441db2631c1d2117442339835d44e3f1593901aaf57e645870",
       "files": [
         {
           "path": "recipe.toml",
-          "size": 2067,
-          "sha256": "26d6d2a563a75a52646eba56e42a141be8e90a2f6da3568bf584c879108fb7b5"
+          "size": 2358,
+          "sha256": "0a49a256b72a7efcb167221b4009eaebc549e5411eeb9d9704d5f50293924ad3"
         }
       ]
     },
@@ -876,11 +876,11 @@
       "platform": "macos",
       "name": "github-runner",
       "path": "modules/omaflake/macos/github-runner",
-      "version": "2.2.0",
+      "version": "3.0.0",
       "title": "GitHub Actions runner",
-      "description": "GitHub's self-hosted Actions runner, started in the user's session at every start of the VM. Registered at the VM's first start with what the New VM form asks for – the URL of the repository or organisation and a registration token; changed later in the VM's settings (Settings … on the VM's page, or omaf settings <vm>). Named <vm>@<host>, or as the form says. Labels: self-hosted, macOS, ARM64, omaflake.",
+      "description": "GitHub's self-hosted Actions runners, started at every start of the VM – several per VM, in as many organisations as you like. Signed in to GitHub in omaflake (Settings → GitHub; omaflake 0.9.4 and later), the New VM form and the VM's settings (or omaf settings <vm>) ask how many runners each organisation gets and in which runner group; omaflake makes their registration tokens itself, the VM never gets your sign-in. Without a sign-in: one runner, with the URL of a repository or organisation and a registration token from GitHub. Named <vm>@<host>-<org>, -2, -3 … for more. Labels: self-hosted, macOS, ARM64, omaflake.",
       "descriptions": {
-        "de": "GitHubs selbst gehosteter Actions-Runner, in der Sitzung des Nutzers bei jedem Start der VM gestartet. Beim ersten Start der VM registriert, mit dem, was das Formular „Neue VM“ fragt – die URL des Repositorys oder der Organisation und ein Registrierungstoken; später in den Einstellungen der VM änderbar („Einstellungen …“ auf der Seite der VM, oder omaf settings <vm>). Heißt <vm>@<host> oder wie im Formular angegeben. Labels: self-hosted, macOS, ARM64, omaflake."
+        "de": "GitHubs selbst gehostete Actions-Runner, bei jedem Start der VM gestartet – mehrere je VM, in beliebig vielen Organisationen. Bei GitHub in omaflake angemeldet (Einstellungen → GitHub; ab omaflake 0.9.4), fragen das Formular „Neue VM“ und die Einstellungen der VM (oder omaf settings <vm>), wie viele Runner jede Organisation bekommt und in welcher Runner-Gruppe; omaflake erstellt ihre Registrierungstokens selbst, die VM bekommt deine Anmeldung nie. Ohne Anmeldung: ein Runner, mit der URL eines Repositorys oder einer Organisation und einem Registrierungstoken von GitHub. Heißen <vm>@<host>-<org>, -2, -3 … für weitere. Labels: self-hosted, macOS, ARM64, omaflake."
       },
       "tags": [
         "ci",
@@ -897,17 +897,17 @@
       "unfree": false,
       "modes": {},
       "actions": {},
-      "hash": "030f6eed534b849fd95eeebf2e709db60c9624a6f1500b4d776a126d1698ea45",
+      "hash": "26c05f68ae302de252b6b9c17e5cc186eba6a2b977c58447590cccf022e2b9a1",
       "files": [
         {
           "path": "default.nix",
-          "size": 12663,
-          "sha256": "2dc1c76f397f9f335479c7e3f7deaa846edc9510befc7d35a2e402488ed02fc9"
+          "size": 19524,
+          "sha256": "3448c2b949022ca4f84b2a442b4ee086f4aa5751e74faa2b72b6e36ed8181033"
         },
         {
           "path": "module.toml",
-          "size": 4390,
-          "sha256": "f07b378ccc47f612fa6c1e968ba4309873f71415909e28e63559bd9d26acca90"
+          "size": 5639,
+          "sha256": "f29dfb50e12c77d5730e1d3b63ac78604d61163bb91113d4c6b036fe9ed6ce0d"
         }
       ]
     },
@@ -1595,11 +1595,11 @@
       "platform": "nixos",
       "name": "github-runner",
       "path": "modules/omaflake/nixos/github-runner",
-      "version": "2.2.0",
+      "version": "3.0.0",
       "title": "GitHub Actions runner",
-      "description": "GitHub's self-hosted Actions runner as a user service, started at every start of the VM. Registered at the VM's first start with what the New VM form asks for – the URL of the repository or organisation and a registration token; changed later in the VM's settings (Settings … on the VM's page, or omaf settings <vm>). Named <vm>@<host>, or as the form says. Labels: self-hosted, Linux, ARM64 or X64, omaflake; with the module docker, container jobs work too.",
+      "description": "GitHub's self-hosted Actions runners, started at every start of the VM – several per VM, in as many organisations as you like. Signed in to GitHub in omaflake (Settings → GitHub; omaflake 0.9.4 and later), the New VM form and the VM's settings (or omaf settings <vm>) ask how many runners each organisation gets and in which runner group; omaflake makes their registration tokens itself, the VM never gets your sign-in. Without a sign-in: one runner, with the URL of a repository or organisation and a registration token from GitHub. Named <vm>@<host>-<org>, -2, -3 … for more. Labels: self-hosted, Linux, ARM64 or X64, omaflake.",
       "descriptions": {
-        "de": "GitHubs selbst gehosteter Actions-Runner als Nutzerdienst, bei jedem Start der VM gestartet. Beim ersten Start der VM registriert, mit dem, was das Formular „Neue VM“ fragt – die URL des Repositorys oder der Organisation und ein Registrierungstoken; später in den Einstellungen der VM änderbar („Einstellungen …“ auf der Seite der VM, oder omaf settings <vm>). Heißt <vm>@<host> oder wie im Formular angegeben. Labels: self-hosted, Linux, ARM64 oder X64, omaflake; mit dem Modul docker gehen auch Container-Jobs."
+        "de": "GitHubs selbst gehostete Actions-Runner, bei jedem Start der VM gestartet – mehrere je VM, in beliebig vielen Organisationen. Bei GitHub in omaflake angemeldet (Einstellungen → GitHub; ab omaflake 0.9.4), fragen das Formular „Neue VM“ und die Einstellungen der VM (oder omaf settings <vm>), wie viele Runner jede Organisation bekommt und in welcher Runner-Gruppe; omaflake erstellt ihre Registrierungstokens selbst, die VM bekommt deine Anmeldung nie. Ohne Anmeldung: ein Runner, mit der URL eines Repositorys oder einer Organisation und einem Registrierungstoken von GitHub. Heißen <vm>@<host>-<org>, -2, -3 … für weitere. Labels: self-hosted, Linux, ARM64 or X64, omaflake."
       },
       "tags": [
         "ci",
@@ -1616,17 +1616,17 @@
       "unfree": false,
       "modes": {},
       "actions": {},
-      "hash": "4665f13266b3a5bca7bb8c90b04756eae9ec9389e9ff5decfbc3d44ff945b336",
+      "hash": "25b2783147f9ccacc94ae5cf545459fc453f85cc5fdd0245baa9645185a07e18",
       "files": [
         {
           "path": "default.nix",
-          "size": 12630,
-          "sha256": "ce0fedbb4d8bb760f075f29762c0fa269d18744f04a6fc4e719aea3c5af51483"
+          "size": 18959,
+          "sha256": "d9a3d9e5053e2f071e5058fe13fe6373cbef8cd79d099991c2d4b9d687951085"
         },
         {
           "path": "module.toml",
-          "size": 4489,
-          "sha256": "f5d84429009491fb9e559b648abf6127688b523984949f2762cedac9371ca012"
+          "size": 5653,
+          "sha256": "f1f7227d1d58837a399ac44678881540306c26e771ad5610ee746960335b6061"
         }
       ]
     },

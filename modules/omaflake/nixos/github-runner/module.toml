@@ -1,12 +1,12 @@
 # Module nixos/github-runner – a self-hosted GitHub Actions runner. What it does is default.nix next to this file.
 
-"$schema" = "https://omaflake.dev/schema/module/v4.json"
-version = "2.2.0"
+"$schema" = "https://omaflake.dev/schema/module/v5.json"
+version = "3.0.0"
 author = "omaflake"
 license = "MIT"
 title = "GitHub Actions runner"
-description = "GitHub's self-hosted Actions runner as a user service, started at every start of the VM. Registered at the VM's first start with what the New VM form asks for – the URL of the repository or organisation and a registration token; changed later in the VM's settings (Settings … on the VM's page, or omaf settings <vm>). Named <vm>@<host>, or as the form says. Labels: self-hosted, Linux, ARM64 or X64, omaflake; with the module docker, container jobs work too."
-description_de = "GitHubs selbst gehosteter Actions-Runner als Nutzerdienst, bei jedem Start der VM gestartet. Beim ersten Start der VM registriert, mit dem, was das Formular „Neue VM“ fragt – die URL des Repositorys oder der Organisation und ein Registrierungstoken; später in den Einstellungen der VM änderbar („Einstellungen …“ auf der Seite der VM, oder omaf settings <vm>). Heißt <vm>@<host> oder wie im Formular angegeben. Labels: self-hosted, Linux, ARM64 oder X64, omaflake; mit dem Modul docker gehen auch Container-Jobs."
+description = "GitHub's self-hosted Actions runners, started at every start of the VM – several per VM, in as many organisations as you like. Signed in to GitHub in omaflake (Settings → GitHub; omaflake 0.9.4 and later), the New VM form and the VM's settings (or omaf settings <vm>) ask how many runners each organisation gets and in which runner group; omaflake makes their registration tokens itself, the VM never gets your sign-in. Without a sign-in: one runner, with the URL of a repository or organisation and a registration token from GitHub. Named <vm>@<host>-<org>, -2, -3 … for more. Labels: self-hosted, Linux, ARM64 or X64, omaflake."
+description_de = "GitHubs selbst gehostete Actions-Runner, bei jedem Start der VM gestartet – mehrere je VM, in beliebig vielen Organisationen. Bei GitHub in omaflake angemeldet (Einstellungen → GitHub; ab omaflake 0.9.4), fragen das Formular „Neue VM“ und die Einstellungen der VM (oder omaf settings <vm>), wie viele Runner jede Organisation bekommt und in welcher Runner-Gruppe; omaflake erstellt ihre Registrierungstokens selbst, die VM bekommt deine Anmeldung nie. Ohne Anmeldung: ein Runner, mit der URL eines Repositorys oder einer Organisation und einem Registrierungstoken von GitHub. Heißen <vm>@<host>-<org>, -2, -3 … für weitere. Labels: self-hosted, Linux, ARM64 or X64, omaflake."
 tags = ["ci", "development"]
 
 # What omaflake asks for in the New VM form and the VM's settings (plan B206); handed to github-runner-setup as JSON on
@@ -15,12 +15,20 @@ tags = ["ci", "development"]
 command = "github-runner-setup"
 
 [[fields]]
+name = "runners"
+type = "github-runners"
+when = "always"
+title = "Runners on GitHub"
+title_de = "Runner auf GitHub"
+help = "Per organisation of your GitHub sign-in (Settings → GitHub): how many runners it gets in this VM, and the runner group – it decides which repositories may use them (on GitHub Free only Default: every repository of the organisation). 0: none. omaflake makes the registration tokens."
+help_de = "Je Organisation deiner GitHub-Anmeldung (Einstellungen → GitHub): wie viele Runner sie in dieser VM bekommt, und die Runner-Gruppe – sie legt fest, welche Repositories sie nutzen dürfen (bei GitHub Free nur Default: jedes Repository der Organisation). 0: keine. omaflake erstellt die Registrierungstokens."
+
+[[fields]]
 name = "url"
 type = "text"
 when = "always"
-required = true
-title = "GitHub organisation or repository"
-title_de = "GitHub-Organisation oder -Repository"
+title = "Without sign-in: organisation or repository"
+title_de = "Ohne Anmeldung: Organisation oder Repository"
 placeholder = "my-org or my-org/my-repo"
 placeholder_de = "meine-org oder meine-org/mein-repo"
 help = "An organisation (github.com/<org>) runs jobs of all its repositories, a repository (github.com/<org>/<repo>) only its own. Type <org> or <org>/<repo> – https://github.com/ is added; a whole URL works too (GitHub Enterprise Server). It must be the one the token was made for – another one needs a new token."
@@ -30,9 +38,8 @@ help_de = "Eine Organisation (github.com/<org>) führt Jobs all ihrer Repositori
 name = "token"
 type = "secret"
 when = "always"
-required = true
-title = "Registration token"
-title_de = "Registrierungstoken"
+title = "Without sign-in: registration token"
+title_de = "Ohne Anmeldung: Registrierungstoken"
 help = "On GitHub, for an organisation: the organisation → Settings → Actions → Runners → New runner → New self-hosted runner; for a repository: the repository → Settings → Actions → Runners → New self-hosted runner. The value after --token in the Configure step. Valid for an hour, used once and not kept."
 help_de = "Auf GitHub, für eine Organisation: die Organisation → Settings → Actions → Runners → New runner → New self-hosted runner; für ein Repository: das Repository → Settings → Actions → Runners → New self-hosted runner. Der Wert nach --token im Schritt Configure. Eine Stunde gültig, wird einmal gebraucht und nicht aufbewahrt."
 
@@ -40,8 +47,8 @@ help_de = "Auf GitHub, für eine Organisation: die Organisation → Settings →
 name = "group"
 type = "text"
 when = "always"
-title = "Runner group"
-title_de = "Runner-Gruppe"
+title = "Without sign-in: runner group"
+title_de = "Ohne Anmeldung: Runner-Gruppe"
 placeholder = "Default"
 help = "Only for an organisation: the runner group it joins (the organisation → Settings → Actions → Runner groups) – it decides which repositories may use it. Empty: Default."
 help_de = "Nur für eine Organisation: die Runner-Gruppe, in die er kommt (die Organisation → Settings → Actions → Runner groups) – sie legt fest, welche Repositories ihn nutzen dürfen. Leer: Default."
@@ -50,8 +57,8 @@ help_de = "Nur für eine Organisation: die Runner-Gruppe, in die er kommt (die O
 name = "name"
 type = "text"
 when = "always"
-title = "Runner name"
-title_de = "Runner-Name"
+title = "Without sign-in: runner name"
+title_de = "Ohne Anmeldung: Runner-Name"
 placeholder = "<vm>@<host>"
 help = "The name GitHub lists the runner under – one per runner: a second runner of the same name replaces the first's registration. Empty: the VM's name and the computer's, as <vm>@<host>. Another name later needs a new token."
 help_de = "Der Name, unter dem GitHub den Runner führt – einer je Runner: ein zweiter Runner gleichen Namens ersetzt die Registrierung des ersten. Leer: der Name der VM und der des Rechners, als <vm>@<host>. Ein anderer Name später braucht ein neues Token."

@@ -30,6 +30,14 @@
 # for an empty token and the earlier registration put back after a failed one were run on the Mac only (the scripts
 # are the same there). OPEN: github-runner-remove with a removal token.
 #
+# 3.0.0 (module/v5, omaflake 0.9.4, plan B212): several runners per VM, in several organisations. Signed in to GitHub in
+# omaflake, the field `runners` holds rows of organisation, count and runner group; omaflake mints each organisation's
+# registration token on the Mac before it calls github-runner-setup, so the VM never gets the sign-in. Each runner has
+# its own directory ~/.github-runners/<org>-<n> and its own launch agent (written by github-runner-setup into
+# ~/Library/LaunchAgents, org.omaflake.github-runner.<org>-<n>), named <vm>@<host>-<org>[-<n>]. Without a sign-in the
+# single runner of 2.x stays as it was (url, token, group, name; ~/.github-runner). OPEN: run with real organisations
+# (needs omaflake's GitHub App, plan B212).
+#
 # Jobs run with the guest user's rights in this VM: give the runner only to repositories whose workflows you trust (on
 # a public repository, a pull request from a fork can run code here) – see the recipe's description.
 { lib, pkgs, ... }:
@@ -61,8 +69,114 @@ let
 
   setup = pkgs.writeShellApplication {
     name = "github-runner-setup";
-    runtimeInputs = [ runner pkgs.jq ];
+    runtimeInputs = [ runner pkgs.jq pkgs.gnused pkgs.gnugrep ];
     text = ''
+      # A runner's launch agent (several runners, below): written here, so it starts at every login of the user
+      service_start() {
+        local key=$1 plist="$HOME/Library/LaunchAgents/${label}.$1.plist"
+        mkdir -p "$HOME/Library/LaunchAgents"
+        cat > "$plist" <<EOF
+      <?xml version="1.0" encoding="UTF-8"?>
+      <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+      <plist version="1.0">
+      <dict>
+        <key>Label</key><string>${label}.$key</string>
+        <key>ProgramArguments</key>
+        <array>
+          <string>/usr/local/libexec/omaflake</string>
+          <string>/bin/sh</string>
+          <string>-c</string>
+          <string>/bin/wait4path /nix/store &amp;&amp; exec /run/current-system/sw/bin/github-runner-start "$HOME/.github-runners/$key"</string>
+        </array>
+        <key>RunAtLoad</key><true/>
+        <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+        <key>ThrottleInterval</key><integer>30</integer>
+        <key>ProcessType</key><string>Interactive</string>
+        <key>StandardOutPath</key><string>/tmp/github-runner-$key.log</string>
+        <key>StandardErrorPath</key><string>/tmp/github-runner-$key.log</string>
+      </dict>
+      </plist>
+      EOF
+        /bin/launchctl print "gui/$(id -u)/${label}.$key" >/dev/null 2>&1 \
+          || /bin/launchctl bootstrap "gui/$(id -u)" "$plist" 2>/dev/null \
+          || echo "$key starts at the next start of this VM (no user session now)."
+      }
+      service_stop() {
+        /bin/launchctl bootout "gui/$(id -u)/${label}.$1" 2>/dev/null || true
+        rm -f "$HOME/Library/LaunchAgents/${label}.$1.plist"
+      }
+
+      # Several runners (module/v5's `runners`, omaflake 0.9.4, plan B212): one row per organisation with its count,
+      # runner group and a registration token omaflake made on the host just before; `remove_token` where runners go.
+      # Each runner has its own directory ~/.github-runners/<org>-<n> and its own service; named <vm>@<host>-<org>,
+      # -2, -3 … for more. A runner registered already under its name and group is left as it is.
+      runners_from_json() {
+        local json=$1 root="$HOME/.github-runners" base failed=0 mentioned=" "
+        if [ -n "''${OMAFLAKE_VM:-}" ]; then base=$OMAFLAKE_VM''${OMAFLAKE_HOST:+@$OMAFLAKE_HOST}; else base=$name; fi
+        mkdir -p "$root"
+        agent_name() { grep -o '"agentName": *"[^"]*"' "$1/.runner" 2>/dev/null | sed 's/.*: *"//; s/"$//' || true; }
+        while IFS= read -r row; do
+          local org count group token rtoken n key dir rname
+          org=$(jq -r '.org' <<<"$row")
+          count=$(jq -r '.count // 0' <<<"$row")
+          group=$(jq -r '.group // "Default"' <<<"$row")
+          token=$(jq -r '.token // empty' <<<"$row")
+          rtoken=$(jq -r '.remove_token // empty' <<<"$row")
+          case "$org" in ""|-*|*[!A-Za-z0-9-]*) echo "github-runner-setup: not an organisation: $org" >&2; failed=1; continue ;; esac
+          case "$count" in ""|*[!0-9]*) count=0 ;; esac
+          mentioned="$mentioned$org "
+          n=1
+          while [ "$n" -le "$count" ]; do
+            key="$org-$n"; dir="$root/$key"; rname="$base-$org"
+            [ "$n" -eq 1 ] || rname="$rname-$n"
+            if [ "$(agent_name "$dir")" = "$rname" ] && [ "$(cat "$dir/.omaflake-group" 2>/dev/null || true)" = "$group" ]; then
+              echo "$rname is registered in $org already."
+              service_start "$key"
+            elif [ -z "$token" ]; then
+              echo "github-runner-setup: no registration token for $org" >&2; failed=1
+            else
+              service_stop "$key"
+              rm -rf "$dir"; mkdir -p "$dir"
+              if RUNNER_ROOT="$dir" config.sh --unattended --disableupdate --replace \
+                  --url "https://github.com/$org" --token "$token" --name "$rname" --runnergroup "$group" \
+                  --labels "${lib.concatStringsSep "," labels}" --work "$dir/_work"; then
+                printf '%s' "$group" > "$dir/.omaflake-group"
+                service_start "$key"
+                echo "$rname is registered in $org (runner group $group) and running."
+              else
+                rm -rf "$dir"
+                echo "github-runner-setup: $rname was not registered in $org" >&2; failed=1
+              fi
+            fi
+            n=$((n + 1))
+          done
+          # More than it should have: the last ones go – deregistered on GitHub with the removal token
+          for dir in "$root/$org"-*; do
+            [ -d "$dir" ] || continue
+            key=''${dir##*/}; n=''${key##*-}
+            case "$n" in ""|*[!0-9]*) continue ;; esac
+            [ "$key" = "$org-$n" ] && [ "$n" -gt "$count" ] || continue
+            service_stop "$key"
+            if [ -n "$rtoken" ] && RUNNER_ROOT="$dir" config.sh remove --token "$rtoken"; then
+              echo "$(agent_name "$dir") is deregistered from $org."
+            else
+              echo "github-runner-setup: $key removed here – GitHub may still list it as offline" >&2
+            fi
+            rm -rf "$dir"
+          done
+        done < <(jq -c '(.runners // []) | .[]' <<<"$json")
+        # Runners of an organisation no row names any more (omaflake names every one it had): only here
+        for dir in "$root"/*; do
+          [ -d "$dir" ] || continue
+          key=''${dir##*/}
+          case "$mentioned" in *" ''${key%-*} "*) continue ;; esac
+          service_stop "$key"
+          rm -rf "$dir"
+          echo "github-runner-setup: $key removed here – GitHub may still list it as offline" >&2
+        done
+        return "$failed"
+      }
+
       usage() {
         cat <<'EOF'
       Usage: github-runner-setup <url> [--name <name>] [--labels <a,b>] [--group <runner group>]
@@ -99,11 +213,16 @@ let
         json=$(cat)
         value() { jq -r --arg k "$1" '.[$k] // empty' <<<"$json"; }
         url=$(value url)
+        if jq -e '(.runners // null) != null' <<<"$json" >/dev/null || [ -d "$HOME/.github-runners" ]; then
+          rc=0
+          runners_from_json "$json" || rc=1
+          [ -n "$url" ] || exit "$rc"
+        fi
         token=$(value token)
         group=$(value group)
         given=$(value name)
         [ -z "$given" ] || name=$given
-        [ -n "$url" ] || { echo "github-runner-setup: no URL" >&2; exit 2; }
+        [ -n "$url" ] || { echo "github-runner-setup: no runners and no URL" >&2; exit 2; }
         # What people type: "owner", "owner/repo", "github.com/owner/…" or the whole URL – GitHub's script takes only
         # the whole URL ("Invalid configuration provided for url")
         case "$url" in
@@ -219,8 +338,10 @@ let
 
   # The launch agent's program: nothing to do until the runner is registered (exit 0 – launchd does not start it
   # again; github-runner-setup does)
-  start = pkgs.writeShellScript "github-runner-start" ''
-    ${common}
+  start = pkgs.writeShellScriptBin "github-runner-start" ''
+    # The runner's directory: the single runner's (2.x) unless one is given (several runners, 3.0)
+    export RUNNER_ROOT="''${1:-$HOME/.github-runner}"
+    mkdir -p "$RUNNER_ROOT"
     [ -f "$RUNNER_ROOT/.runner" ] || exit 0
     # The runner itself looks for git and other tools on its PATH – launchd's is only /usr/bin:/bin:/usr/sbin:/sbin
     export PATH="${jobPath}"
@@ -229,13 +350,13 @@ let
   '';
 in
 {
-  environment.systemPackages = [ setup remove ];
+  environment.systemPackages = [ setup remove start ];
 
   launchd.user.agents.github-runner.serviceConfig = {
     Label = label;
     # Started through omaflake's launchd start (plan BM25), so macOS names the background item "omaflake", not "sh";
     # the Nix store may not be mounted yet when the session starts
-    ProgramArguments = [ "/usr/local/libexec/omaflake" "/bin/sh" "-c" "/bin/wait4path /nix/store && exec ${start}" ];
+    ProgramArguments = [ "/usr/local/libexec/omaflake" "/bin/sh" "-c" "/bin/wait4path /nix/store && exec ${lib.getExe start}" ];
     RunAtLoad = true;
     # Again after a failure (the runner exits with an error when GitHub cannot be reached), not after a clean exit
     KeepAlive.SuccessfulExit = false;

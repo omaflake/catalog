@@ -48,6 +48,9 @@ MODULE_SCHEMA_V3 = "https://omaflake.dev/schema/module/v3.json"
 # into the image; v3's `[[files]]` are file fields of the build) or for a VM (handed to a command in the guest); only
 # modules that ask for something use it
 MODULE_SCHEMA_V4 = "https://omaflake.dev/schema/module/v4.json"
+# module/v5 (omaflake 0.9.4, plan B212): v4 and the field type `github-runners` – rows of organisation, runner group and
+# count; omaflake mints each organisation's registration token on the host. Only modules with such a field use it
+MODULE_SCHEMA_V5 = "https://omaflake.dev/schema/module/v5.json"
 FIELD_NAME = re.compile(r"[a-z][a-z0-9_]{0,31}")
 FIELD_TYPES = ("text", "secret", "file", "choice", "number", "switch")
 FIELD_WHENS = ("build", "create", "always")
@@ -436,7 +439,7 @@ def check_value(f: dict) -> str | None:
     return "none – a secret or a file has no default"
 
 
-def check_fields(where, fields, setup, errors: list[str]) -> None:
+def check_fields(where, fields, setup, errors: list[str], v5: bool = False) -> None:
     """module/v4's [[fields]] and [setup] (plan B206) – the same rules as omaflake's module_fields::problem"""
     if not isinstance(fields, list):
         errors.append(f"{where}: fields is a list of [[fields]] tables")
@@ -468,8 +471,13 @@ def check_fields(where, fields, setup, errors: list[str]) -> None:
             errors.append(f"{at}: {name} twice")
         else:
             seen.add(name)
-        if kind not in FIELD_TYPES:
-            errors.append(f"{at}: type is one of {', '.join(FIELD_TYPES)}")
+        if kind == "github-runners":
+            if not v5:
+                errors.append(f"{at}: type = \"github-runners\" needs \"$schema\" = \"{MODULE_SCHEMA_V5}\"")
+            if when == "build":
+                errors.append(f"{at}: runners belong to a VM, never to an image – when = \"create\" or \"always\"")
+        elif kind not in FIELD_TYPES:
+            errors.append(f"{at}: type is one of {', '.join(FIELD_TYPES)}, github-runners (module/v5)")
         if when not in FIELD_WHENS:
             errors.append(f"{at}: when is build, create or always")
         if not isinstance(f.get("title"), str) or not f["title"].strip():
@@ -488,7 +496,7 @@ def check_fields(where, fields, setup, errors: list[str]) -> None:
             check_files(at, [{("name" if k == "store" else k): v for k, v in f.items() if k in file_keys | {"title"}}], errors)
         elif set(f) & file_keys:
             errors.append(f"{at}: store, hash, mode, from, search and url are for a file of the build")
-        if kind in ("secret", "file") and "default" in f:
+        if kind in ("secret", "file", "github-runners") and "default" in f:
             errors.append(f"{at}: a {kind} has no default")
         elif "default" in f and (why := check_value(f)):
             errors.append(f"{at}: the default is {why}")
@@ -521,9 +529,10 @@ def check_module(folder: Path, data: dict, tags: set[str], licenses: list[str], 
         errors.append(f"{where}: author and name use lowercase letters, digits and -")
     if platform not in PLATFORMS:
         errors.append(f"{where}: the platform folder is nixos or macos, not {platform}")
-    v4 = data.get("$schema") == MODULE_SCHEMA_V4
+    v5 = data.get("$schema") == MODULE_SCHEMA_V5
+    v4 = v5 or data.get("$schema") == MODULE_SCHEMA_V4
     v3 = data.get("$schema") == MODULE_SCHEMA_V3
-    schema = MODULE_SCHEMA_V4 if v4 else MODULE_SCHEMA_V3 if v3 else MODULE_SCHEMA
+    schema = MODULE_SCHEMA_V5 if v5 else MODULE_SCHEMA_V4 if v4 else MODULE_SCHEMA_V3 if v3 else MODULE_SCHEMA
     common(where, data, schema, tags, licenses, errors, author, "module.toml")
     extra = set(data) - {"$schema", "version", "author", "license", "title", "description", "tags", "homepage",
                          "provides", "needs", "enhances", "runs_in", "desktop", "own_keys", "unfree", "modes", "actions",
@@ -535,7 +544,7 @@ def check_module(folder: Path, data: dict, tags: set[str], licenses: list[str], 
             errors.append(f"{where}: {key} needs \"$schema\" = \"{MODULE_SCHEMA_V4}\"")
     check_files(where, data.get("files", []) if v3 else [], errors)
     if v4:
-        check_fields(where, data.get("fields", []), data.get("setup"), errors)
+        check_fields(where, data.get("fields", []), data.get("setup"), errors, v5)
     for key in sorted(extra):
         if not key.startswith("description_"):
             errors.append(f"{where}: module.toml has no {key}")
