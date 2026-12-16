@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: MIT
+# omaflake's signatures (omaflake plan B211): every entry by the author "omaflake" is signed with omaflake's own key
+# (Ed25519, `ssh-keygen -Y sign -n omaflake`), and the .sig files and catalog.json are committed back to main. The key
+# is the secret OMAFLAKE_SIGNING_KEY of the environment `catalog-signing`, which needs the maintainer's approval –
+# nothing else in this repository can read it. omaflake ships the matching public key as the author's, so these
+# entries show as "verified". Ed25519 signatures of the same content are the same, so a run without changes commits
+# nothing. Actions are pinned by commit, with the version as a comment.
+name: sign
+
+on:
+  push:
+    branches: [main]
+    # Its own commits change only these; they do not start it again
+    paths-ignore:
+      - "**.sig"
+      - "catalog.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sign
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    runs-on: ubuntu-24.04
+    environment: catalog-signing
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Sign omaflake's entries
+        env:
+          KEY: ${{ secrets.OMAFLAKE_SIGNING_KEY }}
+        run: |
+          set -eu
+          [ -n "$KEY" ] || { echo "::error::the environment catalog-signing has no secret OMAFLAKE_SIGNING_KEY"; exit 1; }
+          key="$RUNNER_TEMP/omaflake-signing"
+          ( umask 077; printf '%s\n' "$KEY" > "$key" )
+          trap 'rm -f "$key"' EXIT
+          python3 tools/catalog.py sign "$key" omaflake
+          python3 tools/catalog.py
+      - name: Commit the signatures
+        run: |
+          set -eu
+          git add -A -- '*.sig' catalog.json
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -s -m "Signatures of omaflake's entries" -m "By the workflow sign for ${GITHUB_SHA}."
+          git push origin HEAD:main

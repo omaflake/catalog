@@ -301,6 +301,11 @@ its kind, id, version and content hash). Sign again after every change: `tools/c
 the content as it is, and leaves a stale one out with a warning. Commit the `.sig` files with catalog.json. (The
 signatures reach catalog.json from catalog v6 on – once an omaflake that reads it is released.)
 
+omaflake's own entries (author `omaflake`) are signed by the workflow `sign` after every change on main, with
+omaflake's key – a secret of the environment `catalog-signing`, which needs the maintainer's approval. omaflake ships
+that key's public half, so for the author `omaflake` only it counts (not the first key seen). Do not sign entries of
+the author `omaflake` yourself.
+
 ## Contributing a look
 
 A look is one file, `looks/<your GitHub name>/<name>/look.toml` (and, if you like, a `preview.png` next to it, at
