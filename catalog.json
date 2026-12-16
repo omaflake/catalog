@@ -93,7 +93,8 @@
           "size": 2394,
           "sha256": "9a67642cea2001f8469848934e390fb6ba6662d1b48215103874970339e66ed3"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABA0Rb8rTrmjAtZipQlcTci1Ned3/Vre7q77+SDHcrMtM8VmKXr4KWB/XR4+O\nNHZ5Fty6cf4AtBxI8rnkK9wFg6Cw==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.lab",
@@ -154,7 +155,8 @@
           "size": 1246,
           "sha256": "28dce6a5e256e07c21821e896f5a8f92dcd2747ed45b355f2fe1f0fdbef02c27"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAL7zPNG5mWQjtUsceYUef12qN+GdIFVZ1vwrKQq4DlokgiWM8c3GyDAY5c8\nW2fVvCNSXtzWZo1XFEcQXvTp6yCw==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.minimal",
@@ -211,7 +213,8 @@
           "size": 1101,
           "sha256": "968657c77ab3d1bbfe3a848800a4531d0b380631caff26d676c728e4e5102a29"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAiCUCoJPZ/d5x8QalWp0GTP4y4W1idiXwBaL5IESNnO2H60+ti7Aks8VtHv\nouKUmUvTFoS2oqJM+lPq89d8tsCw==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.research",
@@ -300,7 +303,8 @@
           "size": 1408,
           "sha256": "b73a0d73e8f93e53be7d716a54958bb2b826e7db9e929aa9b95c122393ba3326"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAwertDxzfLFK734BbshA3sCWPdgDFiGfaeIx8/rCnqeUQg3nUP/PLgaEZzF\nKjl57/7ZJqjpLgs75w6wvCU0JHAg==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.xcode",
@@ -364,7 +368,8 @@
           "size": 1206,
           "sha256": "02f430836f60eed478e2c5afe66106a00f55a8dec55032c9e957c76eb4b67ec7"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAX9WxNBqfFS7HpJMRfWd26BPdv0UVfmqvxH4HKLtmwDdKmTAaT9MRhhSBKl\ntG8lSfAMDefKUxsBnL2/QZc4pkDg==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.docker",
@@ -417,7 +422,8 @@
           "size": 963,
           "sha256": "84d84868b8e58a8d2b4c62e6caacfd4713b0fd4123f6d013952d68f379dee8da"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABANWMl/EWvqwWz7YTE/6FTdwb6jeEKZQ3mL521ymGCTwX4E5KgPd//3roaEx\nM72Vdg14jGA4aH1Za/nX3jP+azCg==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.emacs-minimal",
@@ -482,7 +488,8 @@
           "size": 1205,
           "sha256": "c3d7eda956975260a342200df82437b885619d538d2aa7b7595d298ff5d4835a"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAvcqrM6PnVAjCvc2p8/KApQQE1omxwZyhfAYolstrapge55/u0YzTNejWFU\nOTz7HKOtPMRspMPCmhcopYNBp2AQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.github-runner",
@@ -538,7 +545,8 @@
           "size": 2358,
           "sha256": "0a49a256b72a7efcb167221b4009eaebc549e5411eeb9d9704d5f50293924ad3"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAc0cUkeeIMj9TroqDat/vuhE8GYITg4EetxKAidemiiiAbhoQzqfsoDPhrf\nsOqZlNuAzaXXWWVU5Ak99iCIDLDA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.lab",
@@ -610,7 +618,8 @@
           "size": 1476,
           "sha256": "d767578fab8e17ddca62047cf7ff20ca1933ea591ec82a0da6de4303f6bb1a02"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAswfyOM+q2MPjqGFh0ytAmDh0ufeqqO1UbSA/LpOo2eBqere7eEB93SAlBN\nIfyDsPmyzMynLzPcQcX9zJAIMFBw==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.neovim-minimal",
@@ -679,7 +688,8 @@
           "size": 1168,
           "sha256": "8eb3edb612284a44ff1ff86691f60c27a3857f695b98365279322261e625eece"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAfF6ZJ9YgmWyN+MBPhJnxoBsM60UsJJe+Jwv2plb1J/RaQvM+oV8vkSSPAn\nnDovxOATGL7AqccbgQtC/KzhN9Cg==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.neovim-research",
@@ -765,7 +775,8 @@
           "size": 1329,
           "sha256": "61571bebc525ee1d008533c6e04c70fcd3884208a1b2b7be062da522555a8504"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAfubJQ7Lbto2xkzMFg5xmsT6P11OXPRgo5Sm+1zRnKovQIr5Z45+JmybtdN\nX67Jc6joCNKicEWFch48MLo4phBw==\n-----END SSH SIGNATURE-----\n"
     }
   ],
   "modules": [
@@ -825,7 +836,8 @@
           "size": 704,
           "sha256": "f272d6b90b913521a6cd79e4008935f471521521c067a9335ed2be0e0646051f"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABA5ZSjvJfFveV6dkLiRSx/p7OBwGwrYNCV+PBlhghGyAyW8YIENQdUseRf2B\nB+BYmMuXkKmqw6Fm9jCW19rqDiAw==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.docker-client",
@@ -867,7 +879,8 @@
           "size": 661,
           "sha256": "7e3afb471444ccda025c11ddf3dcbfa686843fe6e0ec2ebb1d9e120685da12d0"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABA4J95QCVxqv5x8nimn4sHDmrYVlHanmJQirpaF7QaJB+oL0WldzYY/zFy/8\nir6uqGEYtiWhEJEgPMSU3ZBIaQBA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.github-runner",
@@ -909,7 +922,8 @@
           "size": 5639,
           "sha256": "f29dfb50e12c77d5730e1d3b63ac78604d61163bb91113d4c6b036fe9ed6ce0d"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABApaUIlR7DRXCsrBl5MzEnM/yi/3DOE5DC/Xe2kQiAjbojMQlsifxzsBTOyX\nw+RXgadTZGc2WSbyj1ZkllBAcpCQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.homebrew",
@@ -950,7 +964,8 @@
           "size": 473,
           "sha256": "03cccb89f6c3acfd2ba5fbdf8b1e85bc15cb33c0c9ea0fbc706801c3467d6d82"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAmk6sFNUiV3z94/bTbfnd0J9x4xekKhdHWpRMqCFDub1XJbGR0aXSfXr9QC\nurEw9wUVraT01uhh7iVHevPl3WCA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.latex",
@@ -994,7 +1009,8 @@
           "size": 551,
           "sha256": "dd2e11c9afd8be4c425cfce89bf0a29ca9de03951210708cb98250edb7dd1664"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAJYa7i5kkzJ5KsHWju8pnK9zu6a40YGS18HMfb86Hfmns/thp8SoiKjNzEW\nIQm4KcjEuTuTXcMITd3+LCq/jrAw==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.lazygit",
@@ -1035,7 +1051,8 @@
           "size": 345,
           "sha256": "c45cfbaca42fcc34670c8e9be114e88106fe649c3a4c811b3793fa5e9af50b47"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAMf2y0/omWgw3uoLxQj9uoy2Uk237rMC1Rcq+wAdYpH6WL83gi82Ikcpt4O\nlJTOX7OvHAosuORS7qQ8SexSZODA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.neovim",
@@ -1082,7 +1099,8 @@
           "size": 547,
           "sha256": "ff3f602807ae8fd414e7b7b4b7d8e79f15c4ba7a785bfd2230a07c1530641c98"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAnpN9Dc/d4lJIICiundAJjGj2cMeaxttaoabxEqlMyNmdqjRtj7S4QvcIHl\n3pvtJBD35J4JrSRPHoR1PbuJL9DA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.omaflake-dev",
@@ -1134,7 +1152,8 @@
           "size": 2609,
           "sha256": "718439caf4715af37b3094f5f3c5077e71018c711595c12b6512e2beff3b6035"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAX1yIgWgmFEQEJqjjWNk5WUAo3TFBxAXkjwXEdr9I9SL+Kh9g5WWbmPGuZV\ncksjZj7oGDf3vFVNTtZp0QZy1ABQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.pandoc",
@@ -1175,7 +1194,8 @@
           "size": 357,
           "sha256": "1dc7dfc67d9d3855e55f4c1e40e6d318ae2f7d3230095c36fbfe5ce5c0a7fd5d"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAgxqRqYOr2Zw7NKv12ov03cxVXy0sBTOxr7j0q00uP5Ys1Qhc2ZXDSSpmdS\nzv9uOkVSpo8pUXxizVpjePKxhECA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.shell",
@@ -1217,7 +1237,8 @@
           "size": 365,
           "sha256": "c6de8db73061c9dc5e8f82f48cc7d7c7828085b6b1bd093b71e59c021fd55ae3"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABA3AzUqV5e891GG8+m6I5iXMIdeweAT9mNxRZDz28eeXS6rS0P/VuQFkJPVP\n+5GE7AlpjcLqI47Zi+3GsP4KnKDg==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.typst",
@@ -1260,7 +1281,8 @@
           "size": 445,
           "sha256": "3d27665696288c2f0b7b95ed15d298584c4a838cb05b7e3b42cb9e9092cd7ced"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABA8hWElHHB/htuVR2OO8fr/6KttcB3QZM7E/YxK7r/xXyux5KBKsYNI8cqrd\ngutn5giCQWGBr3TcLUZqehcogfDg==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.vscode",
@@ -1303,7 +1325,8 @@
           "size": 612,
           "sha256": "d3d9983ad63fb78a57c3b73579bd37dc7e4f12047ef00b1abe8007f590da1fec"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAVRSkBUttoXGa+/KYo4TndFkzpUgsLx85bgq4Bcbp3WS1brXyYw7sngRQbt\nHaOXICgAZ834o8GQQfxp+G5fj3Dw==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.wezterm",
@@ -1354,7 +1377,8 @@
           "size": 1616,
           "sha256": "8d819d2ab46c7f903bb74178e31cb9e4e4d1b0aed591f3d8cc88b5006a239c13"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAbMjp3fLIW5cJ0u5c4lPT8VMm9Kq7vi/xbn3pbx6wk6x2qMNOmYooxIR0bg\nQHybLGV8xlH0dRZvJWWxkm4OHJBQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.xcode",
@@ -1396,7 +1420,8 @@
           "size": 1407,
           "sha256": "b7f5fe217ca1055dcbb98852befcac8c1ba28a195228cd6d4a2580a6007a3769"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABARI+mKGXb810K+xHxQRN4stfcXjC5RwzX9FRZEzShflq1Jk9pkRGZOrzKlW\nQHGlUNjomFhqGpR/ydXMoh8PouDQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.zellij",
@@ -1450,7 +1475,8 @@
           "size": 723,
           "sha256": "46e62ac3ef8bb91e0cd64183d424fb16dc2d0ea896d4a1798425c8745fd1a4b5"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAw7Fyo8O/Gygtzi2yPRXmkw4sg/G+vSuEVCV/ZuEQayMmD0sceaCTMtqup8\nvpE1KOCCwthnn1GgkFa4p60i3iBw==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.docker",
@@ -1492,7 +1518,8 @@
           "size": 554,
           "sha256": "eda40030590fc0b67778432f0359a3a4a55e84a178c73268a0f1522391b61fb2"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAmHrW3OMbyiWNUbVgMs92eA6y++oBOt4OyPtQFdfQ3/a9c3pkOSEN2xqY2j\ne5FHa8AlxM7E35aWZRMX9RfX/GDg==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.docker-client",
@@ -1534,7 +1561,8 @@
           "size": 661,
           "sha256": "c97b7ac7e4bfdb10078d88d7183802f556f59e42a83fae8f39283a7797f47f1f"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAa5H0rJ+3kXCaMdMIPlYrlZabR/MmocytyzBoePLg5V/RPsSw85YdfP9bDK\ngGHXj/luWo/j1LAlS/8DLQ0P4ZBQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.emacs",
@@ -1586,7 +1614,8 @@
           "size": 791,
           "sha256": "7611e554c549e691a0bd8a326eb3ad8c7fc9dcd1d896444ede84c965780f4fbc"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAbmtRwEjIJ81eDXTDarYVTi68UIflCTRxFIW9h2vyD1dV6s/+olRcAXyluS\n0ZDhGXVU0qe5wQiUWiyNz6fhjGDQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.github-runner",
@@ -1628,7 +1657,8 @@
           "size": 5653,
           "sha256": "f1f7227d1d58837a399ac44678881540306c26e771ad5610ee746960335b6061"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAJdf1Yw7gQY3sxi5/mAOOut2GMUyHzTqpnz4N1ucQvmXX2/5heFRAjSlVw3\nPPqmuZtWOifS/T9QC+1H1e4P4mDg==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.hyprland",
@@ -1731,7 +1761,8 @@
           "size": 1766,
           "sha256": "8ba79cf0a1a5cd0f8032996ce56feca71e1e1cc8b4425d4c0cb45c6c091ab497"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABARIZZCBrtqoN9fUSfBrFKboPnI9odL7eTAw5EdP6TWW3XxtORSRjrbfs0Xi\nBB6pK/h+5sb2afe3RduumRHa6IBA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.latex",
@@ -1777,7 +1808,8 @@
           "size": 653,
           "sha256": "b784a5021818142c1c54927b3d274ec98094445d438ab1f856d09fcc6822b6a6"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABArefG4w7gIcC7oU2hVc868OD0q0uWj11j2hW/vbVpEdoOyB7Ts8RV55+yeN\nlTdoWzKNnQnbZhncBvAkIVjXy3BA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.neovim",
@@ -1861,7 +1893,8 @@
           "size": 1231,
           "sha256": "009cbab9795eb6780d917b77d75c6ad05aa5d8d1162ab75b5074f4e9f937e4da"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAGhb/RAL+kOtSvo1fIBXq8CUewMrBvAEG+gEmRfcM5T92cTZ/JDHII0FyRZ\nIuJHvn2UZf3gamhNFscIWs0ti8DA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.omaflake-dev",
@@ -1910,7 +1943,8 @@
           "size": 7993,
           "sha256": "9b053bf8d3db7fb2a8e5df59df0fb2b054892cee0e03f5a8ebd2bb7f225143e3"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAgX+d613VMlghP+tELJaC5TbC6PGfCLlfkXwZdcx8kR7VaJk1pNEwW0U3O7\nhkW9sRuKFp0/ROBwi+TvmaCC9mCg==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.pandoc",
@@ -1951,7 +1985,8 @@
           "size": 357,
           "sha256": "3733faf82baacc2225eeeaa744eeef445af89ace683913adc556f7eb97d8d8aa"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAUQ7xvcQyuzpPB9sS+uCLwGhsS3gV3928h21qBO+/9cGDXORNrXRTCy7Iq7\nUPL8taUN3oRF/Ca+e86wVeqfymBA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.python-data",
@@ -1993,7 +2028,8 @@
           "size": 404,
           "sha256": "1bd260b22e1399b51bdcab0601e0e9f6375f6763a09c3407c652eddea13f2831"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAQcgJ2COFv+v+t6Mo7FKt7MXkPjiqpA7g+3PyxX+Vap1Oukti6UwGDrJocr\nd5AjqP0CfTHtNjIvskCPT6D78dBA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.shell",
@@ -2036,7 +2072,8 @@
           "size": 546,
           "sha256": "aaccdfb97cced50dc93df263db40271571ffc7a3a9013db96f4eae9ffdd86a8a"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAqEAUt/D5itW6U/4FGnl5ov7kqhh7iOkQ1ygbRsaU0T18gycJIL4rDhIWjt\nqqaaZHHuKHGMP2VTXGi15WkN/HCg==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.typst",
@@ -2088,7 +2125,8 @@
           "size": 776,
           "sha256": "09ec83201f13e2c49fa029aa9e3022086dadbe5afc6d69c66a086fcf0351899d"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABA/vQVuDmZKe2KA5uEDt9GHaSGb0YA6HOm7iO2XQZipCPaXLxHLaSB/kZh+W\nD+WPDUpne6vknx9M8XDCyb5MBoBg==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.wezterm",
@@ -2132,7 +2170,8 @@
           "size": 464,
           "sha256": "05632574d3d137ee42e757a08eff2685fc918011882507330e894aabea1b95bd"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAzhOWJ8DFFh17+lhGBCah3sA6EgIzcn9AT4DP4xRHBh2w26+v3zmx5l/h0t\njsEqbLS5E0Bv+poEGLngJ3PfR4DQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.zathura",
@@ -2175,7 +2214,8 @@
           "size": 544,
           "sha256": "ddcd9d4473ebd8d2d8e04b9e9d42b0854021fb2ea85112d53e43f05b04edbac0"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAl73+/63dszfOhS816j1/EXV3tVBY8+S9/PzoQeNKm10HZhPh9jmvXMjGly\nNnG/k6owz8GLEUbgC9f5Ty3asBCQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.zellij",
@@ -3164,7 +3204,8 @@
           "size": 17767,
           "sha256": "1315be2a545eb11317c5c592a8854f4523b26c3fa0afbbdce57511afcc77a553"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABANl1LdE2NfaSpCSdXNb9Sxh22fEAMTySw9a2/5sS6buN8oD7RVjfscl3pFS\nL/wPQuh1uxMiJnEcuPOq8G7KwXAg==\n-----END SSH SIGNATURE-----\n"
     }
   ],
   "keymaps": [
@@ -3229,7 +3270,8 @@
           "size": 1662,
           "sha256": "c467f4756790fbf6b9a22cbf34c15f0c422e62499816a391668052747c6a4c9d"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAsIwo6FUeFCduEusfdbRnSgqknFNs44NXtYmiutxMKY4Af+hp1GFTo0zxDz\nACju7coCc/7BixThVem6w1aVHfAQ==\n-----END SSH SIGNATURE-----\n"
     }
   ],
   "looks": [
@@ -3285,7 +3327,8 @@
           "size": 1399,
           "sha256": "ea65ecdb304d835b6210f8d3dfe01bb7d39b72665dc37d95c0191f7afa31c8ee"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABACQgOzeieLD2+mmfDXRmqsKo9vto39cu03S92vYXVVlcHz03dxnW7CQ1B11\nXZR0sJrdXTfEmICcMgJRyxR3CdCg==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.look.omaflake",
@@ -3339,7 +3382,8 @@
           "size": 1551,
           "sha256": "e0025d75006c583ff4a916c8ef03e3aff9202f67ffbad08999852a31770c503d"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABACAOclMesY0JPHExTjMqHI6H2RoIm2pB6/BTVqItRW8QtPcGo7gXB04fN9d\ncO/HEGo0fFhBp2l24Uv8Jfmgv5CQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.look.rose-pine-dawn",
@@ -3393,7 +3437,8 @@
           "size": 1319,
           "sha256": "cced6317ecd04a79a739af0040b0fad1637cb4312854e69f7965891f19e22cf8"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAC38M3O5Cfllq394haKaGc5mZBVEaAgGJZioF1ButA6gPGxVlXHqgQHv9YQ\nhj/speHV6Dw7nHea+aG5JXRn1cAQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.look.vanilla",
@@ -3422,7 +3467,8 @@
           "size": 412,
           "sha256": "cb00354b2713a24c5b526bdc08d9831b28ab7e1bb5575806a3c52df9c8353e57"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABANsINVdo/ACTXRkuapUdHtIDCifucGRKxFkUeLAHNMpcIU23jNtBJjSlS9S\nDKIhJlnHAQME6Qi/lNX/PQkj4VCQ==\n-----END SSH SIGNATURE-----\n"
     }
   ]
 }
