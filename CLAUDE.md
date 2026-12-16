@@ -25,8 +25,8 @@ that builds images and turns looks into configuration) lives in `omaflake/omafla
   key rule (errors). omaflake's own look is generated in omaflake/omaflake (`brand/tokens.py`, copied here).
 - **Signatures (omaflake plan B211):** `<folder>.sig` beside an entry's folder is its author's signature
   (`tools/catalog.py sign`); every run checks it against the content and copies valid ones into catalog.json – from
-  catalog v6 on. `WRITE_V6` stays False until an omaflake that reads catalog v6 (0.9.4) is released: the released
-  omaflake refuses v6. After a change to a signed entry, its author signs again (a stale `.sig` is only a warning).
+  catalog v6 on. `WRITE_V6` is True since omaflake 0.9.4 (the first that reads catalog v6) was released; 0.9.3 and
+  older refuse v6 – their users update omaflake. After a change to a signed entry, its author signs again (a stale `.sig` is only a warning).
 - **Versions:** raise a module's, key binding set's or look's `version` with every change.
 - **Testing:** omaflake's own entries are under `*/omaflake/`. A change is tested in omaflake with this checkout as a
   local source (`omaf recipes show`, a build; CONTRIBUTING.md, "Testing"); omaflake's image flake is checked with

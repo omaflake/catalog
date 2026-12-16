@@ -32,9 +32,8 @@ CATALOG = ROOT / "catalog.json"
 SCHEMA = "https://omaflake.dev/schema/catalog/v5.json"      # v2: systems; v3: looks; v4: modules, key bindings, recipe v2;
 #                                                             v5: module v2 and keymap v2 (modes, after, does)
 # v6 (omaflake 0.9.4, plan B211): v5 and an optional author's `signature` per entry. Older omaflakes refuse v6, so
-# this catalog writes v5 – without the signatures – until an omaflake that reads v6 is released; then set it True.
-# `--v6` writes v6 anyway (to test with a local source).
-WRITE_V6 = False
+# this catalog wrote v5 – without the signatures – until omaflake 0.9.4, which reads v6, was released (2026-12-16).
+WRITE_V6 = True
 SCHEMA_V6 = "https://omaflake.dev/schema/catalog/v6.json"
 # What a signature is made in and over (omaflake's crates/omaflake-core/src/signing.rs `message` – the same text)
 SIGNATURE_NAMESPACE = "omaflake"

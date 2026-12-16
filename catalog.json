@@ -1,5 +1,5 @@
 {
-  "$schema": "https://omaflake.dev/schema/catalog/v5.json",
+  "$schema": "https://omaflake.dev/schema/catalog/v6.json",
   "source": {
     "name": "omaflake",
     "description": "The official omaflake recipes, modules, key bindings and looks, reviewed by the omaflake core team.",
