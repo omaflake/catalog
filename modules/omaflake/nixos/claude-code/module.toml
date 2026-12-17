@@ -1,0 +1,11 @@
+# Module nixos/claude-code – Claude Code. What it does is default.nix next to this file.
+
+"$schema" = "https://omaflake.dev/schema/module/v2.json"
+version = "1.0.0"
+author = "omaflake"
+license = "MIT"
+title = "Claude Code"
+description = "Anthropic's Claude Code, the coding agent for the terminal (claude), from Nix – it updates with the image, not by itself. You sign in in the VM. Not free software."
+description_de = "Anthropics Claude Code, der Coding-Agent fürs Terminal (claude), aus Nix – er wird mit dem Image aktualisiert, nicht von selbst. Du meldest dich in der VM an. Keine freie Software."
+tags = ["ai", "development"]
+unfree = true

@@ -159,6 +159,66 @@
       "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAL7zPNG5mWQjtUsceYUef12qN+GdIFVZ1vwrKQq4DlokgiWM8c3GyDAY5c8\nW2fVvCNSXtzWZo1XFEcQXvTp6yCw==\n-----END SSH SIGNATURE-----\n"
     },
     {
+      "id": "omaflake.macos.microsoft-365",
+      "author": "omaflake",
+      "kind": "macos",
+      "name": "microsoft-365",
+      "path": "recipes/omaflake/macos/microsoft-365",
+      "description": "minimal plus Microsoft 365: Word, Excel, PowerPoint, Outlook, OneNote, Teams and OneDrive, kept current by Microsoft AutoUpdate. You sign in once in the VM; the New VM form can fill in your e-mail address and your organisation's tenant ID beforehand. Fresh at every start: sign in again after a start, and updates start from the image's version – build the image again for newer ones. Not free software; not made or endorsed by Microsoft.",
+      "descriptions": {
+        "de": "minimal plus Microsoft 365: Word, Excel, PowerPoint, Outlook, OneNote, Teams und OneDrive, aktuell gehalten von Microsoft AutoUpdate. Du meldest dich einmal in der VM an; das Formular „Neue VM“ kann E-Mail-Adresse und die Tenant-ID deiner Organisation vorab eintragen. Bei jedem Start frisch: nach einem Start wieder anmelden, und Updates beginnen beim Stand des Images – für neuere das Image neu bauen. Keine freie Software; nicht von Microsoft erstellt oder unterstützt."
+      },
+      "tags": [
+        "office",
+        "microsoft"
+      ],
+      "license": "MIT",
+      "lab": false,
+      "systems": [
+        "aarch64-darwin"
+      ],
+      "homepage": "",
+      "modules": [
+        {
+          "id": "omaflake/desktop"
+        },
+        {
+          "id": "omaflake/shell"
+        },
+        {
+          "id": "omaflake/microsoft-365"
+        }
+      ],
+      "look": {
+        "id": "omaflake/omaflake"
+      },
+      "keymaps": [
+        {
+          "id": "omaflake/default"
+        }
+      ],
+      "requirements": {
+        "cpus": 4,
+        "memory_gb": 8,
+        "disk_gb": 80
+      },
+      "vm": {
+        "display": "window",
+        "network": "shared",
+        "share": true,
+        "ephemeral": true
+      },
+      "locales": {},
+      "version": "eecf68f7b9c0cd7006648128f66f0da21a547574fc023815c4cc077353c41d56",
+      "files": [
+        {
+          "path": "recipe.toml",
+          "size": 1807,
+          "sha256": "6d12c68efd240e18c4490d903f33ce9082df26ae71ba1dce400358b8152010d3"
+        }
+      ]
+    },
+    {
       "id": "omaflake.macos.minimal",
       "author": "omaflake",
       "kind": "macos",
@@ -781,6 +841,89 @@
   ],
   "modules": [
     {
+      "id": "omaflake.macos.claude-code",
+      "ref": "omaflake/claude-code",
+      "author": "omaflake",
+      "platform": "macos",
+      "name": "claude-code",
+      "path": "modules/omaflake/macos/claude-code",
+      "version": "1.0.0",
+      "title": "Claude Code",
+      "description": "Anthropic's Claude Code, the coding agent for the terminal (claude), from Nix – it updates with the image, not by itself. You sign in in the VM. Not free software.",
+      "descriptions": {
+        "de": "Anthropics Claude Code, der Coding-Agent fürs Terminal (claude), aus Nix – er wird mit dem Image aktualisiert, nicht von selbst. Du meldest dich in der VM an. Keine freie Software."
+      },
+      "tags": [
+        "ai",
+        "development"
+      ],
+      "license": "MIT",
+      "homepage": "",
+      "provides": [],
+      "needs": [],
+      "enhances": [],
+      "runs_in": [],
+      "desktop": false,
+      "own_keys": false,
+      "unfree": true,
+      "modes": {},
+      "actions": {},
+      "hash": "ffca2ea545cb030744d242ecefe5edfa6d7f875f44706fda32b70920ae9a9abe",
+      "files": [
+        {
+          "path": "default.nix",
+          "size": 649,
+          "sha256": "1c60e0fdeb15ec3d1253fc55a3b5b53b4363424541138f05c580717e7e74e89f"
+        },
+        {
+          "path": "module.toml",
+          "size": 653,
+          "sha256": "e74b29015b67f5adc0ac4513422d44d791519346a81080bf2f72f45a1bc53a7f"
+        }
+      ]
+    },
+    {
+      "id": "omaflake.macos.claude-desktop",
+      "ref": "omaflake/claude-desktop",
+      "author": "omaflake",
+      "platform": "macos",
+      "name": "claude-desktop",
+      "path": "modules/omaflake/macos/claude-desktop",
+      "version": "1.0.0",
+      "title": "Claude",
+      "description": "Anthropic's Claude app for the Mac, in Applications and in the Dock; it updates itself. You sign in in the VM. Not free software.",
+      "descriptions": {
+        "de": "Anthropics Claude-App für den Mac, in Programme und im Dock; sie aktualisiert sich selbst. Du meldest dich in der VM an. Keine freie Software."
+      },
+      "tags": [
+        "ai"
+      ],
+      "license": "MIT",
+      "homepage": "",
+      "provides": [],
+      "needs": [],
+      "enhances": [],
+      "runs_in": [],
+      "desktop": false,
+      "own_keys": false,
+      "unfree": true,
+      "modes": {},
+      "actions": {},
+      "hash": "840759f36f6635bca4c3aaa009d2aa5ec83df0601921dba3568cd26d81c6a53d",
+      "files": [
+        {
+          "path": "default.nix",
+          "size": 1743,
+          "sha256": "42af78b41953f5e9af648b00697b8f6a30c11633da2a3ea2e57ed16c4f8e2fe4"
+        },
+        {
+          "path": "module.toml",
+          "size": 563,
+          "sha256": "f06a68df57c1bdba35d16c53ece4ecdf31de11903457e7d467a839c1640f8788"
+        }
+      ]
+    },
+    {
       "id": "omaflake.macos.desktop",
       "ref": "omaflake/desktop",
       "author": "omaflake",
@@ -926,6 +1069,47 @@
       "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABApaUIlR7DRXCsrBl5MzEnM/yi/3DOE5DC/Xe2kQiAjbojMQlsifxzsBTOyX\nw+RXgadTZGc2WSbyj1ZkllBAcpCQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
+      "id": "omaflake.macos.google-drive",
+      "ref": "omaflake/google-drive",
+      "author": "omaflake",
+      "platform": "macos",
+      "name": "google-drive",
+      "path": "modules/omaflake/macos/google-drive",
+      "version": "1.0.0",
+      "title": "Google Drive",
+      "description": "Google Drive for desktop: your Drive in the Finder (Locations); it updates itself. You sign in in the VM. Not free software; not made or endorsed by Google.",
+      "descriptions": {
+        "de": "Google Drive für den Desktop: dein Drive im Finder (Orte); es aktualisiert sich selbst. Du meldest dich in der VM an. Keine freie Software; nicht von Google erstellt oder unterstützt."
+      },
+      "tags": [
+        "cloud"
+      ],
+      "license": "MIT",
+      "homepage": "",
+      "provides": [],
+      "needs": [],
+      "enhances": [],
+      "runs_in": [],
+      "desktop": false,
+      "own_keys": false,
+      "unfree": true,
+      "modes": {},
+      "actions": {},
+      "hash": "4d3ca26165e587c311913fe4fc47c25a90a6d5016563170ef11f070ad165d8e4",
+      "files": [
+        {
+          "path": "default.nix",
+          "size": 2050,
+          "sha256": "f552735d7a1c439bda7af7c68fc394b6d795805cc020ff5f1f12cc369c3a0cb8"
+        },
+        {
+          "path": "module.toml",
+          "size": 649,
+          "sha256": "a7b0820548a2305f855633d857f7f7c1cf3ccfcbed4337c4d1e0274404f1e39c"
+        }
+      ]
+    },
+    {
       "id": "omaflake.macos.homebrew",
       "ref": "omaflake/homebrew",
       "author": "omaflake",
@@ -966,6 +1150,47 @@
         }
       ],
       "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAmk6sFNUiV3z94/bTbfnd0J9x4xekKhdHWpRMqCFDub1XJbGR0aXSfXr9QC\nurEw9wUVraT01uhh7iVHevPl3WCA==\n-----END SSH SIGNATURE-----\n"
+    },
+    {
+      "id": "omaflake.macos.keepassxc",
+      "ref": "omaflake/keepassxc",
+      "author": "omaflake",
+      "platform": "macos",
+      "name": "keepassxc",
+      "path": "modules/omaflake/macos/keepassxc",
+      "version": "1.0.0",
+      "title": "KeePassXC",
+      "description": "KeePassXC, the password manager for KeePass databases, from Nix, in the Dock. Its database stays where you keep it – a volume of the Mac, say.",
+      "descriptions": {
+        "de": "KeePassXC, der Passwort-Manager für KeePass-Datenbanken, aus Nix, im Dock. Seine Datenbank bleibt, wo du sie aufbewahrst – etwa auf einem Volume des Macs."
+      },
+      "tags": [
+        "security"
+      ],
+      "license": "MIT",
+      "homepage": "",
+      "provides": [],
+      "needs": [],
+      "enhances": [],
+      "runs_in": [],
+      "desktop": false,
+      "own_keys": false,
+      "unfree": false,
+      "modes": {},
+      "actions": {},
+      "hash": "6a4a6594cc5393a7c29539966661828bd2f212186acb10eec05298e794e5f2b5",
+      "files": [
+        {
+          "path": "default.nix",
+          "size": 376,
+          "sha256": "7b9b7e568982a70606f29ced2c9148f1409a5ebe25c0e1d1407614dc50c28c84"
+        },
+        {
+          "path": "module.toml",
+          "size": 577,
+          "sha256": "153d0a26f2cc6ee4f97fefa2dc0792dd2ed40a25c74434f3c986c6132e93bdee"
+        }
+      ]
     },
     {
       "id": "omaflake.macos.latex",
@@ -1053,6 +1278,48 @@
         }
       ],
       "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAMf2y0/omWgw3uoLxQj9uoy2Uk237rMC1Rcq+wAdYpH6WL83gi82Ikcpt4O\nlJTOX7OvHAosuORS7qQ8SexSZODA==\n-----END SSH SIGNATURE-----\n"
+    },
+    {
+      "id": "omaflake.macos.microsoft-365",
+      "ref": "omaflake/microsoft-365",
+      "author": "omaflake",
+      "platform": "macos",
+      "name": "microsoft-365",
+      "path": "modules/omaflake/macos/microsoft-365",
+      "version": "1.0.0",
+      "title": "Microsoft 365",
+      "description": "Word, Excel, PowerPoint, Outlook, OneNote, Teams and OneDrive from Microsoft's installer, in the Dock; Microsoft AutoUpdate keeps them current. You sign in once in the VM with your Microsoft 365 account – an e-mail address and your organisation's tenant ID can be filled in beforehand. Not free software; not made or endorsed by Microsoft.",
+      "descriptions": {
+        "de": "Word, Excel, PowerPoint, Outlook, OneNote, Teams und OneDrive aus Microsofts Installer, im Dock; Microsoft AutoUpdate hält sie aktuell. Du meldest dich einmal in der VM mit deinem Microsoft-365-Konto an – E-Mail-Adresse und die Tenant-ID deiner Organisation lassen sich vorab eintragen. Keine freie Software; nicht von Microsoft erstellt oder unterstützt."
+      },
+      "tags": [
+        "office",
+        "microsoft"
+      ],
+      "license": "MIT",
+      "homepage": "",
+      "provides": [],
+      "needs": [],
+      "enhances": [],
+      "runs_in": [],
+      "desktop": false,
+      "own_keys": false,
+      "unfree": true,
+      "modes": {},
+      "actions": {},
+      "hash": "466aeed17b6b50d14f66289dd29db54792d57a6eb81dd6cc767481822995885b",
+      "files": [
+        {
+          "path": "default.nix",
+          "size": 7269,
+          "sha256": "306b0fc608df822160f562d1a6c1281fae33190b8932ca6e66d0a340679c7ba1"
+        },
+        {
+          "path": "module.toml",
+          "size": 3278,
+          "sha256": "aa8830abb8801b188224e21f7f000cc2dfd9bd8d0a730c51be1fdf73add4662e"
+        }
+      ]
     },
     {
       "id": "omaflake.macos.neovim",
@@ -1241,6 +1508,47 @@
       "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABA3AzUqV5e891GG8+m6I5iXMIdeweAT9mNxRZDz28eeXS6rS0P/VuQFkJPVP\n+5GE7AlpjcLqI47Zi+3GsP4KnKDg==\n-----END SSH SIGNATURE-----\n"
     },
     {
+      "id": "omaflake.macos.steinberg",
+      "ref": "omaflake/steinberg",
+      "author": "omaflake",
+      "platform": "macos",
+      "name": "steinberg",
+      "path": "modules/omaflake/macos/steinberg",
+      "version": "1.0.0",
+      "title": "Steinberg Download Assistant",
+      "description": "Steinberg's Download Assistant, ready in the VM: sign in with your Steinberg ID and install Cubase, Dorico, Nuendo and the rest of what you have licences for. Not free software; not made or endorsed by Steinberg.",
+      "descriptions": {
+        "de": "Steinbergs Download Assistant, bereit in der VM: mit deiner Steinberg ID anmelden und Cubase, Dorico, Nuendo und alles weitere installieren, wofür du Lizenzen hast. Keine freie Software; nicht von Steinberg erstellt oder unterstützt."
+      },
+      "tags": [
+        "music"
+      ],
+      "license": "MIT",
+      "homepage": "",
+      "provides": [],
+      "needs": [],
+      "enhances": [],
+      "runs_in": [],
+      "desktop": false,
+      "own_keys": false,
+      "unfree": true,
+      "modes": {},
+      "actions": {},
+      "hash": "6473d7908e84542852a7defbe9cd72a44558a11c6c596fcdddd0d27cb0e2c0b1",
+      "files": [
+        {
+          "path": "default.nix",
+          "size": 2506,
+          "sha256": "9d9212c8ca877ee3147c9e158457b27aae56e66894dc46508b10a92fabc101a0"
+        },
+        {
+          "path": "module.toml",
+          "size": 776,
+          "sha256": "cb6da0a063a422b9199922b558d62d067ac629169e8310f1fe0703a43779f843"
+        }
+      ]
+    },
+    {
       "id": "omaflake.macos.typst",
       "ref": "omaflake/typst",
       "author": "omaflake",
@@ -1283,6 +1591,47 @@
         }
       ],
       "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABA8hWElHHB/htuVR2OO8fr/6KttcB3QZM7E/YxK7r/xXyux5KBKsYNI8cqrd\ngutn5giCQWGBr3TcLUZqehcogfDg==\n-----END SSH SIGNATURE-----\n"
+    },
+    {
+      "id": "omaflake.macos.vlc",
+      "ref": "omaflake/vlc",
+      "author": "omaflake",
+      "platform": "macos",
+      "name": "vlc",
+      "path": "modules/omaflake/macos/vlc",
+      "version": "1.0.0",
+      "title": "VLC",
+      "description": "VideoLAN's VLC media player, in Applications and in the Dock; it updates itself.",
+      "descriptions": {
+        "de": "Der VLC-Mediaplayer von VideoLAN, in Programme und im Dock; er aktualisiert sich selbst."
+      },
+      "tags": [
+        "media"
+      ],
+      "license": "MIT",
+      "homepage": "",
+      "provides": [],
+      "needs": [],
+      "enhances": [],
+      "runs_in": [],
+      "desktop": false,
+      "own_keys": false,
+      "unfree": false,
+      "modes": {},
+      "actions": {},
+      "hash": "5f2cef8bbf2c8d556bd7b7d4dba8d95941cb797ab51eda560bcd31620fa86fd9",
+      "files": [
+        {
+          "path": "default.nix",
+          "size": 1787,
+          "sha256": "e33d3d6655af4b0e3a98642c98469d458d9d2f584f89f9680876f26ac460ed63"
+        },
+        {
+          "path": "module.toml",
+          "size": 423,
+          "sha256": "8798e9131619762ff81ea74924812a237ddfa51636abe9abcf814303e49aafc5"
+        }
+      ]
     },
     {
       "id": "omaflake.macos.vscode",
@@ -1479,6 +1828,48 @@
       "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAw7Fyo8O/Gygtzi2yPRXmkw4sg/G+vSuEVCV/ZuEQayMmD0sceaCTMtqup8\nvpE1KOCCwthnn1GgkFa4p60i3iBw==\n-----END SSH SIGNATURE-----\n"
     },
     {
+      "id": "omaflake.nixos.claude-code",
+      "ref": "omaflake/claude-code",
+      "author": "omaflake",
+      "platform": "nixos",
+      "name": "claude-code",
+      "path": "modules/omaflake/nixos/claude-code",
+      "version": "1.0.0",
+      "title": "Claude Code",
+      "description": "Anthropic's Claude Code, the coding agent for the terminal (claude), from Nix – it updates with the image, not by itself. You sign in in the VM. Not free software.",
+      "descriptions": {
+        "de": "Anthropics Claude Code, der Coding-Agent fürs Terminal (claude), aus Nix – er wird mit dem Image aktualisiert, nicht von selbst. Du meldest dich in der VM an. Keine freie Software."
+      },
+      "tags": [
+        "ai",
+        "development"
+      ],
+      "license": "MIT",
+      "homepage": "",
+      "provides": [],
+      "needs": [],
+      "enhances": [],
+      "runs_in": [],
+      "desktop": false,
+      "own_keys": false,
+      "unfree": true,
+      "modes": {},
+      "actions": {},
+      "hash": "920cf0f56b3d58031e5056088f3ce70c57206fa90d48b36f12e711dca4b6c7e2",
+      "files": [
+        {
+          "path": "default.nix",
+          "size": 649,
+          "sha256": "b03dc32bebc0f4614ff1acd5a0a30d4a6a96356f86e1f4244e659402bfbc6fc0"
+        },
+        {
+          "path": "module.toml",
+          "size": 653,
+          "sha256": "2f06a63d83638151c2fd30a059d7da5fa82b09fe03c1c0e0d047ead1d897ef93"
+        }
+      ]
+    },
+    {
       "id": "omaflake.nixos.docker",
       "ref": "omaflake/docker",
       "author": "omaflake",
@@ -1661,6 +2052,47 @@
       "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAJdf1Yw7gQY3sxi5/mAOOut2GMUyHzTqpnz4N1ucQvmXX2/5heFRAjSlVw3\nPPqmuZtWOifS/T9QC+1H1e4P4mDg==\n-----END SSH SIGNATURE-----\n"
     },
     {
+      "id": "omaflake.nixos.google-drive",
+      "ref": "omaflake/google-drive",
+      "author": "omaflake",
+      "platform": "nixos",
+      "name": "google-drive",
+      "path": "modules/omaflake/nixos/google-drive",
+      "version": "1.0.0",
+      "title": "Google Drive",
+      "description": "Your Google Drive as the folder ~/GoogleDrive, through rclone (free software – Google has no Drive app for Linux). Run google-drive-setup once in the VM: it opens Google's sign-in in the browser, then the folder is there at every start.",
+      "descriptions": {
+        "de": "Dein Google Drive als Ordner ~/GoogleDrive, über rclone (freie Software – Google hat keine Drive-App für Linux). Führe einmal google-drive-setup in der VM aus: Es öffnet Googles Anmeldung im Browser, danach ist der Ordner bei jedem Start da."
+      },
+      "tags": [
+        "cloud"
+      ],
+      "license": "MIT",
+      "homepage": "",
+      "provides": [],
+      "needs": [],
+      "enhances": [],
+      "runs_in": [],
+      "desktop": false,
+      "own_keys": false,
+      "unfree": false,
+      "modes": {},
+      "actions": {},
+      "hash": "af6f5bc14c7e1e4f35638f6ef07718d29562abb3f2822ee52811e243f515fd23",
+      "files": [
+        {
+          "path": "default.nix",
+          "size": 1917,
+          "sha256": "a0f704e66a236f30c6d15bd6c2939a559e2ced1dbd385ebbe325be8038bfe2de"
+        },
+        {
+          "path": "module.toml",
+          "size": 782,
+          "sha256": "34bddd6ca73c74752bfed9942726955c0d732d3cc50d4cf3e5c00afb147831b6"
+        }
+      ]
+    },
+    {
       "id": "omaflake.nixos.hyprland",
       "ref": "omaflake/hyprland",
       "author": "omaflake",
@@ -1763,6 +2195,47 @@
         }
       ],
       "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABARIZZCBrtqoN9fUSfBrFKboPnI9odL7eTAw5EdP6TWW3XxtORSRjrbfs0Xi\nBB6pK/h+5sb2afe3RduumRHa6IBA==\n-----END SSH SIGNATURE-----\n"
+    },
+    {
+      "id": "omaflake.nixos.keepassxc",
+      "ref": "omaflake/keepassxc",
+      "author": "omaflake",
+      "platform": "nixos",
+      "name": "keepassxc",
+      "path": "modules/omaflake/nixos/keepassxc",
+      "version": "1.0.0",
+      "title": "KeePassXC",
+      "description": "KeePassXC, the password manager for KeePass databases, from Nix. Its database stays where you keep it – a volume of the computer, say.",
+      "descriptions": {
+        "de": "KeePassXC, der Passwort-Manager für KeePass-Datenbanken, aus Nix. Seine Datenbank bleibt, wo du sie aufbewahrst – etwa auf einem Volume des Rechners."
+      },
+      "tags": [
+        "security"
+      ],
+      "license": "MIT",
+      "homepage": "",
+      "provides": [],
+      "needs": [],
+      "enhances": [],
+      "runs_in": [],
+      "desktop": false,
+      "own_keys": false,
+      "unfree": false,
+      "modes": {},
+      "actions": {},
+      "hash": "c9565acdd3747599d0664330f29458bcf711851662678c097bcfb9ac7755dc13",
+      "files": [
+        {
+          "path": "default.nix",
+          "size": 217,
+          "sha256": "8594e99d30958bae5edf300a227b455ead79976a4b6a3b173df78da5be579ac5"
+        },
+        {
+          "path": "module.toml",
+          "size": 564,
+          "sha256": "022fbc3d112c14c6a67399f4d5c6e471dc00e346aef85c47943c52a0e9984c80"
+        }
+      ]
     },
     {
       "id": "omaflake.nixos.latex",
@@ -2127,6 +2600,47 @@
         }
       ],
       "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABA/vQVuDmZKe2KA5uEDt9GHaSGb0YA6HOm7iO2XQZipCPaXLxHLaSB/kZh+W\nD+WPDUpne6vknx9M8XDCyb5MBoBg==\n-----END SSH SIGNATURE-----\n"
+    },
+    {
+      "id": "omaflake.nixos.vlc",
+      "ref": "omaflake/vlc",
+      "author": "omaflake",
+      "platform": "nixos",
+      "name": "vlc",
+      "path": "modules/omaflake/nixos/vlc",
+      "version": "1.0.0",
+      "title": "VLC",
+      "description": "VideoLAN's VLC media player, from Nix.",
+      "descriptions": {
+        "de": "Der VLC-Mediaplayer von VideoLAN, aus Nix."
+      },
+      "tags": [
+        "media"
+      ],
+      "license": "MIT",
+      "homepage": "",
+      "provides": [],
+      "needs": [],
+      "enhances": [],
+      "runs_in": [],
+      "desktop": false,
+      "own_keys": false,
+      "unfree": false,
+      "modes": {},
+      "actions": {},
+      "hash": "3262edfcba607dd7669e1e05209e94a6acbd2e91733dc8801bb1527bb9fa61c8",
+      "files": [
+        {
+          "path": "default.nix",
+          "size": 210,
+          "sha256": "c2769ac337cda1ce42b2b921a07fa2ac0dd74f95806b626d92525c58b5b82ae2"
+        },
+        {
+          "path": "module.toml",
+          "size": 335,
+          "sha256": "0251626baf833deec6dccb0af71db0ce7b739b9e909d1c443e377b6e7903fe2b"
+        }
+      ]
     },
     {
       "id": "omaflake.nixos.wezterm",

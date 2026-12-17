@@ -1,0 +1,11 @@
+# Module macos/steinberg – the Steinberg Download Assistant. What it does is default.nix next to this file.
+
+"$schema" = "https://omaflake.dev/schema/module/v2.json"
+version = "1.0.0"
+author = "omaflake"
+license = "MIT"
+title = "Steinberg Download Assistant"
+description = "Steinberg's Download Assistant, ready in the VM: sign in with your Steinberg ID and install Cubase, Dorico, Nuendo and the rest of what you have licences for. Not free software; not made or endorsed by Steinberg."
+description_de = "Steinbergs Download Assistant, bereit in der VM: mit deiner Steinberg ID anmelden und Cubase, Dorico, Nuendo und alles weitere installieren, wofür du Lizenzen hast. Keine freie Software; nicht von Steinberg erstellt oder unterstützt."
+tags = ["music"]
+unfree = true

@@ -1,0 +1,11 @@
+# Module macos/google-drive – Google Drive for desktop. What it does is default.nix next to this file.
+
+"$schema" = "https://omaflake.dev/schema/module/v2.json"
+version = "1.0.0"
+author = "omaflake"
+license = "MIT"
+title = "Google Drive"
+description = "Google Drive for desktop: your Drive in the Finder (Locations); it updates itself. You sign in in the VM. Not free software; not made or endorsed by Google."
+description_de = "Google Drive für den Desktop: dein Drive im Finder (Orte); es aktualisiert sich selbst. Du meldest dich in der VM an. Keine freie Software; nicht von Google erstellt oder unterstützt."
+tags = ["cloud"]
+unfree = true

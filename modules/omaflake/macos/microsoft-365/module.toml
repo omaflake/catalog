@@ -1,0 +1,56 @@
+# Module macos/microsoft-365 – Microsoft 365 (Office, Teams, OneDrive). What it does is default.nix next to this file.
+
+"$schema" = "https://omaflake.dev/schema/module/v4.json"
+version = "1.0.0"
+author = "omaflake"
+license = "MIT"
+title = "Microsoft 365"
+description = "Word, Excel, PowerPoint, Outlook, OneNote, Teams and OneDrive from Microsoft's installer, in the Dock; Microsoft AutoUpdate keeps them current. You sign in once in the VM with your Microsoft 365 account – an e-mail address and your organisation's tenant ID can be filled in beforehand. Not free software; not made or endorsed by Microsoft."
+description_de = "Word, Excel, PowerPoint, Outlook, OneNote, Teams und OneDrive aus Microsofts Installer, im Dock; Microsoft AutoUpdate hält sie aktuell. Du meldest dich einmal in der VM mit deinem Microsoft-365-Konto an – E-Mail-Adresse und die Tenant-ID deiner Organisation lassen sich vorab eintragen. Keine freie Software; nicht von Microsoft erstellt oder unterstützt."
+tags = ["office", "microsoft"]
+unfree = true
+
+# What omaflake asks for in the New VM form and the VM's settings (plan B206); handed to microsoft-365-setup as JSON on
+# standard input – at the VM's first start, and at once when the settings change while it runs. All optional.
+[setup]
+command = "microsoft-365-setup"
+
+[[fields]]
+name = "email"
+type = "text"
+when = "always"
+title = "E-mail address"
+title_de = "E-Mail-Adresse"
+placeholder = "name@example.com"
+help = "Filled into Office's sign-in sheet (Word, Excel, PowerPoint, Outlook, OneNote) – you still sign in yourself. Empty: Office asks."
+help_de = "Wird in Offices Anmeldefenster eingetragen (Word, Excel, PowerPoint, Outlook, OneNote) – anmelden musst du dich weiterhin selbst. Leer: Office fragt."
+
+[[fields]]
+name = "tenant"
+type = "text"
+when = "always"
+title = "Tenant ID"
+title_de = "Tenant-ID"
+placeholder = "00000000-0000-0000-0000-000000000000"
+help = "Your organisation's Microsoft Entra tenant ID (Entra admin center → Overview). OneDrive then syncs only this organisation's accounts. Empty: any account."
+help_de = "Die Tenant-ID deiner Organisation in Microsoft Entra (Entra Admin Center → Übersicht). OneDrive synchronisiert dann nur Konten dieser Organisation. Leer: jedes Konto."
+
+[[fields]]
+name = "known_folders"
+type = "switch"
+when = "always"
+default = false
+title = "Desktop and Documents in OneDrive"
+title_de = "Schreibtisch und Dokumente in OneDrive"
+help = "OneDrive moves the Desktop and Documents folders into your organisation's OneDrive after you sign in (needs the tenant ID)."
+help_de = "OneDrive verschiebt die Ordner Schreibtisch und Dokumente nach der Anmeldung in den OneDrive deiner Organisation (braucht die Tenant-ID)."
+
+[[fields]]
+name = "autoupdate"
+type = "switch"
+when = "always"
+default = true
+title = "Updates by Microsoft AutoUpdate"
+title_de = "Updates durch Microsoft AutoUpdate"
+help = "On: AutoUpdate downloads and installs updates. Off: no updates offered – the apps stay as the image has them (in an ephemeral VM they start from the image's version anyway)."
+help_de = "An: AutoUpdate lädt und installiert Updates. Aus: keine Updates angeboten – die Apps bleiben, wie das Image sie hat (in einer wegwerfbaren VM beginnen sie ohnehin beim Stand des Images)."

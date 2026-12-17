@@ -1,0 +1,10 @@
+# Module nixos/keepassxc – KeePassXC. What it does is default.nix next to this file.
+
+"$schema" = "https://omaflake.dev/schema/module/v2.json"
+version = "1.0.0"
+author = "omaflake"
+license = "MIT"
+title = "KeePassXC"
+description = "KeePassXC, the password manager for KeePass databases, from Nix. Its database stays where you keep it – a volume of the computer, say."
+description_de = "KeePassXC, der Passwort-Manager für KeePass-Datenbanken, aus Nix. Seine Datenbank bleibt, wo du sie aufbewahrst – etwa auf einem Volume des Rechners."
+tags = ["security"]

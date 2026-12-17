@@ -1,0 +1,30 @@
+# Recipe macos/microsoft-365 – what is in it (modules), how it looks and which keys it uses, how a VM from it runs.
+# A recipe is data only. Fields: see CONTRIBUTING.md at the root of this repository.
+
+"$schema" = "https://omaflake.dev/schema/recipe/v2.json"
+author = "omaflake"
+license = "MIT"
+description = "minimal plus Microsoft 365: Word, Excel, PowerPoint, Outlook, OneNote, Teams and OneDrive, kept current by Microsoft AutoUpdate. You sign in once in the VM; the New VM form can fill in your e-mail address and your organisation's tenant ID beforehand. Fresh at every start: sign in again after a start, and updates start from the image's version – build the image again for newer ones. Not free software; not made or endorsed by Microsoft."
+description_de = "minimal plus Microsoft 365: Word, Excel, PowerPoint, Outlook, OneNote, Teams und OneDrive, aktuell gehalten von Microsoft AutoUpdate. Du meldest dich einmal in der VM an; das Formular „Neue VM“ kann E-Mail-Adresse und die Tenant-ID deiner Organisation vorab eintragen. Bei jedem Start frisch: nach einem Start wieder anmelden, und Updates beginnen beim Stand des Images – für neuere das Image neu bauen. Keine freie Software; nicht von Microsoft erstellt oder unterstützt."
+tags = ["office", "microsoft"]
+platform = "macos"
+systems = ["aarch64-darwin"]
+
+modules = [
+  "omaflake/desktop",
+  "omaflake/shell",
+  "omaflake/microsoft-365",
+]
+look = "omaflake/omaflake"          # suggested; the build may choose another installed look
+keymaps = ["omaflake/default"]
+
+[requirements]                     # the least a VM from it needs; a smaller profile gets a warning
+cpus = 4
+memory_gb = 8
+disk_gb = 80
+
+[vm]                               # how a VM from it runs
+display = "window"
+network = "shared"
+share = true
+ephemeral = true

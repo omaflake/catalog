@@ -1,0 +1,10 @@
+# Module nixos/google-drive – Google Drive through rclone. What it does is default.nix next to this file.
+
+"$schema" = "https://omaflake.dev/schema/module/v2.json"
+version = "1.0.0"
+author = "omaflake"
+license = "MIT"
+title = "Google Drive"
+description = "Your Google Drive as the folder ~/GoogleDrive, through rclone (free software – Google has no Drive app for Linux). Run google-drive-setup once in the VM: it opens Google's sign-in in the browser, then the folder is there at every start."
+description_de = "Dein Google Drive als Ordner ~/GoogleDrive, über rclone (freie Software – Google hat keine Drive-App für Linux). Führe einmal google-drive-setup in der VM aus: Es öffnet Googles Anmeldung im Browser, danach ist der Ordner bei jedem Start da."
+tags = ["cloud"]

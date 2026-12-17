@@ -52,6 +52,7 @@ tools/catalog.py                    checks everything (also overlapping keys) an
 | `omaflake/macos/minimal` | desktop, shell |
 | `omaflake/macos/research` | desktop, shell, wezterm, zellij, neovim, latex, typst, vscode, pandoc, lazygit, homebrew |
 | `omaflake/macos/xcode` | desktop, shell, homebrew, xcode |
+| `omaflake/macos/microsoft-365` | desktop, shell, microsoft-365 – ephemeral: Office, Teams and OneDrive; you sign in in the VM |
 | `omaflake/macos/github-runner` | shell, homebrew, xcode, github-runner – headless, no folders of the Mac: a self-hosted GitHub Actions runner (below) |
 | `omaflake/nixos/docker` | shell, docker – headless: the Docker engine for the other VMs of its networks |
 | `omaflake/nixos/github-runner` | shell, docker, github-runner – headless, no folders of the Mac: a self-hosted GitHub Actions runner on Linux (below) |
@@ -102,6 +103,10 @@ contributors, and keep it out of `pull_request_target` workflows.
 | `github-runner` | GitHub's self-hosted Actions runner as a user service; `github-runner-setup` registers it |
 | `docker-client` | the docker command, Compose and Buildx for another VM's engine (`DOCKER_HOST=tcp://127.0.0.1:2375` with the port forwarded) |
 | `omaflake-dev` | omaflake itself, the omaflake Test app, debug tools (for developing omaflake) |
+| `keepassxc` | KeePassXC, the password manager |
+| `vlc` | the VLC media player |
+| `claude-code` | Anthropic's Claude Code (`claude`), from Nix (not free software) |
+| `google-drive` | your Google Drive as ~/GoogleDrive through rclone; `google-drive-setup` signs in once |
 
 | macOS | |
 |---|---|
@@ -113,8 +118,15 @@ contributors, and keep it out of `pull_request_target` workflows.
 | `homebrew`, `pandoc`, `lazygit` | one thing each |
 | `xcode` | Xcode 27.2, copied to Applications, selected and ready (not free software; download it yourself once) |
 | `github-runner` | GitHub's self-hosted Actions runner, started in the user's session; `github-runner-setup` registers it |
+| `microsoft-365` | Microsoft's suite installer with Teams and OneDrive, Microsoft AutoUpdate on (a switch turns it off); optional e-mail and tenant ID as sign-in hints (not free software; about 3.3 GB downloaded at the build) |
 | `docker-client` | as on NixOS (OPEN: ports of other VMs in macOS VMs, omaflake plan B193 – use the Docker VM's address meanwhile) |
 | `omaflake-dev` | the omaflake Test app and tools |
+| `keepassxc` | KeePassXC, the password manager, from Nix |
+| `vlc` | the VLC media player, VideoLAN's release |
+| `claude-desktop` | Anthropic's Claude app (not free software) |
+| `claude-code` | Anthropic's Claude Code (`claude`), from Nix (not free software) |
+| `google-drive` | Google Drive for desktop, the release current at the build, checked to be signed by Google (not free software) |
+| `steinberg` | Steinberg's Download Assistant, from which Cubase, Dorico and the rest are installed with a Steinberg ID (not free software) |
 
 Key bindings: `omaflake/default` – omaflake's keys (Super or Ctrl first; Zellij unlocks with Ctrl+g; Neovim's leader
 is Space).
