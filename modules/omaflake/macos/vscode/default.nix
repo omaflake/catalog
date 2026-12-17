@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Module: vscode (macOS) – VS Code with extensions from Nix (other modules add theirs with
 # `omaflake.vscode.extensions` and `omaflake.vscode.settings`); its settings.json is written once and then belongs to
-# the user. VS Code is not free software; allowed here only for it.
+# the user. VS Code is not free software: allowed by name in `omaflake.unfree` (omaflake 0.9.5, plan B215).
 { config, lib, pkgs, settings, ... }:
 
 let
@@ -31,7 +31,7 @@ in
   };
 
   config = {
-    nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "vscode" "vscode-with-extensions" ];
+    omaflake.unfree = [ "vscode" ];   # vscode-with-extensions is named "vscode" too
     environment.systemPackages = [ vscode ];
     system.defaults.dock.persistent-apps = lib.mkAfter [ "/Applications/Nix Apps/Visual Studio Code.app" ];
     omaflake.homeFiles."Library/Application Support/Code/User/settings.json" = pkgs.writeText "settings.json" (builtins.toJSON ({

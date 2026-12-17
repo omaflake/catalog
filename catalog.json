@@ -848,7 +848,7 @@
       "platform": "macos",
       "name": "claude-code",
       "path": "modules/omaflake/macos/claude-code",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Claude Code",
       "description": "Anthropic's Claude Code, the coding agent for the terminal (claude), from Nix – it updates with the image, not by itself. You sign in in the VM. Not free software.",
       "descriptions": {
@@ -869,20 +869,19 @@
       "unfree": true,
       "modes": {},
       "actions": {},
-      "hash": "ffca2ea545cb030744d242ecefe5edfa6d7f875f44706fda32b70920ae9a9abe",
+      "hash": "d0038849de5774a562fb377da08e2e6b7ad108241f992144d57107f65d76483e",
       "files": [
         {
           "path": "default.nix",
-          "size": 649,
-          "sha256": "1c60e0fdeb15ec3d1253fc55a3b5b53b4363424541138f05c580717e7e74e89f"
+          "size": 462,
+          "sha256": "949d4278001f65a2ecab52bf6ef8b9b15815e1287e505dae492ceb74e1451757"
         },
         {
           "path": "module.toml",
           "size": 653,
-          "sha256": "e74b29015b67f5adc0ac4513422d44d791519346a81080bf2f72f45a1bc53a7f"
+          "sha256": "eba1e303b8a53269b8702944517cbc98435d5408c44e61ec3cbff25cd1630448"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABApSNII71xix2LRMIDy7YqEyKlK7I2lA8QuVtAiSnCly27mwxvPLkDzIQGm+\nGQ8aypoPk7IstOkKrqGLpPBzBLDQ==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.macos.claude-desktop",
@@ -1648,7 +1647,7 @@
       "platform": "macos",
       "name": "vscode",
       "path": "modules/omaflake/macos/vscode",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "title": "VS Code",
       "description": "Visual Studio Code with LTeX+ (spelling and grammar), GitLens and the Nix IDE – LaTeX and Typst modules add theirs. VS Code is not free software.",
       "descriptions": {
@@ -1670,20 +1669,19 @@
       "unfree": true,
       "modes": {},
       "actions": {},
-      "hash": "2afc2a2ec6ebede7cfcc14806657ec8ecda7a70e3232a4dcccdc16335245ee3c",
+      "hash": "94e0b247c2a98ca03adf5b99e436b342cdd960c611cbc9a60b05f42840facfaf",
       "files": [
         {
           "path": "default.nix",
-          "size": 2171,
-          "sha256": "4c8b7e7ef671bf6ecab4e28741e1233b4dcbd6bd71f784dd0f12e4f450883137"
+          "size": 2178,
+          "sha256": "11758e138f771fade7ab882679848462964d03aa6389f05d2225c5551fe7d79d"
         },
         {
           "path": "module.toml",
           "size": 612,
-          "sha256": "d3d9983ad63fb78a57c3b73579bd37dc7e4f12047ef00b1abe8007f590da1fec"
+          "sha256": "b875156fd22fc63c1b61119c4dc66d689ed010e1a5a39c1aef8a1443763ed096"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAVRSkBUttoXGa+/KYo4TndFkzpUgsLx85bgq4Bcbp3WS1brXyYw7sngRQbt\nHaOXICgAZ834o8GQQfxp+G5fj3Dw==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.macos.wezterm",
@@ -1744,7 +1742,7 @@
       "platform": "macos",
       "name": "xcode",
       "path": "modules/omaflake/macos/xcode",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "title": "Xcode",
       "description": "Xcode 27.2 from the Nix store, copied to Applications and in the Dock, selected and ready (licence accepted, first launch done). Apple does not allow passing Xcode on: download Xcode_27.2.xip yourself – omaflake finds it in your Downloads folder, or you choose it on the build page. Xcode is not free software.",
       "descriptions": {
@@ -1765,20 +1763,19 @@
       "unfree": true,
       "modes": {},
       "actions": {},
-      "hash": "b337e35cd9479e3354da7328706a4fb5820451f018ae7a86873f41aa5db51c74",
+      "hash": "da7e4d9edd5e10e5271c2943042b645bf1f554fb8ffe9697956126e1ac2f508d",
       "files": [
         {
           "path": "default.nix",
-          "size": 3855,
-          "sha256": "18ab0f54ba0f414914d4ca3112c1d1ee13d695a26b018a625ae334f9677b7d13"
+          "size": 3723,
+          "sha256": "1fc3ab0ef050fc3883c3a2175e1d4ad53127de02685f2038850d5255e8f34b20"
         },
         {
           "path": "module.toml",
           "size": 1407,
-          "sha256": "b7f5fe217ca1055dcbb98852befcac8c1ba28a195228cd6d4a2580a6007a3769"
+          "sha256": "3a9b61d6c87398abf770954ec34ac8e8e7ed7b8540c23c5dfb4bb193e982a1c6"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABARI+mKGXb810K+xHxQRN4stfcXjC5RwzX9FRZEzShflq1Jk9pkRGZOrzKlW\nQHGlUNjomFhqGpR/ydXMoh8PouDQ==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.macos.zellij",
@@ -1842,7 +1839,7 @@
       "platform": "nixos",
       "name": "claude-code",
       "path": "modules/omaflake/nixos/claude-code",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Claude Code",
       "description": "Anthropic's Claude Code, the coding agent for the terminal (claude), from Nix – it updates with the image, not by itself. You sign in in the VM. Not free software.",
       "descriptions": {
@@ -1863,20 +1860,19 @@
       "unfree": true,
       "modes": {},
       "actions": {},
-      "hash": "920cf0f56b3d58031e5056088f3ce70c57206fa90d48b36f12e711dca4b6c7e2",
+      "hash": "b61af24d5bb20dd10996a67dea6ee6559b139eabe0773a8e31339feb03c55b8f",
       "files": [
         {
           "path": "default.nix",
-          "size": 649,
-          "sha256": "b03dc32bebc0f4614ff1acd5a0a30d4a6a96356f86e1f4244e659402bfbc6fc0"
+          "size": 462,
+          "sha256": "7c3874077a0374031f9907ff8d79975d48dca36e57868f8146f5cd3c28804959"
         },
         {
           "path": "module.toml",
           "size": 653,
-          "sha256": "2f06a63d83638151c2fd30a059d7da5fa82b09fe03c1c0e0d047ead1d897ef93"
+          "sha256": "a22c6660eca0309ef4ddbe8d1816301c0f69a7ac2ce449c888fc2ebd0c17dca8"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAJC/k9pYhVP/BDFasZwlqDVb7kqmt1KSujQrT3tk/vo6SjMnOj2+HkbF3EE\njnAcEf4j145NgHvIChRJ8WtOgYBw==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.nixos.docker",

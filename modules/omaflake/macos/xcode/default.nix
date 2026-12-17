@@ -5,17 +5,16 @@
 #
 # Apple does not allow passing Xcode on, so no cache has it: whoever builds the image downloads the .xip with their
 # Apple Account and adds the unpacked Xcode.app to the Nix store once (the build stops with these steps until then).
-# `requireFile` directly (the same fixed-output path as nixpkgs' `darwin.requireXcode`), its unfree licence taken out of
-# its meta: allowing it would need an unfree predicate, and nix-darwin merges `nixpkgs.config` with recursiveUpdate –
-# a second predicate (the vscode module has one) silently replaces the first. Nobody gets Xcode unasked: module.toml
-# says `unfree`, so omaflake shows it, and the file is only there when its user downloaded it.
+# `requireFile` directly (the same fixed-output path as nixpkgs' `darwin.requireXcode`); its unfree licence is allowed by
+# name in `omaflake.unfree` (omaflake 0.9.5, plan B215). Nobody gets Xcode unasked: module.toml says `unfree`, so
+# omaflake shows it, and the file is only there when its user downloaded it.
 { lib, pkgs, ... }:
 
 let
   release = "27.2";
   xip = "Xcode_${release}.xip";
   # The NAR hash of the unpacked Xcode.app (`nix hash path Xcode.app`) – the same for everyone with Apple's file
-  xcode = (pkgs.requireFile {
+  xcode = pkgs.requireFile {
     name = "Xcode.app";
     hashMode = "recursive";
     hash = "sha256-zs5OMdddog5+11qHlkkDMC7liJ4qllxmF4qiVy4zdf8=";
@@ -30,7 +29,7 @@ let
 
       and build again. Afterwards Xcode.app and ${xip} can go to the Trash – the Nix store keeps its copy.
     '';
-  }).overrideAttrs (old: { meta = removeAttrs old.meta [ "license" ]; });
+  };
   developer = "/Applications/Xcode.app/Contents/Developer";
 in
 {
@@ -40,6 +39,7 @@ in
   # Xcode.app someone put there by hand (no note) stays. Checked in a VM of 1.0.0 (2026-11-27): xcode-select,
   # `xcodebuild -version` (27.2), licence and first launch done, `swift run` of a SwiftUI package, Xcode starts with its
   # Components window. OPEN: building and running an app on a simulator.
+  omaflake.unfree = [ "Xcode.app" ];   # lib.getName of the requireFile above
   system.defaults.dock.persistent-apps = lib.mkAfter [ "/Applications/Xcode.app" ];
 
   system.activationScripts.postActivation.text = lib.mkAfter ''
