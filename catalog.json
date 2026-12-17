@@ -881,7 +881,8 @@
           "size": 653,
           "sha256": "eba1e303b8a53269b8702944517cbc98435d5408c44e61ec3cbff25cd1630448"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAAFCd71/0lRnCIDkj3GC5haK3sCSK2498+ODIScxOCuHqS9NqECOGeI287y\ns8cpKxPWakTf1czAjyjZxedI4WDA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.claude-desktop",
@@ -1681,7 +1682,8 @@
           "size": 612,
           "sha256": "b875156fd22fc63c1b61119c4dc66d689ed010e1a5a39c1aef8a1443763ed096"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAer+EFYLjNVm6i0zYp8ZsvbU2BLAiLKgQLqvgegcXBVM+EGUytf8ARUw9ty\n/DHU4I0W3pXJ3GaNQKhlti8LtsAQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.wezterm",
@@ -1775,7 +1777,8 @@
           "size": 1407,
           "sha256": "3a9b61d6c87398abf770954ec34ac8e8e7ed7b8540c23c5dfb4bb193e982a1c6"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAJ0Pr7xNEtvk/UvJhoKd+zGzsl2VtHmaXi4n+ilp4r0x/iig9Bi5Ut/oQzw\naetFYVNUrpBdznH07mii4DwC7yCA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.zellij",
@@ -1872,7 +1875,8 @@
           "size": 653,
           "sha256": "a22c6660eca0309ef4ddbe8d1816301c0f69a7ac2ce449c888fc2ebd0c17dca8"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABARPfb8wXGcechof/EZujnEthYjU3lF/rS1H0Z0ep0Md/2rwcfHXd1WeWqMO\nVc9x1QMApPxiWdlxKXzasmwIX3Aw==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.docker",
