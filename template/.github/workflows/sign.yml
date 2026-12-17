@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: MIT
+# Signs this catalog's entries by the authors in AUTHORS after every push to main and commits the signatures, so
+# omaflake shows them as verified. The key: `omaf catalog keygen <author>` makes one; its private part is the secret
+# SIGNING_KEY of the environment catalog-signing (Settings → Environments). Without the secret the job does nothing.
+# Changes to .sig files and catalog.json alone do not start it, so its own commit does not loop.
+name: sign
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.sig"
+      - "catalog.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sign
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    runs-on: ubuntu-24.04
+    environment: catalog-signing
+    permissions:
+      contents: write
+    env:
+      # The authors whose entries the key signs, separated by spaces – only your own, never another author's
+      AUTHORS: example
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Sign
+        env:
+          KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          set -eu
+          if [ -z "$KEY" ]; then echo "::notice::no secret SIGNING_KEY – nothing signed"; exit 0; fi
+          key="$RUNNER_TEMP/signing"
+          ( umask 077; printf '%s\n' "$KEY" > "$key" )
+          trap 'rm -f "$key"' EXIT
+          # shellcheck disable=SC2086 # AUTHORS is a list
+          python3 tools/catalog.py sign "$key" $AUTHORS
+          python3 tools/catalog.py
+      - name: Commit the signatures
+        run: |
+          set -eu
+          git add -A -- '*.sig' catalog.json
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Signatures" -m "By the workflow sign for ${GITHUB_SHA}."
+          git push origin HEAD:main

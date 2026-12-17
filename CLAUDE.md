@@ -27,6 +27,10 @@ that builds images and turns looks into configuration) lives in `omaflake/omafla
   (`tools/catalog.py sign`); every run checks it against the content and copies valid ones into catalog.json – from
   catalog v6 on. `WRITE_V6` is True since omaflake 0.9.4 (the first that reads catalog v6) was released; 0.9.3 and
   older refuse v6 – their users update omaflake. After a change to a signed entry, its author signs again (a stale `.sig` is only a warning).
+- **The template (omaflake plan B216):** `template/` is what `omaf catalog init` copies for a new catalog, with this
+  repository's `tools/catalog.py`, `capabilities.toml` and `tags.toml` beside it – never copies of them in
+  `template/`. Its `.github/workflows/` are the new catalog's and do not run here; the workflow `check` runs the tool
+  on the template put together.
 - **Versions:** raise a module's, key binding set's or look's `version` with every change.
 - **Testing:** omaflake's own entries are under `*/omaflake/`. A change is tested in omaflake with this checkout as a
   local source (`omaf recipes show`, a build; CONTRIBUTING.md, "Testing"); omaflake's image flake is checked with

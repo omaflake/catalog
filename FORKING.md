@@ -30,18 +30,18 @@ copy in this repository keeps it.
 
 ## Option 2: a repository of your own
 
-Start from the template [omaflake/catalog-template](https://github.com/omaflake/catalog-template): "Use this
-template" on GitHub, or on your computer
+Start from the template in this repository, the folder [`template/`](template/):
 
 ```
 omaf catalog init my-catalog --author <you>
 ```
 
-which writes the same files with your name in them: `source.toml`, `tags.toml`, `capabilities.toml`,
-`tools/catalog.py`, an example recipe on the official modules, and the workflows `check`, `sign` and `update-tools`
-(it keeps `tools/catalog.py` and `capabilities.toml` as they are here). Then run `python3 tools/catalog.py`, commit,
-push and add the repository as above (on another host: the HTTPS URL of your `catalog.json`). The template's README
-says the rest.
+writes it into a new folder with your name in it, together with this repository's `tools/catalog.py`,
+`capabilities.toml` and `tags.toml`: `source.toml`, an example recipe on the official modules, and the workflows
+`check`, `sign` and `update-tools` (it keeps `tools/catalog.py` and `capabilities.toml` as they are here). Without
+omaf, copy that folder and those three files yourself. Then run `python3 tools/catalog.py`, commit, push to a new,
+empty repository and add it as above (on another host: the HTTPS URL of your `catalog.json`). The template's
+README says the rest.
 
 Two things to know: GitHub may make a repository with SHA-256 object IDs – a clone made with plain `git init` (SHA-1)
 cannot push there, so clone it or use `git init --object-format=sha256`; and a token can push workflows only with

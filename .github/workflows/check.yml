@@ -19,6 +19,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Every recipe valid, catalog.json up to date (the runner's Python 3.12); warnings show in the log for the reviewers
       - run: python3 tools/catalog.py --check
+      # The template of new catalogs (template/, what `omaf catalog init` copies) with this catalog's tool,
+      # capabilities and tags beside it: valid, and its workflows well formed
+      - name: Template
+        run: |
+          set -eu
+          t="$RUNNER_TEMP/template"
+          cp -R template "$t"
+          mkdir -p "$t/tools"
+          cp tools/catalog.py "$t/tools/"
+          cp capabilities.toml tags.toml "$t/"
+          python3 "$t/tools/catalog.py"
 
   # Every recipe, module, look and key binding set evaluates against omaflake's image flake as it is on its main –
   # what the catalog's own check cannot see (a module's Nix, the flake's checks of looks and keys). Nothing is built.
