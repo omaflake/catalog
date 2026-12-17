@@ -30,22 +30,29 @@ copy in this repository keeps it.
 
 ## Option 2: a repository of your own
 
-Use this repository as a template ("Use this template" on GitHub), or start empty with this layout:
+Start from the template [omaflake/catalog-template](https://github.com/omaflake/catalog-template): "Use this
+template" on GitHub, or on your computer
 
 ```
-catalog.json
-source.toml         name = "…"  description = "…"  (homepage, licenses optional)
-tags.toml           [tags] with the tags your recipes use, [looks] with your looks' tags
-capabilities.toml   copied from this repository (the capabilities your modules provide and need)
-recipes/<author>/<platform>/<name>/recipe.toml
-modules/<author>/<platform>/<name>/module.toml + default.nix
-keymaps/<author>/<name>/keymap.toml
-looks/<author>/<name>/look.toml
-tools/catalog.py    copied from this repository
+omaf catalog init my-catalog --author <you>
 ```
 
-Then run `python3 tools/catalog.py`, commit, push and add the repository as above (on another host: the HTTPS URL of
-your `catalog.json`). The CI workflow in `.github/workflows/check.yml` works unchanged if you copy it too.
+which writes the same files with your name in them: `source.toml`, `tags.toml`, `capabilities.toml`,
+`tools/catalog.py`, an example recipe on the official modules, and the workflows `check`, `sign` and `update-tools`
+(it keeps `tools/catalog.py` and `capabilities.toml` as they are here). Then run `python3 tools/catalog.py`, commit,
+push and add the repository as above (on another host: the HTTPS URL of your `catalog.json`). The template's README
+says the rest.
+
+Two things to know: GitHub may make a repository with SHA-256 object IDs – a clone made with plain `git init` (SHA-1)
+cannot push there, so clone it or use `git init --object-format=sha256`; and a token can push workflows only with
+the `workflow` scope (Workflows: Read and write).
+
+## Signatures
+
+Signed entries show as verified in omaflake (plan B211). `omaf catalog keygen <you>` makes an Ed25519 key just for
+signing; with its private part as the secret `SIGNING_KEY` of the environment `catalog-signing`, the template's
+workflow `sign` signs your entries after every push. By hand: `python3 tools/catalog.py sign <key file> <you>`, then
+`python3 tools/catalog.py`. omaflake learns an author's key from the first valid signature it sees – keep the key.
 
 ## Hosting elsewhere
 
