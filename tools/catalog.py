@@ -73,7 +73,7 @@ RECIPE_KEYS = {"$schema", "author", "license", "description", "tags", "lab", "ho
 REQUIRED = ("$schema", "author", "license", "description", "tags", "platform", "systems", "modules", "requirements", "vm")
 REQUIREMENTS = ("cpus", "memory_gb", "disk_gb")
 VM_CHOICES = {"network": ("shared", "isolated", "none"), "display": ("none", "window", "gpu")}
-VM_BOOLS = ("share", "ephemeral", "audio", "microphone", "clipboard", "camera")
+VM_BOOLS = ("share", "ephemeral", "audio", "microphone", "clipboard", "camera", "midi")
 VM_REQUIRED = ("network", "share", "ephemeral")
 LANGUAGE = re.compile(r"[a-z]{2,3}")
 
