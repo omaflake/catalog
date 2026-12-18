@@ -1291,11 +1291,11 @@
       "platform": "macos",
       "name": "microsoft-365",
       "path": "modules/omaflake/macos/microsoft-365",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Microsoft 365",
-      "description": "Word, Excel, PowerPoint, Outlook, OneNote, Teams and OneDrive from Microsoft's installer, in the Dock; Microsoft AutoUpdate keeps them current. You sign in once in the VM with your Microsoft 365 account – an e-mail address and your organisation's tenant ID can be filled in beforehand. Not free software; not made or endorsed by Microsoft.",
+      "description": "Word, Excel, PowerPoint, Outlook, OneNote, Teams and OneDrive from Microsoft's installer, in the Dock; Microsoft AutoUpdate keeps them current. You sign in once in the VM with your Microsoft 365 account – an e-mail address and your organisation's tenant ID can be filled in beforehand. In unchained VMs AMFI stays on, so Teams starts – their volumes are in /Volumes then, not under Locations. Not free software; not made or endorsed by Microsoft.",
       "descriptions": {
-        "de": "Word, Excel, PowerPoint, Outlook, OneNote, Teams und OneDrive aus Microsofts Installer, im Dock; Microsoft AutoUpdate hält sie aktuell. Du meldest dich einmal in der VM mit deinem Microsoft-365-Konto an – E-Mail-Adresse und die Tenant-ID deiner Organisation lassen sich vorab eintragen. Keine freie Software; nicht von Microsoft erstellt oder unterstützt."
+        "de": "Word, Excel, PowerPoint, Outlook, OneNote, Teams und OneDrive aus Microsofts Installer, im Dock; Microsoft AutoUpdate hält sie aktuell. Du meldest dich einmal in der VM mit deinem Microsoft-365-Konto an – E-Mail-Adresse und die Tenant-ID deiner Organisation lassen sich vorab eintragen. In unchained VMs bleibt AMFI an, damit Teams startet – ihre Volumes liegen dann unter /Volumes, nicht unter Orte. Keine freie Software; nicht von Microsoft erstellt oder unterstützt."
       },
       "tags": [
         "office",
@@ -1312,20 +1312,19 @@
       "unfree": true,
       "modes": {},
       "actions": {},
-      "hash": "466aeed17b6b50d14f66289dd29db54792d57a6eb81dd6cc767481822995885b",
+      "hash": "414e420a3a97fb919b5e82f7e4d3de7c9d614c4139db8a015cf81a26b4fee104",
       "files": [
         {
           "path": "default.nix",
-          "size": 7269,
-          "sha256": "306b0fc608df822160f562d1a6c1281fae33190b8932ca6e66d0a340679c7ba1"
+          "size": 8037,
+          "sha256": "1ccc70e3568e2276f417f696fcd1368c7cadf6bf79acc018ed13f33ae39bc904"
         },
         {
           "path": "module.toml",
-          "size": 3278,
-          "sha256": "aa8830abb8801b188224e21f7f000cc2dfd9bd8d0a730c51be1fdf73add4662e"
+          "size": 3503,
+          "sha256": "8103c607848e1b3d6673bf162a8cbcb0d700f8bff985485e12bcf592d647867a"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAKOKY3be3BTxGCqMNR9h+ZZl3Z7sQuTh93+wvlsW1yLpAB/T7+u5zWpC1Ad\nOZUni29iCG86RbxPyRABBgWeTUBw==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.macos.neovim",

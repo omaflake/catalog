@@ -111,6 +111,16 @@ in
   omaflake.privacy.microphone = [ "com.microsoft.teams2" ];
   omaflake.privacy.camera = [ "com.microsoft.teams2" ];
 
+  # Teams does not start with AMFI out of the way (`amfi_get_out_of_my_way=1`, which unchained images set for omaflake's
+  # FSKit volumes): dyld refuses its wv2_preload_fix.dylib – "Process violates library's library load constraint".
+  # This file asks omaflake to keep AMFI on in an unchained image (omaflake plan B220, from omaflake 0.9.6; older
+  # versions ignore it – there `sudo nvram -d boot-args` in the VM and a restart). Unchained stays: SIP off and
+  # omaflake's camera; the volumes are in /Volumes, not under Locations. Checked 2026-12-18 in a macOS 27.3 VM: Teams
+  # crashed at launch with the argument and started without it.
+  environment.etc."omaflake/keep-amfi/microsoft-365".text = ''
+    Microsoft Teams (its library load constraint)
+  '';
+
   system.defaults.dock.persistent-apps = lib.mkAfter [
     "/Applications/Microsoft Outlook.app"
     "/Applications/Microsoft Teams.app"
