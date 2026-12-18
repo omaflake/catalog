@@ -1025,7 +1025,8 @@
           "size": 735,
           "sha256": "bd21cf34e6033a5eeb4519e0f4ea07aaec0fce2e88ec99839c4398c0af2cc5d7"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAIbt7GPYXlCpu7NX/bfxRm27bJasXI7RgRIgdfuoNfCj59A0O/JTf8nyL2C\nq2fqCRidNydytPFt6drWr21N6NCw==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.github-runner",
@@ -1917,7 +1918,8 @@
           "size": 554,
           "sha256": "57b0ce276d3ddb69b66b4f347a742ac4a66245cd6258e4490a1c961baed84630"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAeiuWjzyQqIZvGz/RQOE2nl9L3aQgbqf5d58LpzTAa0lwZUA2EbQM5ggkDZ\n1IM13phU+TZA3aH1exBjIlcG0HCQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.docker-client",
@@ -1959,7 +1961,8 @@
           "size": 735,
           "sha256": "378733efaf407b5d602e8e681e96d979e66f1fb950d3a462295a2674689d028c"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABA3t40CVBml7W3l0UQKcTtM2WTtR7GmqEnmiH9oCaK33dUsA17uEqEnhUJ2K\n91S3gCPAK9qlL4Uq4pLNXbS/qvCg==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.emacs",
