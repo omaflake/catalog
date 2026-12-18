@@ -1324,7 +1324,8 @@
           "size": 3503,
           "sha256": "8103c607848e1b3d6673bf162a8cbcb0d700f8bff985485e12bcf592d647867a"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAwemGAMGvVAQ95Vy2SiCc+LNzNIIMMUxXBDJj2OCFl4kvJ3rtNbJWbMG79Q\nlG4VUvNJLWJxB0h76P/H25FqkmAA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.neovim",
