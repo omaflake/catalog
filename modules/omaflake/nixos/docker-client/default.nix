@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: MIT
 # Module: docker-client (NixOS) – the docker command, Compose and Buildx, for the Docker engine of another VM (module docker).
 #
-# The engine is reached on this VM's localhost: omaflake's ports of other VMs (omaflake plan B180) put port 2375 of the
-# Docker VM there – in the app the VM's "Ports of other VMs", or `omaf set <this VM> --forwards 2375=<docker VM>`; both
-# VMs must be in one omaflake network. Bind mounts name paths on the Docker VM: give both VMs the same volume under the
+# The engine is reached on this VM's localhost: an omaflake tunnel (omaflake plan B224) puts port 2375 of the Docker VM
+# there – on the Networks page "New Tunnel …", or `omaf tunnels add <this VM> <docker VM> 2375`; both VMs must be in one
+# omaflake network. Bind mounts name paths on the Docker VM: give both VMs the same volume under the
 # same name, then /Volumes/<name>/… is the same path in both (omaflake plan B187).
 { pkgs, ... }:
 

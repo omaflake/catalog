@@ -992,11 +992,11 @@
       "platform": "macos",
       "name": "docker-client",
       "path": "modules/omaflake/macos/docker-client",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "title": "Docker client",
-      "description": "The docker command with Compose and Buildx for the Docker engine of another VM: give this VM the port 2375 of that VM (omaflake's ports of other VMs, 2375=<VM>).",
+      "description": "The docker command with Compose and Buildx for the Docker engine of another VM: put port 2375 of that VM on this VM's localhost (an omaflake tunnel: omaf tunnels add <this VM> <docker VM> 2375).",
       "descriptions": {
-        "de": "Der Befehl docker mit Compose und Buildx für die Docker-Engine einer anderen VM: gib dieser VM den Port 2375 jener VM (omaflakes Ports anderer VMs, 2375=<VM>)."
+        "de": "Der Befehl docker mit Compose und Buildx für die Docker-Engine einer anderen VM: leg Port 2375 jener VM auf den localhost dieser VM (ein omaflake-Tunnel: omaf tunnels add <diese VM> <Docker-VM> 2375)."
       },
       "tags": [
         "docker",
@@ -1013,20 +1013,19 @@
       "unfree": false,
       "modes": {},
       "actions": {},
-      "hash": "18a3e12ada2d97b1e481b66ef2203bccfbba6e0ea728816c449e000524388691",
+      "hash": "d6b972cb528fcb312ea3d93f9ae3dd1e174c46b4aa58eae242b8c177d5c4b266",
       "files": [
         {
           "path": "default.nix",
-          "size": 1415,
-          "sha256": "71d0c483de7f3b2f0031fcbb7f1fb93a140d1547275a05e769d81de8bf5d0a4a"
+          "size": 1399,
+          "sha256": "1e8d177a5eebb586aa1fcdff6c664569c5171c59f08449485f7305f3616f6a73"
         },
         {
           "path": "module.toml",
-          "size": 661,
-          "sha256": "7e3afb471444ccda025c11ddf3dcbfa686843fe6e0ec2ebb1d9e120685da12d0"
+          "size": 735,
+          "sha256": "bd21cf34e6033a5eeb4519e0f4ea07aaec0fce2e88ec99839c4398c0af2cc5d7"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABA4J95QCVxqv5x8nimn4sHDmrYVlHanmJQirpaF7QaJB+oL0WldzYY/zFy/8\nir6uqGEYtiWhEJEgPMSU3ZBIaQBA==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.macos.github-runner",
@@ -1885,7 +1884,7 @@
       "platform": "nixos",
       "name": "docker",
       "path": "modules/omaflake/nixos/docker",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "title": "Docker",
       "description": "The Docker engine with Compose; other VMs on its omaflake networks use it on port 2375 (module docker-client).",
       "descriptions": {
@@ -1906,20 +1905,19 @@
       "unfree": false,
       "modes": {},
       "actions": {},
-      "hash": "534cd22aa69a0701e6c4427eb2227f0f2d528c9a6224e653b3ac4d26098aa9ce",
+      "hash": "8fa9c96f4a9884d6c5f4a90809c5cb2b42f39c89c603053f4600dda4434ef41b",
       "files": [
         {
           "path": "default.nix",
-          "size": 1835,
-          "sha256": "7b6d326596b566e5feea77b33b2cac98a26c98958b94268ff0b773a20d8fbbf4"
+          "size": 1968,
+          "sha256": "ec85b2c6d27c50eafb7b46ce0d656ba264872cacc7cfc44ca8a121dfc76546cb"
         },
         {
           "path": "module.toml",
           "size": 554,
-          "sha256": "eda40030590fc0b67778432f0359a3a4a55e84a178c73268a0f1522391b61fb2"
+          "sha256": "57b0ce276d3ddb69b66b4f347a742ac4a66245cd6258e4490a1c961baed84630"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAmHrW3OMbyiWNUbVgMs92eA6y++oBOt4OyPtQFdfQ3/a9c3pkOSEN2xqY2j\ne5FHa8AlxM7E35aWZRMX9RfX/GDg==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.nixos.docker-client",
@@ -1928,11 +1926,11 @@
       "platform": "nixos",
       "name": "docker-client",
       "path": "modules/omaflake/nixos/docker-client",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "title": "Docker client",
-      "description": "The docker command with Compose and Buildx for the Docker engine of another VM: give this VM the port 2375 of that VM (omaflake's ports of other VMs, 2375=<VM>).",
+      "description": "The docker command with Compose and Buildx for the Docker engine of another VM: put port 2375 of that VM on this VM's localhost (an omaflake tunnel: omaf tunnels add <this VM> <docker VM> 2375).",
       "descriptions": {
-        "de": "Der Befehl docker mit Compose und Buildx für die Docker-Engine einer anderen VM: gib dieser VM den Port 2375 jener VM (omaflakes Ports anderer VMs, 2375=<VM>)."
+        "de": "Der Befehl docker mit Compose und Buildx für die Docker-Engine einer anderen VM: leg Port 2375 jener VM auf den localhost dieser VM (ein omaflake-Tunnel: omaf tunnels add <diese VM> <Docker-VM> 2375)."
       },
       "tags": [
         "docker",
@@ -1949,20 +1947,19 @@
       "unfree": false,
       "modes": {},
       "actions": {},
-      "hash": "e265922db6ec2dd47f7855b427ce21cd9e3749f37768115c285ba5713a8b12c4",
+      "hash": "58da37cef3dd9dd9713a7e5379c3fbaff046bdd9f5840805bf8dee57466fabb3",
       "files": [
         {
           "path": "default.nix",
-          "size": 792,
-          "sha256": "6e5dd18848aa21fa1bf43d02f09e94d340604c6b780b1f5e0a0d55f889635a68"
+          "size": 776,
+          "sha256": "d26d06d7caafdc3f9036575f5d66fe45cdef25ebc21e137f9b88abdd456a2a08"
         },
         {
           "path": "module.toml",
-          "size": 661,
-          "sha256": "c97b7ac7e4bfdb10078d88d7183802f556f59e42a83fae8f39283a7797f47f1f"
+          "size": 735,
+          "sha256": "378733efaf407b5d602e8e681e96d979e66f1fb950d3a462295a2674689d028c"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAa5H0rJ+3kXCaMdMIPlYrlZabR/MmocytyzBoePLg5V/RPsSw85YdfP9bDK\ngGHXj/luWo/j1LAlS/8DLQ0P4ZBQ==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.nixos.emacs",
