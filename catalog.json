@@ -1600,6 +1600,52 @@
       "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABA8hWElHHB/htuVR2OO8fr/6KttcB3QZM7E/YxK7r/xXyux5KBKsYNI8cqrd\ngutn5giCQWGBr3TcLUZqehcogfDg==\n-----END SSH SIGNATURE-----\n"
     },
     {
+      "id": "omaflake.macos.uflosc-machine",
+      "ref": "omaflake/uflosc-machine",
+      "author": "omaflake",
+      "platform": "macos",
+      "name": "uflosc-machine",
+      "path": "modules/omaflake/macos/uflosc-machine",
+      "version": "1.0.0",
+      "title": "uflosc machine",
+      "description": "Makes this VM part of a uflosc cloud: it joins with an invite, reports its name, system and address, and applies the settings the cloud has for it – so far, SSH keys. The agent asks its cloud, it never listens, and it takes no commands.",
+      "descriptions": {
+        "de": "Macht diese VM zum Teil einer uflosc-Cloud: Sie tritt mit einer Einladung bei, meldet Name, System und Adresse und übernimmt die Einstellungen, die die Cloud für sie hat – bisher SSH-Schlüssel. Der Agent fragt seine Cloud, er lauscht nie und nimmt keine Befehle an."
+      },
+      "tags": [
+        "cloud"
+      ],
+      "license": "MIT",
+      "homepage": "",
+      "provides": [],
+      "needs": [],
+      "enhances": [],
+      "runs_in": [],
+      "desktop": false,
+      "own_keys": false,
+      "unfree": false,
+      "modes": {},
+      "actions": {},
+      "hash": "5c10c6b1249e375327f384ff0e684a40655e339f5b9df933238afea99e139867",
+      "files": [
+        {
+          "path": "agent.nix",
+          "size": 1029,
+          "sha256": "0416589acb030d49df5afc8bc1858ac4bc3474cc63ab6a17baf8994d15912bbe"
+        },
+        {
+          "path": "default.nix",
+          "size": 1112,
+          "sha256": "8b2b7d27a15bbe9ee641486bda54fb1c84469d999d5361e7d436a8b64a154b40"
+        },
+        {
+          "path": "module.toml",
+          "size": 1918,
+          "sha256": "f9ceec9de6499100bd5125bdc18fb2b037c08a84d3db3e6996667dea4062ee2e"
+        }
+      ]
+    },
+    {
       "id": "omaflake.macos.vlc",
       "ref": "omaflake/vlc",
       "author": "omaflake",
@@ -2611,6 +2657,52 @@
         }
       ],
       "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABA/vQVuDmZKe2KA5uEDt9GHaSGb0YA6HOm7iO2XQZipCPaXLxHLaSB/kZh+W\nD+WPDUpne6vknx9M8XDCyb5MBoBg==\n-----END SSH SIGNATURE-----\n"
+    },
+    {
+      "id": "omaflake.nixos.uflosc-machine",
+      "ref": "omaflake/uflosc-machine",
+      "author": "omaflake",
+      "platform": "nixos",
+      "name": "uflosc-machine",
+      "path": "modules/omaflake/nixos/uflosc-machine",
+      "version": "1.0.0",
+      "title": "uflosc machine",
+      "description": "Makes this VM part of a uflosc cloud: it joins with an invite, reports its name, system and address, and applies the settings the cloud has for it – so far, SSH keys. The agent asks its cloud, it never listens, and it takes no commands.",
+      "descriptions": {
+        "de": "Macht diese VM zum Teil einer uflosc-Cloud: Sie tritt mit einer Einladung bei, meldet Name, System und Adresse und übernimmt die Einstellungen, die die Cloud für sie hat – bisher SSH-Schlüssel. Der Agent fragt seine Cloud, er lauscht nie und nimmt keine Befehle an."
+      },
+      "tags": [
+        "cloud"
+      ],
+      "license": "MIT",
+      "homepage": "",
+      "provides": [],
+      "needs": [],
+      "enhances": [],
+      "runs_in": [],
+      "desktop": false,
+      "own_keys": false,
+      "unfree": false,
+      "modes": {},
+      "actions": {},
+      "hash": "28e901d32ad81e09da92622dcef7330ce4c21d780ca70f400d957b4ad6078801",
+      "files": [
+        {
+          "path": "agent.nix",
+          "size": 1029,
+          "sha256": "0416589acb030d49df5afc8bc1858ac4bc3474cc63ab6a17baf8994d15912bbe"
+        },
+        {
+          "path": "default.nix",
+          "size": 1170,
+          "sha256": "3e271e5673f4ff96d3191ac586b5bbbb4050bcaac3ed04928aa70faa90f3af53"
+        },
+        {
+          "path": "module.toml",
+          "size": 1918,
+          "sha256": "b2a3c91490b8bb69db1c0d8330f858d32b23aa8e6d73cae90a3b9d6579b67b43"
+        }
+      ]
     },
     {
       "id": "omaflake.nixos.vlc",

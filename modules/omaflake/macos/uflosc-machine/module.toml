@@ -1,0 +1,33 @@
+# Module macos/uflosc-machine – makes the VM known to a uflosc cloud. What it does is default.nix next to this file.
+
+"$schema" = "https://omaflake.dev/schema/module/v4.json"
+version = "1.0.0"
+author = "omaflake"
+license = "MIT"
+title = "uflosc machine"
+description = "Makes this VM part of a uflosc cloud: it joins with an invite, reports its name, system and address, and applies the settings the cloud has for it – so far, SSH keys. The agent asks its cloud, it never listens, and it takes no commands."
+description_de = "Macht diese VM zum Teil einer uflosc-Cloud: Sie tritt mit einer Einladung bei, meldet Name, System und Adresse und übernimmt die Einstellungen, die die Cloud für sie hat – bisher SSH-Schlüssel. Der Agent fragt seine Cloud, er lauscht nie und nimmt keine Befehle an."
+tags = ["cloud"]
+
+# omaflake runs `uflosc-agent --omaflake-setup` in the guest with the values as JSON on standard input
+[setup]
+command = "uflosc-agent"
+
+[[fields]]
+name = "invite"
+type = "secret"
+when = "always"
+title = "Invite"
+title_de = "Einladung"
+help = "The line uflosc shows in its designer: select a machine, then Invite its agent – or Invite a machine for one that is not planned yet. It works once and only for a while. A machine that has joined needs none."
+help_de = "Die Zeile, die uflosc im Designer zeigt: eine Maschine auswählen, dann „Invite its agent“ – oder „Invite a machine“ für eine, die noch nicht geplant ist. Sie gilt einmal und nur für eine Weile. Eine Maschine, die schon beigetreten ist, braucht keine."
+
+[[fields]]
+name = "remote_settings"
+type = "switch"
+when = "always"
+default = true
+title = "The cloud may change settings"
+title_de = "Die Cloud darf Einstellungen ändern"
+help = "Off: the VM is known to the cloud and reports, but the cloud changes nothing in it."
+help_de = "Aus: Die VM ist der Cloud bekannt und meldet sich, aber die Cloud ändert nichts in ihr."

@@ -102,6 +102,7 @@ contributors, and keep it out of `pull_request_target` workflows.
 | `docker` | the Docker engine with Compose; other VMs of its networks use it on port 2375; starts after the volumes |
 | `github-runner` | GitHub's self-hosted Actions runner as a user service; `github-runner-setup` registers it |
 | `docker-client` | the docker command, Compose and Buildx for another VM's engine (`DOCKER_HOST=tcp://127.0.0.1:2375` with the port forwarded) |
+| `uflosc-machine` | makes the VM a machine of a [uflosc](https://github.com/uflosc/uflosc) cloud: `uflosc-agent` as a user service; the VM's settings ask for the invite |
 | `omaflake-dev` | omaflake itself, the omaflake Test app, debug tools (for developing omaflake) |
 | `keepassxc` | KeePassXC, the password manager |
 | `vlc` | the VLC media player |
@@ -120,6 +121,7 @@ contributors, and keep it out of `pull_request_target` workflows.
 | `github-runner` | GitHub's self-hosted Actions runner, started in the user's session; `github-runner-setup` registers it |
 | `microsoft-365` | Microsoft's suite installer with Teams and OneDrive, Microsoft AutoUpdate on (a switch turns it off); optional e-mail and tenant ID as sign-in hints (not free software; about 3.3 GB downloaded at the build) |
 | `docker-client` | as on NixOS (OPEN: ports of other VMs in macOS VMs, omaflake plan B193 – use the Docker VM's address meanwhile) |
+| `uflosc-machine` | as on NixOS, started in the user's session |
 | `omaflake-dev` | the omaflake Test app and tools |
 | `keepassxc` | KeePassXC, the password manager, from Nix |
 | `vlc` | the VLC media player, VideoLAN's release |
