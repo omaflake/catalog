@@ -1643,7 +1643,8 @@
           "size": 1918,
           "sha256": "f9ceec9de6499100bd5125bdc18fb2b037c08a84d3db3e6996667dea4062ee2e"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABADtcD9gxbUudbNe4ZzjYr9OwyFI/L9081VUYcC8jZBbyf87XmhvTC4TheI4\nLZbzvrVj6ABcP+t0E/fwh+ZarXDA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.vlc",
@@ -2702,7 +2703,8 @@
           "size": 1918,
           "sha256": "b2a3c91490b8bb69db1c0d8330f858d32b23aa8e6d73cae90a3b9d6579b67b43"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAxtBNu+aTR+pIUPiztw5DYfEVGSA60P4VYykmnrIRAArE9jCzAItmSHcVZJ\nXHOl8A4r5L0Fv7VMjkoOwsBPsSCw==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.vlc",
