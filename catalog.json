@@ -891,7 +891,7 @@
       "platform": "macos",
       "name": "claude-desktop",
       "path": "modules/omaflake/macos/claude-desktop",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "title": "Claude",
       "description": "Anthropic's Claude app for the Mac, in Applications and in the Dock; it updates itself. You sign in in the VM. Not free software.",
       "descriptions": {
@@ -911,20 +911,19 @@
       "unfree": true,
       "modes": {},
       "actions": {},
-      "hash": "840759f36f6635bca4c3aaa009d2aa5ec83df0601921dba3568cd26d81c6a53d",
+      "hash": "dbbc6c09d72daca4c9ce16c142f95725d93adf05318c4010454e378f6c15a4d3",
       "files": [
         {
           "path": "default.nix",
-          "size": 1743,
-          "sha256": "42af78b41953f5e9af648b00697b8f6a30c11633da2a3ea2e57ed16c4f8e2fe4"
+          "size": 1742,
+          "sha256": "e85f1df225bef8366b5a432fb37422b8e7ada314a0f581cf1fd5f0fd632cf587"
         },
         {
           "path": "module.toml",
           "size": 563,
-          "sha256": "f06a68df57c1bdba35d16c53ece4ecdf31de11903457e7d467a839c1640f8788"
+          "sha256": "5576628d4557716898a5178924209cd2e9815509705855333e3767934d25ee99"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAE4lU3Y3rg3/gacrQXQJ2Xe+zjPwniKv+htvsPDmAu+YWyO7dSGLpNnTRZN\n0TZVwloppv1/V8sCzNQqFCplGDCQ==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.macos.desktop",
@@ -1300,7 +1299,7 @@
       "platform": "macos",
       "name": "microsoft-365",
       "path": "modules/omaflake/macos/microsoft-365",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "title": "Microsoft 365",
       "description": "Word, Excel, PowerPoint, Outlook, OneNote, Teams and OneDrive from Microsoft's installer, in the Dock; Microsoft AutoUpdate keeps them current. You sign in once in the VM with your Microsoft 365 account – an e-mail address and your organisation's tenant ID can be filled in beforehand. In unchained VMs AMFI stays on, so Teams starts – their volumes are in /Volumes then, not under Locations. Not free software; not made or endorsed by Microsoft.",
       "descriptions": {
@@ -1321,20 +1320,19 @@
       "unfree": true,
       "modes": {},
       "actions": {},
-      "hash": "414e420a3a97fb919b5e82f7e4d3de7c9d614c4139db8a015cf81a26b4fee104",
+      "hash": "e7bd34b27173a484eb618afccc409e896e4a16b72ef273181efd36c67dc4db67",
       "files": [
         {
           "path": "default.nix",
           "size": 8037,
-          "sha256": "1ccc70e3568e2276f417f696fcd1368c7cadf6bf79acc018ed13f33ae39bc904"
+          "sha256": "e47acd10fd78e05c341d7b90ae99201f35ad583df9552b457b7cc5652427f434"
         },
         {
           "path": "module.toml",
           "size": 3503,
-          "sha256": "8103c607848e1b3d6673bf162a8cbcb0d700f8bff985485e12bcf592d647867a"
+          "sha256": "5cc396be046d6c1918ffe071f16eb69791d3604e46df6b5ca5a5fd6adf1c8670"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAwemGAMGvVAQ95Vy2SiCc+LNzNIIMMUxXBDJj2OCFl4kvJ3rtNbJWbMG79Q\nlG4VUvNJLWJxB0h76P/H25FqkmAA==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.macos.neovim",

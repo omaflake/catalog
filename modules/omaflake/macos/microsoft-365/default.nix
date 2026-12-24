@@ -27,11 +27,11 @@
 { lib, pkgs, ... }:
 
 let
-  release = "16.115.26112915";
+  release = "16.118.26121929";
   installer = pkgs.fetchurl {
     name = "Microsoft_365_and_Office_${release}_BusinessPro_Installer.pkg";
     url = "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_${release}_BusinessPro_Installer.pkg";
-    hash = "sha256-AWOTTODeFrmo0eJvYM8LYJWzBluEweJ/XXoiGXM+MHk=";
+    hash = "sha256-xUdA29YkZhyEOBJSPbI8oqiJHM4m8NRNXaYkg0LQAiI=";
   };
 
   setup = pkgs.writeShellApplication {

@@ -8,12 +8,12 @@
 { lib, pkgs, settings, ... }:
 
 let
-  release = "19.28495.1";
-  build = "be6e82c95ab7bafdada597dc61e8c231289b62a4";
+  release = "20.3155.1";
+  build = "36341367c8cb1f07dc05a61b28902830e86018f4";
   archive = pkgs.fetchurl {
     name = "Claude-${release}.zip";
     url = "https://downloads.claude.ai/releases/darwin/universal/${release}/Claude-${build}.zip";
-    hash = "sha256-YjlFD/+yo126+PsJgJOdoJ9AP9ryEYliY9naF69OByE=";
+    hash = "sha256-C5ts0FxQDVbFuyrEii/b0+EyBtfoV36z1JzvLacXvqQ=";
   };
 in
 {

@@ -1,7 +1,7 @@
 # Module macos/microsoft-365 – Microsoft 365 (Office, Teams, OneDrive). What it does is default.nix next to this file.
 
 "$schema" = "https://omaflake.dev/schema/module/v4.json"
-version = "1.1.0"
+version = "1.1.1"
 author = "omaflake"
 license = "MIT"
 title = "Microsoft 365"
