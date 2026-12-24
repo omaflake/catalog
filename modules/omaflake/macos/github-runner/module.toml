@@ -1,7 +1,7 @@
 # Module macos/github-runner – a self-hosted GitHub Actions runner. What it does is default.nix next to this file.
 
 "$schema" = "https://omaflake.dev/schema/module/v5.json"
-version = "3.0.0"
+version = "3.1.0"
 author = "omaflake"
 license = "MIT"
 title = "GitHub Actions runner"

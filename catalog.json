@@ -1035,7 +1035,7 @@
       "platform": "macos",
       "name": "github-runner",
       "path": "modules/omaflake/macos/github-runner",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "title": "GitHub Actions runner",
       "description": "GitHub's self-hosted Actions runners, started at every start of the VM – several per VM, in as many organisations as you like. Signed in to GitHub in omaflake (Settings → GitHub; omaflake 0.9.4 and later), the New VM form and the VM's settings (or omaf settings <vm>) ask how many runners each organisation gets and in which runner group; omaflake makes their registration tokens itself, the VM never gets your sign-in. Without a sign-in: one runner, with the URL of a repository or organisation and a registration token from GitHub. Named <vm>@<host>-<org>, -2, -3 … for more. Labels: self-hosted, macOS, ARM64, omaflake.",
       "descriptions": {
@@ -1056,20 +1056,29 @@
       "unfree": false,
       "modes": {},
       "actions": {},
-      "hash": "258f1ea6ffa091b8dd40c5d8e85202c44e4dd189bea35f6834a6ac0184b12bc6",
+      "hash": "bce48b279ea19066108d2895b3ed5348a44e6b1d3b6c8831bc33cfd805ffa83b",
       "files": [
         {
           "path": "default.nix",
-          "size": 19557,
-          "sha256": "775e1b2a58441e2339e92351976af709d11f94fcacc883ef79b677ee8d80995f"
+          "size": 19840,
+          "sha256": "4daedcc2f7613472d25ff447ec613b4d6baed1ac38aae53cb201ef8cb6f942eb"
+        },
+        {
+          "path": "deps.json",
+          "size": 33175,
+          "sha256": "ff83ac0695625387468a487843195d8d2c3976268a88781f1a9d7faabf35e107"
         },
         {
           "path": "module.toml",
           "size": 5639,
-          "sha256": "f29dfb50e12c77d5730e1d3b63ac78604d61163bb91113d4c6b036fe9ed6ce0d"
+          "sha256": "d627ee952a89775cc0b841204fbad883492ca6260c91fa6b474191ababbe2c6c"
+        },
+        {
+          "path": "runner.nix",
+          "size": 1879,
+          "sha256": "08470ad9af271d354319c578c3ae099121cce45f0434ada7acc11f2db5ac05e0"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABApaUIlR7DRXCsrBl5MzEnM/yi/3DOE5DC/Xe2kQiAjbojMQlsifxzsBTOyX\nw+RXgadTZGc2WSbyj1ZkllBAcpCQ==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.macos.google-drive",
@@ -2070,7 +2079,7 @@
       "platform": "nixos",
       "name": "github-runner",
       "path": "modules/omaflake/nixos/github-runner",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "title": "GitHub Actions runner",
       "description": "GitHub's self-hosted Actions runners, started at every start of the VM – several per VM, in as many organisations as you like. Signed in to GitHub in omaflake (Settings → GitHub; omaflake 0.9.4 and later), the New VM form and the VM's settings (or omaf settings <vm>) ask how many runners each organisation gets and in which runner group; omaflake makes their registration tokens itself, the VM never gets your sign-in. Without a sign-in: one runner, with the URL of a repository or organisation and a registration token from GitHub. Named <vm>@<host>-<org>, -2, -3 … for more. Labels: self-hosted, Linux, ARM64 or X64, omaflake.",
       "descriptions": {
@@ -2091,20 +2100,29 @@
       "unfree": false,
       "modes": {},
       "actions": {},
-      "hash": "f1e1607a8e9a8583c23ab94487a188c581cf34c964a88ebf811abf89765fc256",
+      "hash": "1fbff89dc32acdce7216876b3893902c2ed5baf25061597aac7b1d50275a37d6",
       "files": [
         {
           "path": "default.nix",
-          "size": 18992,
-          "sha256": "d72b05c358355c264ee098a7fa4dca05d20a634aca4febbe06e9325cf987129d"
+          "size": 19275,
+          "sha256": "45d5bb82ee140a54888715f9e89436d37d3bffe13ac1e646d4548ebaff8c175d"
+        },
+        {
+          "path": "deps.json",
+          "size": 33175,
+          "sha256": "ff83ac0695625387468a487843195d8d2c3976268a88781f1a9d7faabf35e107"
         },
         {
           "path": "module.toml",
           "size": 5653,
-          "sha256": "f1f7227d1d58837a399ac44678881540306c26e771ad5610ee746960335b6061"
+          "sha256": "70a8763d82f613a58b38c684bd116683d1b7201e5af6244cbd90965007211b66"
+        },
+        {
+          "path": "runner.nix",
+          "size": 1879,
+          "sha256": "08470ad9af271d354319c578c3ae099121cce45f0434ada7acc11f2db5ac05e0"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAJdf1Yw7gQY3sxi5/mAOOut2GMUyHzTqpnz4N1ucQvmXX2/5heFRAjSlVw3\nPPqmuZtWOifS/T9QC+1H1e4P4mDg==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.nixos.google-drive",

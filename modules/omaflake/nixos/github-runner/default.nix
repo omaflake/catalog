@@ -33,12 +33,16 @@
 # X64 from GitHub). Without a sign-in the single runner of 2.x stays as it was. OPEN: run with real organisations
 # (needs omaflake's GitHub App, plan B212).
 #
+# 3.1.0: the runner's version is pinned here (runner.nix), 2.339.1 – GitHub gave no jobs to the 2.337.0 of omaflake
+# 0.9.7's nixpkgs any more from 2026-12-25 on. Checked: the image's system built, the runner starts and says its version.
+# OPEN: a job on 2.339.1.
+#
 # Jobs run with the guest user's rights in this VM (with Docker: root in it): give the runner only to repositories
 # whose workflows you trust – on a public repository, a pull request from a fork can run code here.
 { config, lib, pkgs, settings, omaflake, ... }:
 
 let
-  runner = pkgs.github-runner;
+  runner = pkgs.callPackage ./runner.nix { };
 
   # Container jobs: GitHub's runner hands a job's container the Node it runs actions with (actions/checkout, …) as
   # /__e/node24 – in nixpkgs' runner a link into the Nix store, and a Node linked against the store's libraries. A job
