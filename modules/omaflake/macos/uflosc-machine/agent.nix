@@ -3,7 +3,7 @@
 { lib, rustPlatform, fetchzip }:
 
 let
-  rev = "bfe7ae3ecc4766d867f008f6b4d138df65a3cdda8f683f2d271ae5b049650465";
+  rev = "3731e6b4a93a9d9ae4b857c24d5d892950be14749fe9423737862ecc1bcfd884";
 in
 rustPlatform.buildRustPackage {
   pname = "uflosc-agent";
@@ -11,9 +11,9 @@ rustPlatform.buildRustPackage {
 
   src = fetchzip {
     url = "https://github.com/uflosc/uflosc/archive/${rev}.tar.gz";
-    hash = "sha256-CxwCNyKCUlrC/pdXmSyaHm59phWlohniGH5J3DdDpDM=";
+    hash = "sha256-ZYRtfe456uyQM/BMDKr+LuLUs/FWwlmsI86FU0T6yz4=";
   };
-  cargoHash = "sha256-WNdfy3iaX+rUkvsITWbuHB2HCsTUEuBnOJ9a6M6Qh8o=";
+  cargoHash = "sha256-5SSjaPufyzGO0q2J4j0WPNB5cOyNflaL5gpMHrdu3wU=";
 
   cargoBuildFlags = [ "-p" "uflosc-agent" ];
   # The tests start a whole cloud; uflosc's own CI runs them.

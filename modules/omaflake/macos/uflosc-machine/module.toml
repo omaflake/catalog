@@ -1,12 +1,12 @@
 # Module macos/uflosc-machine – makes the VM known to a uflosc cloud. What it does is default.nix next to this file.
 
 "$schema" = "https://omaflake.dev/schema/module/v4.json"
-version = "1.0.0"
+version = "1.1.0"
 author = "omaflake"
 license = "MIT"
 title = "uflosc machine"
-description = "Makes this VM part of a uflosc cloud: it joins with an invite, reports its name, system and address, and applies the settings the cloud has for it – so far, SSH keys. The agent asks its cloud, it never listens, and it takes no commands."
-description_de = "Macht diese VM zum Teil einer uflosc-Cloud: Sie tritt mit einer Einladung bei, meldet Name, System und Adresse und übernimmt die Einstellungen, die die Cloud für sie hat – bisher SSH-Schlüssel. Der Agent fragt seine Cloud, er lauscht nie und nimmt keine Befehle an."
+description = "Makes this VM part of a uflosc cloud: it joins with an invite, reports its name, system and address, and applies the settings the cloud has for it: SSH keys, and a link with WireGuard into the networks the cloud has it in. The agent asks its cloud, it never listens, and it takes no commands."
+description_de = "Macht diese VM zum Teil einer uflosc-Cloud: Sie tritt mit einer Einladung bei, meldet Name, System und Adresse und übernimmt die Einstellungen, die die Cloud für sie hat: SSH-Schlüssel und eine Verbindung mit WireGuard in die Netze, in denen die Cloud sie hat. Der Agent fragt seine Cloud, er lauscht nie und nimmt keine Befehle an."
 tags = ["cloud"]
 
 # omaflake runs `uflosc-agent --omaflake-setup` in the guest with the values as JSON on standard input
