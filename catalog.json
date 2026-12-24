@@ -1606,7 +1606,7 @@
       "platform": "macos",
       "name": "uflosc-machine",
       "path": "modules/omaflake/macos/uflosc-machine",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "title": "uflosc machine",
       "description": "Makes this VM part of a uflosc cloud: it joins with an invite, reports its name, system and address, and applies the settings the cloud has for it: SSH keys, and a link with WireGuard into the networks the cloud has it in. The agent asks its cloud, it never listens, and it takes no commands.",
       "descriptions": {
@@ -1626,12 +1626,12 @@
       "unfree": false,
       "modes": {},
       "actions": {},
-      "hash": "bfbeda52b578e3caad5fb7928d18508e8e220bed2d65874fab8f4e5acb6cd7f0",
+      "hash": "c80849d6315db6cdbe7a98bc10e909ac5294da6d74bdc5b3ec34677db6e058f9",
       "files": [
         {
           "path": "agent.nix",
           "size": 1029,
-          "sha256": "21764273b8bf5090874a522ca2fc9d01ee6aa149fa2b62ce376a2fb20d953dd8"
+          "sha256": "9d08024480c2cfa6f5286ed227b11daaefb9dbc10c5c88a439d3c6d840cd4245"
         },
         {
           "path": "default.nix",
@@ -1641,10 +1641,9 @@
         {
           "path": "module.toml",
           "size": 2037,
-          "sha256": "dcea0cf1a5a3cbe30406a0cf20c2e066f4d4c7e2b3fda2a623caf35929380984"
+          "sha256": "10e7d85f7dc70955050dfedfea8f7c17c5fa1775b8d7f539b71061daae099789"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAN7pb54+PU3G8/V+zSsRNlAPG5M/7eHXOKWbmDe7Hmj/uKMcIbC7CJy6R3V\nJzFANihGEByqNotGI3GhUGf3RVBQ==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.macos.vlc",
@@ -2666,7 +2665,7 @@
       "platform": "nixos",
       "name": "uflosc-machine",
       "path": "modules/omaflake/nixos/uflosc-machine",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "title": "uflosc machine",
       "description": "Makes this VM part of a uflosc cloud: it joins with an invite, reports its name, system and address, and applies the settings the cloud has for it: SSH keys, and a link with WireGuard into the networks the cloud has it in. The agent asks its cloud, it never listens, and it takes no commands.",
       "descriptions": {
@@ -2686,12 +2685,12 @@
       "unfree": false,
       "modes": {},
       "actions": {},
-      "hash": "59c01419fa9c583481b0bf96f9d1126c6ec831e8aae4846ae0a937a65d408b11",
+      "hash": "a29a5f0809f8925d3bbf2380ec5fd667c840a7491e3beec7ec6aa96020a52be5",
       "files": [
         {
           "path": "agent.nix",
           "size": 1029,
-          "sha256": "21764273b8bf5090874a522ca2fc9d01ee6aa149fa2b62ce376a2fb20d953dd8"
+          "sha256": "9d08024480c2cfa6f5286ed227b11daaefb9dbc10c5c88a439d3c6d840cd4245"
         },
         {
           "path": "default.nix",
@@ -2701,10 +2700,9 @@
         {
           "path": "module.toml",
           "size": 2037,
-          "sha256": "760a31450f83d934d52a0bb36649a4a180a1e70b002c62c2e5e3ecaa6deeea2d"
+          "sha256": "1e459a582e8ac65a47365647c0182850bd7537c580c7ee4eae19a3a1c2e0f52b"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAL1Zgh/Be9asB8koAh27Vf8VKfUVhISiJKvLM7iOkEUa4bGXheg2EKh7VSq\nHACekCQftJOIT71HPhFz8k6kXEDw==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.nixos.vlc",
