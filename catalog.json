@@ -923,7 +923,8 @@
           "size": 563,
           "sha256": "5576628d4557716898a5178924209cd2e9815509705855333e3767934d25ee99"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAx9q41ArRHWIab1O3KefuD0ZQfrTURK1cAURBPKOnJXZDmTtvBb/YzTXbPY\nbmomHAnjqVri71cGYYfqv1TXy+CA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.desktop",
@@ -1077,7 +1078,8 @@
           "size": 1879,
           "sha256": "08470ad9af271d354319c578c3ae099121cce45f0434ada7acc11f2db5ac05e0"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAr0PDweiaPaZ8EyS5oCKif8K/Nhl3IHfmBCfO2pe++1HomBsyDOfELgeLOZ\nKI2nZtL8QKSaDXq0PEtrnxyBFPDQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.google-drive",
@@ -1332,7 +1334,8 @@
           "size": 3503,
           "sha256": "5cc396be046d6c1918ffe071f16eb69791d3604e46df6b5ca5a5fd6adf1c8670"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAKLmhG6gRX0UoK2aW6/yq16A6/jptD1/RCfW9p9wcrunhNpyGcwrlsKwv9+\nTnPHwzG52fGVKkIv8dDCK1yuxxBQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.neovim",
@@ -1650,7 +1653,8 @@
           "size": 2037,
           "sha256": "10e7d85f7dc70955050dfedfea8f7c17c5fa1775b8d7f539b71061daae099789"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAPKajJVc8YmYASC268ogKVCPppCaimy7v8vrJJ/HGrfwiMujmlBLDfdVvqy\nsa1LF20pJqzrFM1ZH/XlVDRKq3DQ==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.macos.vlc",
@@ -2120,7 +2124,8 @@
           "size": 1879,
           "sha256": "08470ad9af271d354319c578c3ae099121cce45f0434ada7acc11f2db5ac05e0"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAywHNEtJXMycdIVuIXLX+qTX//LJjN9C8cgpu/+VicvaqZfJjEwskeZUh0U\nBm9zI2wa1ZvKV6/ClrMZVOF6W3CA==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.google-drive",
@@ -2718,7 +2723,8 @@
           "size": 2037,
           "sha256": "1e459a582e8ac65a47365647c0182850bd7537c580c7ee4eae19a3a1c2e0f52b"
         }
-      ]
+      ],
+      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAGUgTaiGdd5svf7RgBhrFchwnHPpVLfT0f9wDUkwu3Bz1v6VDVYXd4Bn4O6\nAlVkfgo4KGdSibS6P42WehcmfSCw==\n-----END SSH SIGNATURE-----\n"
     },
     {
       "id": "omaflake.nixos.vlc",
