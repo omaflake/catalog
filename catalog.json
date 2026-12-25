@@ -933,7 +933,7 @@
       "platform": "macos",
       "name": "desktop",
       "path": "modules/omaflake/macos/desktop",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "title": "macOS desktop",
       "description": "A minimal Dock, Finder opening Downloads, the look's appearance (light or dark, accent, icons, folders, wallpaper), no desktop widgets, a quiet menu bar and a private-by-default Safari.",
       "descriptions": {
@@ -955,7 +955,7 @@
       "unfree": false,
       "modes": {},
       "actions": {},
-      "hash": "5cfc892a7a2ae4245a209fefad6542cb54965b889496ba16596a6c89a09c9ffd",
+      "hash": "ffa794293e4b87b24f12935f5827c20658a302ca0fa04c9b9a982769a5fb36b0",
       "files": [
         {
           "path": "assets/safari-bookmarks-seed.plist",
@@ -974,16 +974,15 @@
         },
         {
           "path": "default.nix",
-          "size": 7148,
-          "sha256": "80cbb8ef28e52621ef22003a88a1ae8d3d707a7196ff38e001fac547cf4b9222"
+          "size": 7679,
+          "sha256": "0e946eea17c93cd9c1ca16fc8f80812f052d98717df0a233424f447ae01ff7d6"
         },
         {
           "path": "module.toml",
           "size": 704,
-          "sha256": "f272d6b90b913521a6cd79e4008935f471521521c067a9335ed2be0e0646051f"
+          "sha256": "7a9eaa29b652e92f30473348955829df1aef128f5c58de900f4faa4f98203134"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABA5ZSjvJfFveV6dkLiRSx/p7OBwGwrYNCV+PBlhghGyAyW8YIENQdUseRf2B\nB+BYmMuXkKmqw6Fm9jCW19rqDiAw==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.macos.docker-client",
@@ -2176,7 +2175,7 @@
       "platform": "nixos",
       "name": "hyprland",
       "path": "modules/omaflake/nixos/hyprland",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "title": "Hyprland",
       "description": "The Hyprland desktop with Waybar, the Fuzzel launcher, Mako notifications, PipeWire audio and the window following the VM's size.",
       "descriptions": {
@@ -2258,20 +2257,19 @@
           "key": "Super+Shift+Digit"
         }
       },
-      "hash": "bf2caebfc451e15985007badf82ce3cf7d03e61b6200dcd4512144b6b1bae374",
+      "hash": "6b1620734a4a0cd1855d8d917d73b065dc2ba61a14a99227325787266829fb53",
       "files": [
         {
           "path": "default.nix",
-          "size": 12964,
-          "sha256": "810a5c161db8284ffb19fcd72debc18ce193862a6360441bb96c3050c4318026"
+          "size": 13580,
+          "sha256": "d890eff562aa45a248980518c7e896d9a633befa0ab011514feccd01e1f775a4"
         },
         {
           "path": "module.toml",
           "size": 1766,
-          "sha256": "8ba79cf0a1a5cd0f8032996ce56feca71e1e1cc8b4425d4c0cb45c6c091ab497"
+          "sha256": "d276d66de6009fbbb00779a4128dd8c3dd97df23477a1d19443780d3c7757ee1"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABARIZZCBrtqoN9fUSfBrFKboPnI9odL7eTAw5EdP6TWW3XxtORSRjrbfs0Xi\nBB6pK/h+5sb2afe3RduumRHa6IBA==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.nixos.keepassxc",

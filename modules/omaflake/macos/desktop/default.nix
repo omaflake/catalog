@@ -81,32 +81,40 @@ in
 
     # Safari imports its default favorites on its first launch and overwrites any bookmarks file put
     # there before (BM24). So: launch it once, wait for the import, quit, then empty Favorites and
-    # the bookmarks menu – emptied after the import, they stay empty.
-    bm="$home/Library/Safari/Bookmarks.plist"
-    pb=/usr/libexec/PlistBuddy
-    imported() { /usr/bin/plutil -p "$bm" 2>/dev/null | grep -q URLString; }
-    if ! imported; then
-      # Safari starts the import only when a bookmarks file exists – seed an empty one
-      if [ ! -f "$bm" ]; then
-        mkdir -p "$home/Library/Safari"
-        /usr/bin/plutil -convert binary1 -o "$bm" ${./assets/safari-bookmarks-seed.plist}
-        chown ${user}:staff "$home/Library/Safari" "$bm"
+    # the bookmarks menu – emptied after the import, they stay empty. Only once, when the image is built:
+    # an upgrade in place (`omaf upgrade --keep`) activates again, and the bookmarks are the user's by then
+    # (1.0.2 and older deleted them). Noted in /var/db/omaflake-desktop-safari; a VM of an older version has
+    # no note, but the home page set below.
+    safari="$home/Library/Containers/com.apple.Safari/Data/Library/Preferences/com.apple.Safari"
+    note=/var/db/omaflake-desktop-safari
+    if [ ! -e "$note" ] && ! /usr/bin/sudo -u ${user} /usr/bin/defaults read "$safari" HomePage >/dev/null 2>&1; then
+      bm="$home/Library/Safari/Bookmarks.plist"
+      pb=/usr/libexec/PlistBuddy
+      imported() { /usr/bin/plutil -p "$bm" 2>/dev/null | grep -q URLString; }
+      if ! imported; then
+        # Safari starts the import only when a bookmarks file exists – seed an empty one
+        if [ ! -f "$bm" ]; then
+          mkdir -p "$home/Library/Safari"
+          /usr/bin/plutil -convert binary1 -o "$bm" ${./assets/safari-bookmarks-seed.plist}
+          chown ${user}:staff "$home/Library/Safari" "$bm"
+        fi
+        /bin/launchctl asuser "$(/usr/bin/id -u ${user})" /usr/bin/sudo -u ${user} /usr/bin/open -g -a Safari
+        for _ in $(seq 1 120); do imported && break; sleep 1; done
+        imported || echo "warning: Safari did not import its default bookmarks" >&2
       fi
-      /bin/launchctl asuser "$(/usr/bin/id -u ${user})" /usr/bin/sudo -u ${user} /usr/bin/open -g -a Safari
-      for _ in $(seq 1 120); do imported && break; sleep 1; done
-      imported || echo "warning: Safari did not import its default bookmarks" >&2
+      /usr/bin/killall -u ${user} Safari 2>/dev/null || true
+      sleep 3
+      i=0
+      while title=$($pb -c "Print :Children:$i:Title" "$bm" 2>/dev/null); do
+        case "$title" in
+          BookmarksBar|BookmarksMenu)
+            $pb -c "Delete :Children:$i:Children" "$bm" 2>/dev/null || true
+            $pb -c "Add :Children:$i:Children array" "$bm" ;;
+        esac
+        i=$((i + 1))
+      done
     fi
-    /usr/bin/killall -u ${user} Safari 2>/dev/null || true
-    sleep 3
-    i=0
-    while title=$($pb -c "Print :Children:$i:Title" "$bm" 2>/dev/null); do
-      case "$title" in
-        BookmarksBar|BookmarksMenu)
-          $pb -c "Delete :Children:$i:Children" "$bm" 2>/dev/null || true
-          $pb -c "Add :Children:$i:Children array" "$bm" ;;
-      esac
-      i=$((i + 1))
-    done
+    touch "$note"
 
     # Desktop widgets: the base's first login placed Calendar, Weather and Photos; without the
     # `widgets` entry Notification Center adds them again, so write an empty one (BM26). Notification
@@ -118,7 +126,6 @@ in
       "<dict><key>DesktopWidgetPlacementStorage</key><data>$empty</data><key>instances</key><array/><key>vers</key><integer>1</integer></dict>"
     /usr/bin/killall -u ${user} -9 NotificationCenter 2>/dev/null || true
 
-    safari="$home/Library/Containers/com.apple.Safari/Data/Library/Preferences/com.apple.Safari"
     w() { /usr/bin/sudo -u ${user} /usr/bin/defaults write "$safari" "$@"; }
     w HomePage -string "https://www.google.com/"
     w NewWindowBehavior -int 0          # new windows: homepage

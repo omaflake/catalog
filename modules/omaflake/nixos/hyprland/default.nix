@@ -141,7 +141,6 @@ in
             -- Keys: the recipe's (module.toml's defaults and the recipe's key bindings). Every key omaflake binds starts
             -- with SUPER (the Mac's Cmd) or CTRL, optionally with SHIFT; plain keys only inside a mode (resize below)
             hl.on("hyprland.start", function()
-              hl.exec_cmd("waybar")
               hl.exec_cmd("mako")
               hl.exec_cmd("${followDisplay}/bin/omaflake-follow-display")
               -- a wallpaper: hl.exec_cmd("swaybg -i ~/wallpaper.png -m fill") (misc.background_color is the plain colour)
@@ -208,8 +207,17 @@ in
         };
 
         # ---------- Status bar ----------
+        # A service of the session (graphical-session.target), not started by Hyprland: Waybar aborts when PipeWire and
+        # WirePlumber restart, as they do in an upgrade in place (`omaf upgrade --keep`), and came back only with the
+        # next start of the VM (omaflake plan B225). systemd starts it again; every two seconds, so it never gives up.
+        # Before that it ends a Waybar that Hyprland started (1.0.2 and older), or an upgraded VM shows two.
+        systemd.user.services.waybar.Service = {
+          ExecStartPre = "-${pkgs.procps}/bin/pkill -u %U waybar";
+          RestartSec = 2;
+        };
         programs.waybar = {
           enable = true;
+          systemd.enable = true;
           settings.mainBar = {
             layer = "top";
             position = "top";
