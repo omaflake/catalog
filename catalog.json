@@ -42,9 +42,9 @@
       "kind": "macos",
       "name": "github-runner",
       "path": "recipes/omaflake/macos/github-runner",
-      "description": "A self-hosted GitHub Actions runner with Xcode 27.2 and Homebrew, without a window and without folders of the Mac; it stays registered. Signed in to GitHub in omaflake (Settings → GitHub), the New VM form asks how many runners each of your organisations gets – several per VM; without a sign-in, a repository or organisation and a registration token. They register at the VM's first start (change it later in the VM's Settings …). Jobs run code in this VM: give it only to repositories whose workflows you trust – on a public repository, require approval for outside contributors. Xcode is not free software; download it yourself once – the build says how.",
+      "description": "A self-hosted GitHub Actions runner with Xcode 27.3 and Homebrew, without a window and without folders of the Mac; it stays registered. Signed in to GitHub in omaflake (Settings → GitHub), the New VM form asks how many runners each of your organisations gets – several per VM; without a sign-in, a repository or organisation and a registration token. They register at the VM's first start (change it later in the VM's Settings …). Jobs run code in this VM: give it only to repositories whose workflows you trust – on a public repository, require approval for outside contributors. Xcode is not free software; download it yourself once – the build says how.",
       "descriptions": {
-        "de": "Ein selbst gehosteter GitHub-Actions-Runner mit Xcode 27.2 und Homebrew, ohne Fenster und ohne Ordner des Macs; er bleibt registriert. Bei GitHub in omaflake angemeldet (Einstellungen → GitHub), fragt das Formular „Neue VM“, wie viele Runner jede deiner Organisationen bekommt – mehrere je VM; ohne Anmeldung ein Repository oder eine Organisation und ein Registrierungstoken. Sie registrieren sich beim ersten Start der VM (später änderbar in den Einstellungen der VM). Jobs führen Code in dieser VM aus: Gib ihn nur Repositories, deren Workflows du vertraust – bei einem öffentlichen Repository Freigabe für externe Beiträge verlangen. Xcode ist keine freie Software; lade es einmal selbst – der Build sagt, wie."
+        "de": "Ein selbst gehosteter GitHub-Actions-Runner mit Xcode 27.3 und Homebrew, ohne Fenster und ohne Ordner des Macs; er bleibt registriert. Bei GitHub in omaflake angemeldet (Einstellungen → GitHub), fragt das Formular „Neue VM“, wie viele Runner jede deiner Organisationen bekommt – mehrere je VM; ohne Anmeldung ein Repository oder eine Organisation und ein Registrierungstoken. Sie registrieren sich beim ersten Start der VM (später änderbar in den Einstellungen der VM). Jobs führen Code in dieser VM aus: Gib ihn nur Repositories, deren Workflows du vertraust – bei einem öffentlichen Repository Freigabe für externe Beiträge verlangen. Xcode ist keine freie Software; lade es einmal selbst – der Build sagt, wie."
       },
       "tags": [
         "ci",
@@ -86,15 +86,14 @@
         "ephemeral": false
       },
       "locales": {},
-      "version": "ab2a7df3706316aeec0355dbd8d0fa5931d206aeb8e238533d593d2ee4bc0db3",
+      "version": "bbc06bb79d4df8044c6bf6d55136d16ba17fb42692bf7984cb7848d684d60b04",
       "files": [
         {
           "path": "recipe.toml",
           "size": 2394,
-          "sha256": "9a67642cea2001f8469848934e390fb6ba6662d1b48215103874970339e66ed3"
+          "sha256": "97778fb0dd8a14b1666ca99a238febc6116d06de72c295a802991a3127c8d3b3"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABA0Rb8rTrmjAtZipQlcTci1Ned3/Vre7q77+SDHcrMtM8VmKXr4KWB/XR4+O\nNHZ5Fty6cf4AtBxI8rnkK9wFg6Cw==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.macos.lab",
@@ -373,9 +372,9 @@
       "kind": "macos",
       "name": "xcode",
       "path": "recipes/omaflake/macos/xcode",
-      "description": "minimal plus Xcode 27.2 and Homebrew, for apps on Apple's platforms. Xcode is not free software; download it yourself once – the build says how.",
+      "description": "minimal plus Xcode 27.3 and Homebrew, for apps on Apple's platforms. Xcode is not free software; download it yourself once – the build says how.",
       "descriptions": {
-        "de": "minimal plus Xcode 27.2 und Homebrew, für Apps auf Apples Plattformen. Xcode ist keine freie Software; lade es einmal selbst – der Build sagt, wie."
+        "de": "minimal plus Xcode 27.3 und Homebrew, für Apps auf Apples Plattformen. Xcode ist keine freie Software; lade es einmal selbst – der Build sagt, wie."
       },
       "tags": [
         "development",
@@ -422,15 +421,14 @@
         "ephemeral": false
       },
       "locales": {},
-      "version": "6c8fa347d5cbef20e17a2f28bf3506bc0f4d3427c6e8e0440d4793dc413324ef",
+      "version": "d2626b3595e9c46d26c7a7a78f4cec394ab3c59dc69b9c039c36752e2c2a4902",
       "files": [
         {
           "path": "recipe.toml",
           "size": 1206,
-          "sha256": "02f430836f60eed478e2c5afe66106a00f55a8dec55032c9e957c76eb4b67ec7"
+          "sha256": "9da9766857c7cd6c5be8be8500bce5a63e98b408ae69b25017e7b1ec1e630cf4"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAX9WxNBqfFS7HpJMRfWd26BPdv0UVfmqvxH4HKLtmwDdKmTAaT9MRhhSBKl\ntG8lSfAMDefKUxsBnL2/QZc4pkDg==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.nixos.docker",
@@ -1801,11 +1799,11 @@
       "platform": "macos",
       "name": "xcode",
       "path": "modules/omaflake/macos/xcode",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "title": "Xcode",
-      "description": "Xcode 27.2 from the Nix store, copied to Applications and in the Dock, selected and ready (licence accepted, first launch done). Apple does not allow passing Xcode on: download Xcode_27.2.xip yourself – omaflake finds it in your Downloads folder, or you choose it on the build page. Xcode is not free software.",
+      "description": "Xcode 27.3 from the Nix store, copied to Applications and in the Dock, selected and ready (licence accepted, first launch done). Apple does not allow passing Xcode on: download Xcode_27.3.xip yourself – omaflake finds it in your Downloads folder, or you choose it on the build page. Xcode is not free software.",
       "descriptions": {
-        "de": "Xcode 27.2 aus dem Nix-Store, in Programme kopiert und im Dock, ausgewählt und bereit (Lizenz angenommen, erster Start erledigt). Apple erlaubt nicht, Xcode weiterzugeben: Lade Xcode_27.2.xip selbst – omaflake findet es in deinem Download-Ordner, oder du wählst es auf der Build-Seite aus. Xcode ist keine freie Software."
+        "de": "Xcode 27.3 aus dem Nix-Store, in Programme kopiert und im Dock, ausgewählt und bereit (Lizenz angenommen, erster Start erledigt). Apple erlaubt nicht, Xcode weiterzugeben: Lade Xcode_27.3.xip selbst – omaflake findet es in deinem Download-Ordner, oder du wählst es auf der Build-Seite aus. Xcode ist keine freie Software."
       },
       "tags": [
         "development",
@@ -1822,20 +1820,19 @@
       "unfree": true,
       "modes": {},
       "actions": {},
-      "hash": "da7e4d9edd5e10e5271c2943042b645bf1f554fb8ffe9697956126e1ac2f508d",
+      "hash": "732761ec3f1352906096a9a5deb03c3ecd96be326b6b91db376d9f95f7d6e1dd",
       "files": [
         {
           "path": "default.nix",
-          "size": 3723,
-          "sha256": "1fc3ab0ef050fc3883c3a2175e1d4ad53127de02685f2038850d5255e8f34b20"
+          "size": 3833,
+          "sha256": "85c9f036d4e8a722c1e0d2d204293569865212e8443698fe2a9b81d04149a6c8"
         },
         {
           "path": "module.toml",
           "size": 1407,
-          "sha256": "3a9b61d6c87398abf770954ec34ac8e8e7ed7b8540c23c5dfb4bb193e982a1c6"
+          "sha256": "01d35e25e077a6759339dd012b4c95392a1fa2978fa3043fff3fd83f4bda0fe4"
         }
-      ],
-      "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgV79cLdvhlpUZe6i2ETmaTRvo3E\nzQaDn2ZB9CG6+pGXkAAAAIb21hZmxha2UAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVk\nMjU1MTkAAABAJ0Pr7xNEtvk/UvJhoKd+zGzsl2VtHmaXi4n+ilp4r0x/iig9Bi5Ut/oQzw\naetFYVNUrpBdznH07mii4DwC7yCA==\n-----END SSH SIGNATURE-----\n"
+      ]
     },
     {
       "id": "omaflake.macos.zellij",

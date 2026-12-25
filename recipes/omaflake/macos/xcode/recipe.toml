@@ -4,8 +4,8 @@
 "$schema" = "https://omaflake.dev/schema/recipe/v2.json"
 author = "omaflake"
 license = "MIT"
-description = "minimal plus Xcode 27.2 and Homebrew, for apps on Apple's platforms. Xcode is not free software; download it yourself once – the build says how."
-description_de = "minimal plus Xcode 27.2 und Homebrew, für Apps auf Apples Plattformen. Xcode ist keine freie Software; lade es einmal selbst – der Build sagt, wie."
+description = "minimal plus Xcode 27.3 and Homebrew, for apps on Apple's platforms. Xcode is not free software; download it yourself once – the build says how."
+description_de = "minimal plus Xcode 27.3 und Homebrew, für Apps auf Apples Plattformen. Xcode ist keine freie Software; lade es einmal selbst – der Build sagt, wie."
 tags = ["development", "xcode", "homebrew"]
 platform = "macos"
 systems = ["aarch64-darwin"]

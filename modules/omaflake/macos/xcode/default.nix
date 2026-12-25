@@ -11,17 +11,17 @@
 { lib, pkgs, ... }:
 
 let
-  release = "27.2";
+  release = "27.3";
   xip = "Xcode_${release}.xip";
   # The NAR hash of the unpacked Xcode.app (`nix hash path Xcode.app`) – the same for everyone with Apple's file
   xcode = pkgs.requireFile {
     name = "Xcode.app";
     hashMode = "recursive";
-    hash = "sha256-zs5OMdddog5+11qHlkkDMC7liJ4qllxmF4qiVy4zdf8=";
+    hash = "sha256-Ex7jDGJNItzzT5qcP0CjFV10LEM+Xi8T5Mc49MJpRzk=";
     url = "https://developer.apple.com/download/all/?q=Xcode%20${release}";
     message = ''
       Xcode ${release} is not in the Nix store yet – Apple does not allow passing it on, so download it yourself
-      (about 5 GB, your Apple Account): ${xip} from https://developer.apple.com/download/all/?q=Xcode%20${release}
+      (about 2 GB, your Apple Account): ${xip} from https://developer.apple.com/download/all/?q=Xcode%20${release}
       Then, on this Mac, in the folder with the download (unpacking and storing take a while):
 
         open -W ${xip}
@@ -38,7 +38,8 @@ in
   # disk; it is made again only when the store path changes (a new Xcode), noted in /var/db/omaflake-xcode. A real
   # Xcode.app someone put there by hand (no note) stays. Checked in a VM of 1.0.0 (2026-11-27): xcode-select,
   # `xcodebuild -version` (27.2), licence and first launch done, `swift run` of a SwiftUI package, Xcode starts with its
-  # Components window. OPEN: building and running an app on a simulator.
+  # Components window. 1.3.0 with Xcode 27.3: the
+  # same checked in a VM (2026-12-25, macOS 27.3.1), without opening Xcode itself. OPEN: building and running an app on a simulator.
   omaflake.unfree = [ "Xcode.app" ];   # lib.getName of the requireFile above
   system.defaults.dock.persistent-apps = lib.mkAfter [ "/Applications/Xcode.app" ];
 

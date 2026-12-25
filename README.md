@@ -117,7 +117,7 @@ contributors, and keep it out of `pull_request_target` workflows.
 | `latex`, `typst` | TeX Live and Typst; vimtex with Neovim, LaTeX Workshop and Tinymist with VS Code |
 | `vscode` | VS Code with LTeX+, GitLens, Nix IDE (not free software) |
 | `homebrew`, `pandoc`, `lazygit` | one thing each |
-| `xcode` | Xcode 27.2, copied to Applications, selected and ready (not free software; download it yourself once) |
+| `xcode` | Xcode 27.3, copied to Applications, selected and ready (not free software; download it yourself once) |
 | `github-runner` | GitHub's self-hosted Actions runner, started in the user's session; `github-runner-setup` registers it |
 | `microsoft-365` | Microsoft's suite installer with Teams and OneDrive, Microsoft AutoUpdate on (a switch turns it off); optional e-mail and tenant ID as sign-in hints (not free software; about 3.3 GB downloaded at the build) |
 | `docker-client` | as on NixOS (OPEN: ports of other VMs in macOS VMs, omaflake plan B193 – use the Docker VM's address meanwhile) |
