@@ -178,6 +178,13 @@ title = "Background"
 accept = ["png", "jpg"]           # optional: the file's extensions
 ```
 
+**GitHub runners** – module/v5, omaflake 0.9.4 and later (plan B212): a field of type `github-runners` (`when =
+"always"`) shows one row per organisation of the user's GitHub sign-in in omaflake, with a count of runners and a runner
+group. omaflake makes the registration tokens on the host, just before it runs the module's command, and hands over rows
+like `{"org": "my-org", "group": "Default", "count": 2, "token": "…"}`; for an organisation whose runners go,
+`{"org": "my-org", "count": 0, "remove_token": "…"}`. The sign-in itself never reaches the VM. Example:
+`omaflake/macos/github-runner`.
+
 
 A program with **modes** (Zellij's pane mode, Hyprland's resize submap) names them, and its actions say where they
 work and where they lead – so that people can see the way to a key (Ctrl+g › p › n) and a key binding set can change

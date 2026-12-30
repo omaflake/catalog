@@ -65,10 +65,26 @@ bindings `omaflake/default`.
 
 `omaflake/macos/github-runner` (with Xcode) and `omaflake/nixos/github-runner` (with Docker) are VMs that serve as
 self-hosted runners and stay registered. Both run side by side on one Mac – a macOS runner cannot run Linux jobs.
-Build one and create a VM of it (omaflake 0.9.0 or later): the New VM form asks for the repository's or the
-organisation's URL – the one the token was made for –, the registration token (GitHub: Settings → Actions → Runners →
-New self-hosted runner; the value after `--token`, valid for an hour) and an organisation's runner group (empty:
-Default). omaflake registers the runner at the VM's first start. On the command line:
+
+**With omaflake's GitHub App** (omaflake 0.9.4 or later): sign in once under Settings → GitHub (or `omaf github login`) –
+omaflake shows a code to type at github.com/login/device – and install the
+[app](https://github.com/apps/omaflake) in every organisation that should get runners. The New VM form and the VM's
+settings then list your organisations: how many runners each gets in this VM, and in which runner group. On the command
+line:
+
+```sh
+omaf github login
+omaf new <vm> -r macos/github-runner --set runners=<org>:2,<other-org>   # <org>[:<count>[:<group>]]
+omaf settings <vm> --set runners=<org>:1                                 # change it later, also while the VM runs
+```
+
+omaflake makes the registration tokens on your computer; your sign-in never enters a VM. Runners are named
+`<vm>@<host>-<org>`, `-2`, `-3` … for more. Fewer runners in the settings, or removing the VM, deregisters them on GitHub.
+On GitHub Free an organisation has only the runner group Default, which serves all its repositories.
+
+**Without a sign-in** (also for a single repository): one runner, with the organisation's or repository's URL and a
+registration token (GitHub: Settings → Actions → Runners → New self-hosted runner; the value after `--token`, valid for
+an hour). The New VM form asks for both, or:
 
 ```sh
 omaf new <vm> -r macos/github-runner --set url=https://github.com/<org>   # asks for the token in a terminal
@@ -78,11 +94,11 @@ The token goes to the VM over SSH and is not kept; the URL is. Another URL or a 
 on the VM's page, or `omaf settings <vm>` (handed to the VM at once while it runs). By hand, from the Mac's Terminal:
 `omaf ssh <vm> github-runner-setup https://github.com/<owner>/<repo>`, then paste the token.
 
-From then on the runner starts with the VM. Labels: `self-hosted`, `macOS` or `Linux`, `ARM64`, `omaflake` (more
+From then on the runners start with the VM. Labels: `self-hosted`, `macOS` or `Linux`, `ARM64`, `omaflake` (more
 with `--labels`, by hand); a workflow picks one with `runs-on: [self-hosted, macOS]` or `[self-hosted, Linux]`.
-`github-runner-remove` unregisters it with a removal token. Jobs run code in the VM with its user's rights: give
-the runner only to repositories whose workflows you trust – on a public repository require approval for outside
-contributors, and keep it out of `pull_request_target` workflows.
+`github-runner-remove` unregisters the one registered by hand with a removal token. Jobs run code in the VM with its
+user's rights: give the runner only to repositories whose workflows you trust – on a public repository require
+approval for outside contributors, and keep it out of `pull_request_target` workflows.
 
 ## Modules
 
